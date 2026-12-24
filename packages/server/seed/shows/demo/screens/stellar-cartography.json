@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 2,
+  "id": "stellar-cartography",
+  "name": "Stellar cartography",
+  "tags": [
+    "demo",
+    "lcars",
+    "s-curve",
+    "science",
+    "space"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "s-curve"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "car-title-9",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Stellar cartography",
+            "code": "AST 47-2205",
+            "tone": "info"
+          }
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "car-row",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 1.2,
+              "node": {
+                "id": "car-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bracket"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "car-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Target star",
+                        "code": "AST 3302",
+                        "tone": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "car-readout-list",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "CLASS",
+                            "G2 V"
+                          ],
+                          [
+                            "MASS",
+                            "1.04",
+                            "SOL"
+                          ],
+                          [
+                            "RADIUS",
+                            "0.98",
+                            "SOL"
+                          ],
+                          [
+                            "SURFACE TEMP",
+                            "5840",
+                            "K"
+                          ],
+                          [
+                            "LUMINOSITY",
+                            "1.12",
+                            "SOL"
+                          ],
+                          [
+                            "AGE",
+                            "4.9",
+                            "GY"
+                          ],
+                          [
+                            "METALLICITY",
+                            "0.017"
+                          ],
+                          [
+                            "ROTATION",
+                            "24.8",
+                            "D"
+                          ]
+                        ],
+                        "columns": 2,
+                        "bars": false,
+                        "activity": "still",
+                        "tone": "secondary"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1.4,
+              "node": {
+                "id": "car-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "car-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Stellar emissions",
+                        "code": "AST 71-9",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "car-spectrogram",
+                      "type": "widget",
+                      "kind": "spectrogram",
+                      "props": {
+                        "label": "X-ray to infrared",
+                        "bands": 18,
+                        "from": "0.1 KEV",
+                        "to": "12 KEV",
+                        "tone": "primary"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1,
+              "node": {
+                "id": "car-panel-3",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "car-title-3",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Pulsar timing",
+                        "code": "AST 2-88",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "car-col",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
+                      },
+                      "children": [
+                        {
+                          "weight": 3,
+                          "node": {
+                            "id": "car-waveform",
+                            "type": "widget",
+                            "kind": "waveform",
+                            "props": {
+                              "shape": "pulse",
+                              "traces": 2,
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "car-readout",
+                            "type": "widget",
+                            "kind": "readout",
+                            "props": {
+                              "label": "Period",
+                              "value": 33.1,
+                              "precision": 1,
+                              "unit": "MS",
+                              "tone": "accent"
+                            },
+                            "bind": {
+                              "value": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 32.9,
+                                  "max": 33.4,
+                                  "volatility": 0.25
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Systems",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Nebulae",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Pulsars",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Gravity",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Astrometrics",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "astrometrics"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Sensors",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "sensors"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Laboratory",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "laboratory"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "car-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "car-col-3",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "car-row-3",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "car-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "car-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "System survey",
+                              "code": "AST 47-0",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "car-col-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 5,
+                                "node": {
+                                  "id": "car-star-system",
+                                  "type": "widget",
+                                  "kind": "star-system",
+                                  "props": {
+                                    "star": "KEPLER",
+                                    "planets": 8,
+                                    "target": 4,
+                                    "tone": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "car-divider",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "blocks",
+                                    "code": "882-K",
+                                    "tone": "accent",
+                                    "toneEnd": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "car-row-2",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "stack",
+                                    "direction": "row",
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "node": {
+                                        "id": "car-readout-2",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Range",
+                                          "value": 4.2,
+                                          "precision": 1,
+                                          "unit": "LY",
+                                          "tone": "primary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 4.1,
+                                              "max": 4.3,
+                                              "volatility": 0.25
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "car-readout-3",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Bodies",
+                                          "value": 41,
+                                          "tone": "info"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "car-readout-4",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Resolution",
+                                          "value": 94,
+                                          "unit": "%",
+                                          "tone": "accent"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 90,
+                                              "max": 98,
+                                              "volatility": 0.25
+                                            },
+                                            "byState": {
+                                              "red-alert": {
+                                                "min": 20,
+                                                "max": 50,
+                                                "volatility": 0.8
+                                              },
+                                              "damaged": {
+                                                "min": 20,
+                                                "max": 50,
+                                                "volatility": 0.9
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "car-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "car-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Gravity map",
+                              "code": "AST 91-4",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "car-field-map",
+                            "type": "widget",
+                            "kind": "field-map",
+                            "props": {
+                              "view": "surface",
+                              "sources": 4,
+                              "unit": "MG",
+                              "tone": "accent"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "car-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "label": "Deep field",
+                  "code": "AST-0051",
+                  "at": 62,
+                  "tone": "info",
+                  "toneEnd": "primary"
+                }
+              }
+            },
+            {
+              "weight": 2.4,
+              "node": {
+                "id": "car-row-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "car-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "car-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Long range scan",
+                              "code": "AST 6-12",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "car-sensor-sweep",
+                            "type": "widget",
+                            "kind": "sensor-sweep",
+                            "props": {
+                              "contacts": 8,
+                              "range": 40,
+                              "unit": "AU",
+                              "tone": "info"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "hostile": 3
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "hostile": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "car-panel-7",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "car-title-7",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Sector chart",
+                              "code": "AST 001",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "car-star-chart",
+                            "type": "widget",
+                            "kind": "star-chart",
+                            "props": {
+                              "destination": "Deneva",
+                              "waypoints": 5,
+                              "stars": 80,
+                              "tone": "secondary"
+                            },
+                            "bind": {
+                              "progress": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 30,
+                                  "max": 60,
+                                  "volatility": 0.05
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "car-panel-8",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "car-title-8",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Spectral lines",
+                              "code": "AST 55-3",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "car-readout-list-2",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "HYDROGEN ALPHA",
+                                  "656.3",
+                                  "NM"
+                                ],
+                                [
+                                  "HYDROGEN BETA",
+                                  "486.1",
+                                  "NM"
+                                ],
+                                [
+                                  "HELIUM",
+                                  "587.6",
+                                  "NM"
+                                ],
+                                [
+                                  "CALCIUM K",
+                                  "393.4",
+                                  "NM"
+                                ],
+                                [
+                                  "SODIUM D",
+                                  "589.3",
+                                  "NM"
+                                ],
+                                [
+                                  "OXYGEN",
+                                  "777.4",
+                                  "NM"
+                                ],
+                                [
+                                  "IRON",
+                                  "527.0",
+                                  "NM"
+                                ],
+                                [
+                                  "MAGNESIUM",
+                                  "518.4",
+                                  "NM"
+                                ],
+                                [
+                                  "REDSHIFT",
+                                  "0.034",
+                                  "Z"
+                                ],
+                                [
+                                  "PARALLAX",
+                                  "18.6",
+                                  "MAS"
+                                ]
+                              ],
+                              "columns": 1,
+                              "activity": "still",
+                              "tone": "primary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "flagged": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "car-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "Mapping sector 21503",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Sensor priority to tactical",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

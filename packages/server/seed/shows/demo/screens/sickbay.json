@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": 2,
+  "id": "sickbay",
+  "name": "Sickbay",
+  "tags": [
+    "demo",
+    "lcars",
+    "s-curve",
+    "medical"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "s-curve"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "sic-title-7",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Sickbay",
+            "code": "MED 47-1701",
+            "tone": "primary"
+          }
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "sic-row-3",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 1.3,
+              "node": {
+                "id": "sic-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bracket"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sic-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Patient",
+                        "code": "MED 4-0117",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sic-row",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "row",
+                        "gap": "medium"
+                      },
+                      "children": [
+                        {
+                          "weight": 3,
+                          "node": {
+                            "id": "sic-readout-list",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "SPECIES",
+                                  "HUMAN"
+                                ],
+                                [
+                                  "AGE",
+                                  "34",
+                                  "Y"
+                                ],
+                                [
+                                  "MASS",
+                                  "71.4",
+                                  "KG"
+                                ],
+                                [
+                                  "HEIGHT",
+                                  "178",
+                                  "CM"
+                                ],
+                                [
+                                  "BLOOD TYPE",
+                                  "O NEG"
+                                ],
+                                [
+                                  "ADMITTED",
+                                  "0412",
+                                  "H"
+                                ]
+                              ],
+                              "columns": 1,
+                              "bars": false,
+                              "activity": "still",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 3,
+                          "node": {
+                            "id": "sic-dna-helix",
+                            "type": "widget",
+                            "kind": "dna-helix",
+                            "props": {
+                              "label": "Genome",
+                              "pairs": 30,
+                              "markers": 2,
+                              "tone": "accent"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1.4,
+              "node": {
+                "id": "sic-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sic-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Blood chemistry",
+                        "code": "MED 8821",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sic-readout-list-2",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "HEMOGLOBIN",
+                            "14.2",
+                            "G/DL"
+                          ],
+                          [
+                            "GLUCOSE",
+                            "91",
+                            "MG/DL"
+                          ],
+                          [
+                            "SODIUM",
+                            "141",
+                            "MMOL"
+                          ],
+                          [
+                            "POTASSIUM",
+                            "4.2",
+                            "MMOL"
+                          ],
+                          [
+                            "LACTATE",
+                            "1.1",
+                            "MMOL"
+                          ],
+                          [
+                            "CORTISOL",
+                            "12.4",
+                            "UG/DL"
+                          ],
+                          [
+                            "PLATELETS",
+                            "248",
+                            "K/UL"
+                          ],
+                          [
+                            "WHITE CELLS",
+                            "6.9",
+                            "K/UL"
+                          ],
+                          [
+                            "BLOOD PH",
+                            "7.41"
+                          ],
+                          [
+                            "CREATININE",
+                            "0.94",
+                            "MG/DL"
+                          ]
+                        ],
+                        "columns": 2,
+                        "tone": "info"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1,
+              "node": {
+                "id": "sic-panel-3",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sic-title-3",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Containment",
+                        "code": "MED 6-51",
+                        "tone": "accent"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sic-col",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
+                      },
+                      "children": [
+                        {
+                          "node": {
+                            "id": "sic-row-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "sic-readout",
+                                  "type": "widget",
+                                  "kind": "readout",
+                                  "props": {
+                                    "label": "Force field",
+                                    "value": 98,
+                                    "unit": "%",
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 96,
+                                        "max": 100,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 20,
+                                          "max": 60,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 20,
+                                          "max": 60,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sic-readout-2",
+                                  "type": "widget",
+                                  "kind": "readout",
+                                  "props": {
+                                    "label": "Pathogens",
+                                    "value": 0,
+                                    "tone": "success"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "sic-divider",
+                            "type": "widget",
+                            "kind": "divider",
+                            "props": {
+                              "shape": "ticks",
+                              "code": "Q-14",
+                              "tone": "secondary",
+                              "toneEnd": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 2,
+                          "node": {
+                            "id": "sic-status-matrix",
+                            "type": "widget",
+                            "kind": "status-matrix",
+                            "props": {
+                              "label": "Isolation grid",
+                              "columns": 10,
+                              "rows": 3,
+                              "activity": "calm",
+                              "tone": "accent"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Biobed 1",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Biobed 2",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Vitals",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Surgery",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Pharmacy",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-9",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Quarantine",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-10",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Laboratory",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "laboratory"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sic-button-11",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "sic-row-7",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "sic-panel-4",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sic-title-4",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Biobed 1",
+                        "code": "MED 47-1",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sic-row-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "row",
+                        "gap": "medium"
+                      },
+                      "children": [
+                        {
+                          "weight": 3,
+                          "node": {
+                            "id": "sic-body-scan",
+                            "type": "widget",
+                            "kind": "body-scan",
+                            "props": {
+                              "label": "Patient scan",
+                              "sites": [
+                                "cranial",
+                                "cardiac",
+                                "pulmonary",
+                                "hepatic",
+                                "renal",
+                                "spinal",
+                                "femoral",
+                                "tibial"
+                              ],
+                              "injured": [
+                                "hepatic"
+                              ],
+                              "tone": "info"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "injured": [
+                                    "hepatic",
+                                    "cardiac",
+                                    "cranial"
+                                  ]
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "injured": [
+                                    "hepatic",
+                                    "cardiac",
+                                    "cranial"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "weight": 4,
+                          "node": {
+                            "id": "sic-col-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 5,
+                                "node": {
+                                  "id": "sic-vital-signs",
+                                  "type": "widget",
+                                  "kind": "vital-signs",
+                                  "props": {
+                                    "label": "Vital signs",
+                                    "channels": [
+                                      "heart",
+                                      "pressure",
+                                      "oxygen",
+                                      "respiration",
+                                      "neural"
+                                    ],
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "heart": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 68,
+                                        "max": 78,
+                                        "volatility": 0.3
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 118,
+                                          "max": 156,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 38,
+                                          "max": 60,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    },
+                                    "pressure": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 112,
+                                        "max": 122,
+                                        "volatility": 0.2
+                                      }
+                                    },
+                                    "oxygen": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 96,
+                                        "max": 99,
+                                        "volatility": 0.2
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sic-divider-2",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "stepped",
+                                    "at": 60,
+                                    "code": "7721-B",
+                                    "tone": "accent",
+                                    "toneEnd": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "sic-spectrogram",
+                                  "type": "widget",
+                                  "kind": "spectrogram",
+                                  "props": {
+                                    "label": "Neural activity",
+                                    "bands": 14,
+                                    "tone": "accent"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "sic-divider-3",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "label": "Neural",
+                  "code": "47-118",
+                  "at": 58,
+                  "tone": "accent",
+                  "toneEnd": "primary"
+                }
+              }
+            },
+            {
+              "weight": 2,
+              "node": {
+                "id": "sic-col-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "column",
+                  "gap": "small"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "sic-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sic-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Tissue analysis",
+                              "code": "MED 2290",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sic-readout-list-3",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "CELL REGENERATION",
+                                  "84",
+                                  "%"
+                                ],
+                                [
+                                  "TISSUE DENSITY",
+                                  "1.06",
+                                  "G/CC"
+                                ],
+                                [
+                                  "SYNAPTIC RESPONSE",
+                                  "97",
+                                  "%"
+                                ],
+                                [
+                                  "BONE DENSITY",
+                                  "1.21",
+                                  "G/CC"
+                                ],
+                                [
+                                  "INFLAMMATION",
+                                  "12",
+                                  "%"
+                                ],
+                                [
+                                  "TOXIN LEVEL",
+                                  "0.03",
+                                  "PPM"
+                                ],
+                                [
+                                  "RADIATION DOSE",
+                                  "0.8",
+                                  "MSV"
+                                ],
+                                [
+                                  "ENZYME RATE",
+                                  "212",
+                                  "U/L"
+                                ],
+                                [
+                                  "DOPAMINE",
+                                  "38",
+                                  "NG/ML"
+                                ],
+                                [
+                                  "SEROTONIN",
+                                  "142",
+                                  "NG/ML"
+                                ],
+                                [
+                                  "ANTIBODIES",
+                                  "1.8",
+                                  "K/UL"
+                                ],
+                                [
+                                  "BILIRUBIN",
+                                  "0.7",
+                                  "MG/DL"
+                                ]
+                              ],
+                              "columns": 1,
+                              "tone": "secondary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 4
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 4
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "sic-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sic-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Treatment",
+                              "code": "MED 5-04",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sic-col-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "sic-row-5",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "stack",
+                                    "direction": "row",
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "node": {
+                                        "id": "sic-gauge",
+                                        "type": "widget",
+                                        "kind": "gauge",
+                                        "props": {
+                                          "label": "Sedation",
+                                          "value": 42,
+                                          "unit": "%",
+                                          "variant": "segmented",
+                                          "tone": "primary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 38,
+                                              "max": 46,
+                                              "volatility": 0.25
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "sic-gauge-2",
+                                        "type": "widget",
+                                        "kind": "gauge",
+                                        "props": {
+                                          "label": "Regenerator",
+                                          "value": 71,
+                                          "unit": "%",
+                                          "variant": "segmented",
+                                          "tone": "info"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 60,
+                                              "max": 80,
+                                              "volatility": 0.25
+                                            },
+                                            "byState": {
+                                              "red-alert": {
+                                                "min": 5,
+                                                "max": 30,
+                                                "volatility": 0.8
+                                              },
+                                              "damaged": {
+                                                "min": 5,
+                                                "max": 30,
+                                                "volatility": 0.9
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sic-scan-progress",
+                                  "type": "widget",
+                                  "kind": "scan-progress",
+                                  "props": {
+                                    "label": "Scanning tissue",
+                                    "seconds": 14,
+                                    "tone": "accent"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sic-row-6",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "stack",
+                                    "direction": "row",
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "node": {
+                                        "id": "sic-button",
+                                        "type": "widget",
+                                        "kind": "button",
+                                        "props": {
+                                          "label": "Regenerate",
+                                          "tone": "primary"
+                                        },
+                                        "actions": [
+                                          {
+                                            "do": "sound",
+                                            "sound": "confirm"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "sic-button-2",
+                                        "type": "widget",
+                                        "kind": "button",
+                                        "props": {
+                                          "label": "Sedate",
+                                          "tone": "accent"
+                                        },
+                                        "actions": [
+                                          {
+                                            "do": "sound",
+                                            "sound": "confirm"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "sic-button-3",
+                                        "type": "widget",
+                                        "kind": "button",
+                                        "props": {
+                                          "label": "Isolate",
+                                          "tone": "danger"
+                                        },
+                                        "actions": [
+                                          {
+                                            "do": "sound",
+                                            "sound": "confirm"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "sic-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "Patient stable. Biobed 1 scan running",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Trauma team to biobed 1",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

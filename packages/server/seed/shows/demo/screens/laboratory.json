@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 2,
+  "id": "laboratory",
+  "name": "Science laboratory",
+  "tags": [
+    "demo",
+    "lcars",
+    "console",
+    "science"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "console"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "lab-title-9",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Science laboratory",
+            "code": "LAB 47-3047",
+            "tone": "info"
+          }
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Compounds",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Genome",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Isotopes",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Alloys",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Sickbay",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "sickbay"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Cartography",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "stellar-cartography"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "lab-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "lab-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Analyse",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "lab-button-9",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Titrate",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "lab-button-10",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Irradiate",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "lab-button-11",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Compare",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "lab-button-12",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Seal chamber",
+            "tone": "danger"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "lab-col-4",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "lab-row-2",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "lab-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "lab-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Compound analysis",
+                              "code": "LAB 7-22",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "lab-row",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "medium"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "lab-molecule",
+                                  "type": "widget",
+                                  "kind": "molecule",
+                                  "props": {
+                                    "label": "Compound 7-gamma",
+                                    "atoms": 22,
+                                    "tone": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "lab-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "PURITY",
+                                        "99.2",
+                                        "%"
+                                      ],
+                                      [
+                                        "BINDING ENERGY",
+                                        "4.61",
+                                        "EV"
+                                      ],
+                                      [
+                                        "REACTION RATE",
+                                        "0.38",
+                                        "MOL/S"
+                                      ],
+                                      [
+                                        "MELTING POINT",
+                                        "1184",
+                                        "K"
+                                      ],
+                                      [
+                                        "DENSITY",
+                                        "7.24",
+                                        "G/CC"
+                                      ],
+                                      [
+                                        "HALF LIFE",
+                                        "42.6",
+                                        "H"
+                                      ],
+                                      [
+                                        "PHASE ANGLE",
+                                        "118",
+                                        "DEG"
+                                      ],
+                                      [
+                                        "SPIN",
+                                        "0.5"
+                                      ],
+                                      [
+                                        "CHARGE",
+                                        "-2",
+                                        "E"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "secondary"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "lab-panel-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "lab-title-2",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Genome sequence",
+                              "code": "LAB 44-1",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "lab-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "lab-dna-helix",
+                                  "type": "widget",
+                                  "kind": "dna-helix",
+                                  "props": {
+                                    "pairs": 36,
+                                    "markers": 3,
+                                    "tone": "accent"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "lab-divider",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "pills",
+                                    "code": "G-7",
+                                    "tone": "accent",
+                                    "toneEnd": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "lab-readout-list-2",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "SPECIES MATCH",
+                                        "98.7",
+                                        "%"
+                                      ],
+                                      [
+                                        "MUTATIONS",
+                                        "3"
+                                      ],
+                                      [
+                                        "COVERAGE",
+                                        "91.4",
+                                        "%"
+                                      ],
+                                      [
+                                        "GENETIC DRIFT",
+                                        "0.02"
+                                      ],
+                                      [
+                                        "TELOMERE",
+                                        "9.1",
+                                        "KB"
+                                      ],
+                                      [
+                                        "BASE PAIRS",
+                                        "3.2",
+                                        "GBP"
+                                      ]
+                                    ],
+                                    "columns": 2,
+                                    "bars": false,
+                                    "tone": "accent"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "lab-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "label": "Sample 47",
+                  "code": "LAB-3021",
+                  "at": 40,
+                  "flip": true,
+                  "tone": "primary",
+                  "toneEnd": "accent"
+                }
+              }
+            },
+            {
+              "weight": 2.4,
+              "node": {
+                "id": "lab-row-3",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "lab-panel-3",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bracket"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "lab-title-3",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Subspace field",
+                              "code": "LAB 90-1",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "lab-field-map",
+                            "type": "widget",
+                            "kind": "field-map",
+                            "props": {
+                              "view": "contour",
+                              "sources": 4,
+                              "unit": "MC",
+                              "tone": "secondary"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "lab-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "lab-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Quantum signature",
+                              "code": "LAB 3-14",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "lab-col-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "lab-spectrum",
+                                  "type": "widget",
+                                  "kind": "spectrum",
+                                  "props": {
+                                    "bands": 40,
+                                    "tone": "primary"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy"
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "lab-divider-3",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "double",
+                                    "code": "QX-2",
+                                    "tone": "secondary",
+                                    "toneEnd": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "lab-spectrogram",
+                                  "type": "widget",
+                                  "kind": "spectrogram",
+                                  "props": {
+                                    "bands": 12,
+                                    "tone": "info"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.4,
+                    "node": {
+                      "id": "lab-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "lab-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Containment",
+                              "code": "LAB 12-0",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "lab-col-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "lab-gauge",
+                                  "type": "widget",
+                                  "kind": "gauge",
+                                  "props": {
+                                    "label": "Field strength",
+                                    "value": 98,
+                                    "unit": "%",
+                                    "variant": "segmented",
+                                    "tone": "info",
+                                    "dangerBelow": 60
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 96,
+                                        "max": 100,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 20,
+                                          "max": 70,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 20,
+                                          "max": 70,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "lab-gauge-2",
+                                  "type": "widget",
+                                  "kind": "gauge",
+                                  "props": {
+                                    "label": "Chamber pressure",
+                                    "value": 42,
+                                    "unit": "%",
+                                    "variant": "segmented",
+                                    "tone": "accent"
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 38,
+                                        "max": 46,
+                                        "volatility": 0.25
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "lab-readout-list-3",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "CHAMBER TEMP",
+                                        "4.0",
+                                        "C"
+                                      ],
+                                      [
+                                        "LEAK RATE",
+                                        "0.4",
+                                        "PPM"
+                                      ],
+                                      [
+                                        "HUMIDITY",
+                                        "31",
+                                        "%"
+                                      ],
+                                      [
+                                        "RADIATION",
+                                        "2.6",
+                                        "MSV"
+                                      ],
+                                      [
+                                        "AIRFLOW",
+                                        "12.8",
+                                        "L/S"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "primary"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 3
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 3
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "lab-col-5",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 1,
+              "node": {
+                "id": "lab-clock",
+                "type": "widget",
+                "kind": "clock",
+                "props": {
+                  "format": "stardate",
+                  "label": "Stardate",
+                  "tone": "secondary"
+                }
+              }
+            },
+            {
+              "node": {
+                "id": "lab-divider-4",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "blocks",
+                  "code": "K-794",
+                  "tone": "accent",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 3,
+              "node": {
+                "id": "lab-panel-6",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "rails"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "lab-title-6",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Specimen log",
+                        "code": "LAB 88",
+                        "tone": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "lab-data-grid",
+                      "type": "widget",
+                      "kind": "data-grid",
+                      "props": {
+                        "columns": [
+                          "Sample",
+                          "Type",
+                          "State"
+                        ],
+                        "rows": [
+                          [
+                            "47-A",
+                            "Tissue",
+                            "Stable"
+                          ],
+                          [
+                            "47-B",
+                            "Alloy",
+                            "Stable"
+                          ],
+                          [
+                            "48-A",
+                            "Plasma",
+                            "Active"
+                          ],
+                          [
+                            "48-C",
+                            "Spore",
+                            "Sealed"
+                          ],
+                          [
+                            "49-D",
+                            "Crystal",
+                            "Stable"
+                          ],
+                          [
+                            "50-A",
+                            "Isotope",
+                            "Active"
+                          ],
+                          [
+                            "51-F",
+                            "Enzyme",
+                            "Stable"
+                          ]
+                        ],
+                        "highlight": 3,
+                        "tone": "secondary"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 2,
+              "node": {
+                "id": "lab-panel-7",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "lab-title-7",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Isotope decay",
+                        "code": "LAB 60-6",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "lab-sparkline",
+                      "type": "widget",
+                      "kind": "sparkline",
+                      "props": {
+                        "label": "Count rate",
+                        "min": 0,
+                        "max": 100,
+                        "points": 60,
+                        "tone": "primary"
+                      },
+                      "bind": {
+                        "value": {
+                          "ambient": {
+                            "kind": "walk",
+                            "min": 30,
+                            "max": 80,
+                            "volatility": 0.25
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 3,
+              "node": {
+                "id": "lab-panel-8",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bottom-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "lab-title-8",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Trace elements",
+                        "code": "LAB 21-5",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "lab-readout-list-4",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "DILITHIUM",
+                            "0.41",
+                            "%"
+                          ],
+                          [
+                            "TRITANIUM",
+                            "12.8",
+                            "%"
+                          ],
+                          [
+                            "DURANIUM",
+                            "6.3",
+                            "%"
+                          ],
+                          [
+                            "POLYDEUTERIUM",
+                            "0.09",
+                            "%"
+                          ],
+                          [
+                            "VERTERIUM",
+                            "1.17",
+                            "%"
+                          ],
+                          [
+                            "KEMOCITE",
+                            "0.02",
+                            "%"
+                          ],
+                          [
+                            "ARGON",
+                            "0.93",
+                            "%"
+                          ],
+                          [
+                            "XENON",
+                            "0.004",
+                            "%"
+                          ]
+                        ],
+                        "columns": 1,
+                        "tone": "info"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "lab-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "Sample 47 under analysis",
+            "size": "small",
+            "tone": "secondary"
+          }
+        }
+      }
+    ]
+  }
+}
