@@ -84,7 +84,7 @@ as checklists with a one-line summary; a trigger lists the controls with actions
 ## Ship schematic: the Norway class from its model
 
 A new **ship schematic** element draws a real ship, traced from the Norway class Blender model: from above,
-the side or the front, or turning in three dimensions as a holographic lines plan. A mode says what the drawing
+the side or the front, or turning in three dimensions as line art with the hidden edges faint. A mode says what the drawing
 is for. **Tactical** draws the shield bubble (it thins and turns amber, then red, as shields fall) and lights
 the phaser arrays and torpedo launcher when weapons are armed. **Engineering** shows the warp core breathing and
 power flowing along the conduits to the nacelles, impulse engines and deflector, faster with more power, with
@@ -113,7 +113,8 @@ turning in the side panel. Red alert arms the weapons; the damaged state turns e
 |---|---|---|
 | ![Views in LCARS](ship/views.png) | ![Views in the HUD](ship/views-hud.png) | ![Views on the terminal](ship/views-crt.png) |
 
-**Bow up in tall boxes**, and the turning view a few seconds apart:
+**Bow up in tall boxes**, and the turning view a few seconds apart. It used to be a lines plan of cross
+sections; it now draws the ship's own edges and hides the ones behind the hull:
 
 ![Dorsal views bow up](ship/bow-up.png)
 
@@ -132,11 +133,14 @@ strokes only):
 
 - `tools/ships/` traces the model once, offline, with Blender as a Python module: Freestyle line art for each
   view, outlines from the render's alpha, each system's outline, label anchor and whether the hull hides it,
-  windows, deck lines, and a lines plan cut through the solid that depth maps along three axes enclose. The
+  windows, deck lines, and for the turning view the model's feature edges in three dimensions with a light
+  closed shell of the hull (the solid that depth maps along three axes enclose, decimated to 2,400 triangles). The
   result is `packages/themes/src/ships/norway.json`, in metres, checked against a Zod schema when it loads.
 - The renderer is one SVG per view. Labels are sized from the text around them, spread so they never overlap,
-  and the least important are dropped when a band is full. The turning view projects about 1,700 points at 20
-  frames a second; displays that agree on the time agree on the angle.
+  and the least important are dropped when a band is full. The turning view projects about 10,000 points at 20
+  frames a second onto a canvas, draws the shell into a small depth buffer and draws each edge bright where one
+  of its faces turns towards the viewer and the shell does not hide it, faint otherwise; displays that agree on
+  the time agree on the angle.
 - Generated screens get it too: tactical ones follow the shields and arm in an alert, engineering ones follow
   the core's power.
 - Adding a ship: see the `ships` skill (`.claude/skills/ships/SKILL.md`).

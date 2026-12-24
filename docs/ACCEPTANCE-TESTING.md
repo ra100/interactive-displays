@@ -74,12 +74,18 @@ Start the server on a fresh data directory (or copy `schematic.json` and `tactic
    shuttlebay); a misspelt system is refused. Bind Shields or Power to a signal.
 9. **Generate.** Generate Tactical or Main engineering a few times: some seeds include the ship, following the
    shields or the core's power.
+10. **Turning view.** Watch the turning ship in the master systems display's side panel for a full turn (40 s).
+    It reads as the Norway class at every angle: saucer, pylons and nacelles drawn as line art, with the edges on
+    the far side and underneath faint, never drawn bright through the hull. It turns smoothly on a 4K panel (no
+    stutter), and two displays showing it agree on the angle. Check it in Holo HUD (glowing) and Terminal too.
 
 ### Known limitations
 
 - One ship class so far (Norway). Other classes need a model and a run of `tools/ships` (see the `ships` skill).
 - The warp core and the power conduits are placed by hand in the extraction config; the model has no interior.
-- The display bundle carries every class's data (about 55 KB compressed each).
+- The display bundle carries every class's data (about 117 KB compressed each, half of it the turning view).
+- The turning view hides edges behind a coarse shell of the hull, so an edge right at a silhouette can flicker
+  between bright and faint as the ship turns.
 
 ## Instruments and panels
 
