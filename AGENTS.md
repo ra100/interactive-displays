@@ -57,7 +57,8 @@ packages/
             mcp/            MCP at /mcp (Streamable HTTP, stateless): tools, resources and prompts over the same
                             command layer; publishing and live control only when the operator allows them
             realtime.ts     Socket.io adapter: display snapshots, tool overviews, watched drafts
-            storage/        data directory: atomic JSON writes, revision history, published copies, assets
+            storage/        data directory: atomic JSON writes, revision history, published copies, assets; archive.ts
+                            exports and imports a show as a .zip
             seed/           LCARS demo show copied into an empty data directory on first start
   app/      React 19 + Vite SPA
             runtime/  ScreenView, NodeView (stack, grid, canvas, frame), WidgetView, DecorView; live.ts
@@ -68,7 +69,7 @@ packages/
             operator/ /operator (lazy): cues (GO, space bar, record what is on air), state buttons, blackout,
                       live value sliders, Look (theme, variant, size, sound pack), display switches, display cards
                       (assign, size, identify, QR, video transport, send back)
-            builder/  /builder (lazy): library/ (screens, templates, Generate dialog, signals), generation.ts
+            builder/  /builder (lazy): library/ (screens, templates, Generate dialog, signals, shows), generation.ts
                       (generator inputs from the show and theme, regenerate and reroll) and editor/ (session with undo
                       and rebase, outline, preview with drag-and-drop, edge and grid resizing and quick layout
                       buttons, inspector with live values and actions, history, assets, send to display)
@@ -76,7 +77,8 @@ packages/
 tests/e2e/  Playwright, against the built app served by the real server
 tools/ships/ Python (Blender's bpy) that traces a ship model into packages/themes/src/ships/<class>.json
 data/       runtime data (gitignored): settings.json, shows/<id>/{show,runtime}.json, shows/<id>/screens/
-            (drafts and .history/), shows/<id>/published/, shows/<id>/assets/
+            (drafts and .history/), shows/<id>/published/, shows/<id>/assets/; deleted shows in
+            shows/.trash/
 ```
 
 **Import boundaries:** `core` imports only `zod`. `content` imports only `core`. Theme manifests import only `core`
@@ -102,7 +104,11 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   `on` (`self` by default, `others`, `all`, or `{ displays, screens }`: named displays and any display showing a
   named screen); any action takes `after` (seconds). Reaching other displays counts as show-wide; triggers nest
   three deep at most; delayed actions are dropped when the cues go back to the top.
+- A data directory holds several shows and `settings.json` names the active one. `activateShow` swaps it in place and
+  emits `switched`; nothing may keep show data outside `service.loaded()`, and the tools remount (keyed by show id).
+  A show travels as a `.zip` (`storage/archive.ts`), which only ever unpacks paths `isShowFile` allows.
 - A show has a running order of `cues`; each sets the state, shared values, display screens and videos at once.
+  A cue's `follow` (seconds) runs the next one by itself; hold, reset, GO, blackout and a show switch cancel it.
   The operator's GO runs the next one; the last cue run survives a restart. A press goes to the server as `press { nodeId, value? }`; the server decides what it may do.
 - One-click generation: a content pack recipe (systems, readings with alert ranges, buttons, nav labels) plus a
   seed, density and display shape gives a screen. The same inputs always give the same screen; locked nodes keep

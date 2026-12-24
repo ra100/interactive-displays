@@ -13,7 +13,7 @@ is no server build step: relative imports keep their `.ts` extension and only er
 
 `src/showService.ts` is the single write path. REST (`src/http/api.ts`), Socket.io (`src/realtime.ts`) and later
 MCP are thin adapters over it. Every command validates its input, persists, then emits a `ShowEvent`
-(`screen`, `published`, `state`, `display`, `identify`, `reload`, `preview`, `show`, `signals`, `video`, …) that
+(`screen`, `published`, `switched`, `state`, `display`, `identify`, `reload`, `preview`, `show`, `signals`, `video`, …) that
 the realtime adapter turns into snapshots or small events. Writes that read-check-save (screens, displays) run through a queue, so two edits
 on the same revision cannot both land. State changes are broadcast before they are saved: the 100 ms budget is
 for displays.
@@ -31,6 +31,14 @@ server restarts.
 and only changes go out, merged into one `signals` event at most every 100 ms. Ambient signals and clocks never
 reach the server: every display works them out from the same seed. Sampling lives in `core/signals`, so the
 server and the displays agree.
+
+**Several shows.** `loaded` is the active show with its content overlays. `activateShow` runs in the write queue: it
+saves the old runtime state, writes `settings.json`, drops timers, previews and navigation, swaps `loaded` and emits
+`switched`, on which realtime sends every display a snapshot. Read `service.loaded()` per call; never capture it.
+New, copied and imported shows are built in `shows/.new-*` and renamed into place (`addShow`).
+
+**Timed cues.** A cue with `follow` schedules the next one (`followAfter`), in memory only. The overview's
+`follow { at, inMs }` drives the operator's countdown.
 
 **Controls.** A display emits `press { nodeId, value? }`. `press.ts` finds the node on the screen that display
 shows and accepts it only if it is a visible interactive widget with actions. The server runs `navigate` and
@@ -62,6 +70,13 @@ Reads are open. With `EDITOR_TOKEN` set, every other method under `/api/` needs 
 | `POST /api/cues/go` | runs the cue after the last one run → `{ cue, skipped }`; 409 after the last cue |
 | `POST /api/cues/:id/run` | runs one cue out of order |
 | `POST /api/cues/reset` | back to the top; nothing on the displays changes |
+| `POST /api/cues/hold` | stops a timed cue (`follow`) that is waiting → `{ held }` |
+| `GET /api/shows` | `{ shows }`: id, name, screens, modified, active |
+| `POST /api/shows` | `{ name, copyOf? }`: a full copy, or an empty show with the running one's look, states, signals and displays (201) |
+| `POST /api/shows/import` | the `.zip` as raw `application/zip` body (≤ 2 GB, streamed) → `{ show, skipped }` (201); never replaces or activates a show, AI switches off |
+| `GET /api/shows/:id/export` | the show as a `.zip`, without runtime state and trash |
+| `POST /api/shows/:id/activate` | puts the show on every display (422 when it cannot be read) |
+| `DELETE /api/shows/:id` | moves it to `shows/.trash/`; 409 for the running show |
 | `GET /api/content` | `{ packs }`: content packs with the show's saved recipes and blocks merged in |
 | `PUT /api/content/:pack/recipes` | a recipe; added or replaced by id if the pack stays valid (422 with issues) |
 | `PUT /api/content/:pack/blocks` | a block, the same way |
