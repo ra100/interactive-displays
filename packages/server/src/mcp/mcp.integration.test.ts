@@ -57,7 +57,7 @@ describe("MCP endpoint", () => {
     await start();
     const client = await connect();
     expect((await call(client, "create_show", { name: "Night shoot" })).data).toMatchObject({ id: "night-shoot", screens: 0, active: false });
-    expect((await call(client, "create_show", { name: "Copy", copyOf: "demo" })).data).toMatchObject({ id: "copy", screens: 11 });
+    expect((await call(client, "create_show", { name: "Copy", copyOf: "demo" })).data).toMatchObject({ id: "copy", screens: 14 });
     expect((await call(client, "create_show", { name: "X", copyOf: "nope" })).isError).toBe(true);
     expect((await call(client, "list_shows")).data).toEqual(
       expect.arrayContaining([

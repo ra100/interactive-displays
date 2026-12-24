@@ -194,6 +194,13 @@ describe("turnTree", () => {
       expect(direction(turned, "side")).toBe("row");
     });
 
+    it("leaves a side panel alone where it lies across the screen both ways", () => {
+      for (const archetype of ["split", "s-curve"] as const) {
+        const banded: Node = { ...container(frame, "frame"), layout: { kind: "frame", archetype } };
+        expect(direction(turnTree(banded, "landscape", "portrait"), "side")).toBe("column");
+      }
+    });
+
     it("keeps a panel's heading on top when it lays the panel along a band", () => {
       const panel = node({
         id: "frame",

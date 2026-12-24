@@ -597,7 +597,7 @@
 /* Base renderers the theme does not replace (cascades, grids, sliders…) get the terminal's square corners and
    type from the tokens; a few touches make them sit right. */
 .screen[data-theme="crt"] .base-data-grid {
-  font-size: calc(3 * var(--u));
+  font-size: min(calc(100cqh / var(--rows) / 1.6), calc(100cqw / var(--cols) / 5), calc(3 * var(--u)));
 }
 
 .screen[data-theme="crt"] .base-data-grid th {
