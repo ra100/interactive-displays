@@ -24,6 +24,7 @@ beforeEach(() => {
     if (method === "POST" && path.endsWith("/duplicate")) return { status: 201, body: { screen: { id: "bridge-copy", name: "Bridge copy" } } };
     if (method === "DELETE") return { body: { deleted: path.split("/")[3] } };
     if (method === "PUT" && path === "/api/show/signals") return { body: { signals: [] } };
+    if (path === "/api/ready-made") return { body: { screens: [{ ...sampleScreen("sickbay", "Sickbay"), section: "medical" }] } };
     if (path === "/api/shows") return method === "GET" ? { body: { shows } } : { status: 201, body: { show: { ...shows[1], name: "Pilot copy" } } };
     if (path === "/api/shows/import") return { status: 422, body: { error: "This is not a show file: it has no show.json" } };
     if (path.endsWith("/activate")) return { body: { active: "pilot" } };
@@ -128,6 +129,23 @@ describe("screen library", () => {
           root: expect.objectContaining({ layout: { kind: "frame", archetype: "dashboard" } }),
         }),
       }),
+    ]);
+  });
+
+  it("adds a finished screen under its own name, or one typed for it", async () => {
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "New screen" }));
+    const dialog = within(screen.getByRole("dialog", { name: "New screen" }));
+    await userEvent.click(await dialog.findByRole("radio", { name: /Sickbay/ }));
+    expect(dialog.getByLabelText("Name")).toHaveValue("Sickbay");
+    expect(dialog.getByLabelText("Section")).toHaveValue("medical");
+    await userEvent.clear(dialog.getByLabelText("Name"));
+    await userEvent.type(dialog.getByLabelText("Name"), "Ward 2");
+    await userEvent.click(dialog.getByRole("button", { name: "Create and edit" }));
+
+    expect(await screen.findByText("Editing")).toBeInTheDocument();
+    expect(writes()).toEqual([
+      expect.objectContaining({ path: "/api/screens", body: expect.objectContaining({ id: "ward-2", name: "Ward 2", section: "medical", root: sampleScreen("sickbay", "Sickbay").root }) }),
     ]);
   });
 

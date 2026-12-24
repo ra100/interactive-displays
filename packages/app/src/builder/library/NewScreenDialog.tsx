@@ -1,12 +1,16 @@
-import { IdSchema, type Profile, ProfileSchema, type Show, slugify, uniqueId } from "@interactive-displays/core";
+import { IdSchema, type Profile, ProfileSchema, type Screen, type Show, slugify, uniqueId } from "@interactive-displays/core";
 import { useId, useMemo, useState } from "react";
 import { Dialog } from "../../tools/Dialog.tsx";
 import { ScreenThumbnail } from "../../tools/ScreenThumbnail.tsx";
-import { buildScreen, type NewScreen, TEMPLATE_IDS, TEMPLATES, type TemplateId } from "./templates.ts";
+import { buildScreen, TEMPLATE_IDS, TEMPLATES, type TemplateId } from "./templates.ts";
+import { useReadyMade } from "./useReadyMade.ts";
 
 const ASPECTS = ProfileSchema.shape.aspect.unwrap().options;
 
-// Name, id, section, aspect and a starting layout; each template shows as a live thumbnail in the show's theme.
+// What the new screen starts as: an empty layout, or a finished screen that comes with the server.
+type Start = { template: TemplateId } | { ready: Screen };
+
+// Name, id, section, aspect and a start; each layout and ready-made screen shows as a thumbnail in the show's theme.
 export const NewScreenDialog = ({
   theme,
   scale,
@@ -19,17 +23,23 @@ export const NewScreenDialog = ({
   scale?: number;
   takenIds: ReadonlySet<string>;
   sections: string[];
-  onCreate: (screen: NewScreen) => Promise<string | undefined>;
+  onCreate: (screen: Screen) => Promise<string | undefined>;
   onClose: () => void;
 }) => {
-  const [name, setName] = useState("");
+  const readyMade = useReadyMade();
+  // Until they are typed, name and section come from the chosen ready-made screen.
+  const [typedName, setName] = useState<string | undefined>(undefined);
   const [customId, setCustomId] = useState<string | undefined>(undefined);
-  const [section, setSection] = useState("");
-  const [template, setTemplate] = useState<TemplateId>("sidebar");
+  const [typedSection, setSection] = useState<string | undefined>(undefined);
+  const [start, setStart] = useState<Start>({ template: "sidebar" });
   const [aspect, setAspect] = useState<Profile["aspect"]>("16:9");
   const [error, setError] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const formId = useId();
+  const ready = "ready" in start ? start.ready : undefined;
+  const template = "template" in start ? start.template : undefined;
+  const name = typedName ?? ready?.name ?? "";
+  const section = typedSection ?? ready?.section ?? "";
 
   const id = customId ?? (name.trim() ? uniqueId(slugify(name), takenIds) : "");
   const idProblem = (() => {
@@ -51,7 +61,8 @@ export const NewScreenDialog = ({
   const submit = async () => {
     if (!name.trim() || !id || idProblem) return;
     setBusy(true);
-    const problem = await onCreate({ template, id, name: name.trim(), section: sectionId || undefined, aspect });
+    const { section: _section, ...unfiled } = ready ?? buildScreen({ template: template ?? "sidebar", id, name: name.trim(), aspect });
+    const problem = await onCreate({ ...unfiled, id, name: name.trim(), ...(sectionId ? { section: sectionId } : {}) });
     setBusy(false);
     if (problem) setError(problem);
   };
@@ -98,7 +109,7 @@ export const NewScreenDialog = ({
           </label>
           <label className="tool-field">
             <span className="tool-label">Aspect</span>
-            <select className="tool-select" value={aspect} onChange={(event) => setAspect(event.target.value as Profile["aspect"])}>
+            <select className="tool-select" value={ready?.profile.aspect ?? aspect} disabled={Boolean(ready)} onChange={(event) => setAspect(event.target.value as Profile["aspect"])}>
               {ASPECTS.map((each) => (
                 <option key={each}>{each}</option>
               ))}
@@ -110,13 +121,26 @@ export const NewScreenDialog = ({
           <legend className="tool-label">Start from</legend>
           {TEMPLATE_IDS.map((each) => (
             <label key={each} className="template-card" data-selected={template === each}>
-              <input type="radio" name="template" value={each} checked={template === each} onChange={() => setTemplate(each)} />
+              <input type="radio" name="template" value={each} checked={template === each} onChange={() => setStart({ template: each })} />
               {previews[each] ? <ScreenThumbnail screen={previews[each]} theme={theme} scale={scale} /> : null}
               <span className="template-card__label">{TEMPLATES[each].label}</span>
               <span className="template-card__description">{TEMPLATES[each].description}</span>
             </label>
           ))}
         </fieldset>
+
+        {readyMade.length > 0 ? (
+          <fieldset className="new-screen__templates new-screen__templates--ready">
+            <legend className="tool-label">Or add a finished screen</legend>
+            {readyMade.map((each) => (
+              <label key={each.id} className="template-card" data-selected={ready?.id === each.id}>
+                <input type="radio" name="template" value={`ready:${each.id}`} checked={ready?.id === each.id} onChange={() => setStart({ ready: each })} />
+                <ScreenThumbnail screen={each} theme={theme} scale={scale} />
+                <span className="template-card__label">{each.name}</span>
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
 
         {error ? <p className="tool-error">{error}</p> : null}
         <footer className="dialog__actions">

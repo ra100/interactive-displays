@@ -111,7 +111,7 @@ const readScreen = async (file: string, decor: DecorCatalog, log: Log): Promise<
   return result.value;
 };
 
-const loadScreens = async (dir: string, decor: DecorCatalog, log: Log): Promise<Map<string, Screen>> => {
+export const loadScreens = async (dir: string, decor: DecorCatalog, log: Log): Promise<Map<string, Screen>> => {
   const screens = new Map<string, Screen>();
   const files = (await exists(dir)) ? await readdir(dir) : [];
 
