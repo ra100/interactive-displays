@@ -25,7 +25,8 @@ A content pack is data: `packages/content/src/<pack>/` holds `vocab.json`, `bloc
    - `readings` (up to 40): name, unit, `range` and `precision` of the small print that fills `readouts` lists after
      the system's own readings. Give at least 20, or lists fall back to made-up channel names.
    - `systems[].instruments` (up to 8): drawings that suit the system (`vital-signs`, `body-scan`, `dna-helix`,
-     `molecule`, `field-map`, `spectrogram`, `star-system`, `sensor-sweep`, `waveform`…).
+     `molecule`, `field-map`, `spectrogram`, `star-system`, `sensor-sweep`, `transporter`, `power-flow`, `deck-plan`, `message-log`, `waveform`…). Put the system the section is known
+     for first, with its signature instrument first: most screens lead with it.
    - `alert.emphasise`: reading ids that turn danger and flash in an alert; `alert.status`: alert status lines.
    - `blocks.prefer` / `blocks.avoid`: block ids.
 3. Add it to the `recipes` list in `pack.ts`.

@@ -38,6 +38,36 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## Ship stations and live lists
+
+Four more widgets (transporter pad, power flow, deck plan, message log) and three more screens; six older demo screens
+are filled up. Small reading lists can follow live values. `SHOWCASE=stations pnpm test:e2e showcase` captures these.
+
+![Transporter room](stations/transporter-room.png)
+
+![Security office](stations/security-office.png)
+
+![Communications](stations/comms.png)
+
+| Bridge | Engineering |
+|---|---|
+| ![Bridge operations](stations/bridge.png) | ![Main engineering](stations/engineering.png) |
+| ![Operations](stations/operations.png) | ![Tactical](stations/tactical.png) |
+| ![Long range sensors](stations/sensors.png) | ![Security office in red alert](stations/security-office-red-alert.png) |
+
+| Holo HUD | Terminal | Portrait |
+|---|---|---|
+| ![Transporter room in the HUD](stations/transporter-room-hud.png) | ![Transporter room on the terminal](stations/transporter-room-crt.png) | <img src="stations/bridge-portrait.png" alt="Bridge on a portrait display" width="200" /> |
+
+**Finished screens** can be added to any show from New screen:
+
+![New screen dialog with finished screens](stations/new-screen.png)
+
+| Transporter pad | Power flow |
+|---|---|
+| ![Transporter pad in every slot](stations/gallery-transporter-pad.png) | ![Power flow in every slot](stations/gallery-power-flow.png) |
+| ![Deck plan in every slot](stations/gallery-deck-plan.png) | ![Message log in every slot](stations/gallery-message-log.png) |
+
 ## Denser screens: science, medical and scans
 
 Screens now fill the panel: lists of small readings, scans and graphs side by side, parted by separators instead of

@@ -117,6 +117,7 @@ Reads are open. With `EDITOR_TOKEN` set, every other method under `/api/` needs 
 | `PUT /api/displays/:id/preview` | `{ screen }`: show that draft on the display |
 | `DELETE /api/displays/:id/preview` | end the preview |
 | `GET /api/assets` | uploaded files with kind, type, size |
+| `GET /api/ready-made` | the seed's demo screens that need no files, fitted to the active show (`readyMade.ts`); add one with `POST /api/screens` |
 | `PUT /api/assets/:name` | raw file body (≤ 100 MB); served at `/media/<name>` |
 | `DELETE /api/assets/:name` | remove a file |
 
@@ -130,7 +131,7 @@ and test both (`mcp.integration.test.ts` uses the SDK client).
 - Discover: `get_catalog`, `get_theme`, `list_screens`, `get_screen` (outline or json, draft or published),
   `list_displays`, `list_recipes`, `list_blocks`.
 - Make and edit: `generate_screen`, `generate_suite`, `regenerate`, `apply_ops` (always `respectLocks`),
-  `create_screen`, `lint_screen`, `save_recipe`, `save_block`.
+  `create_screen`, `list_ready_made`, `add_ready_made`, `lint_screen`, `save_recipe`, `save_block`.
 - See: `render_preview` returns a PNG of a draft, or of one node close up (`src/pictures.ts`). The server opens the
   app's `/preview` page in a headless browser and leaves the snapshot on it, so unsaved documents work too: Fill with
   AI's `see` tool draws its working copy. One picture at a time; the browser closes after a minute without use.
