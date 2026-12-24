@@ -168,9 +168,6 @@ export const CuePanel = ({
                   {cueSummary(cue, overview)}
                   {cue.note ? ` · ${cue.note}` : ""}
                 </span>
-                {index < cues.length - 1 ? (
-                  <FollowField cue={cue} onChange={(seconds) => onSave(withFollow(cues, cue.id, seconds))} />
-                ) : null}
               </span>
               <span className="cue-row__actions">
                 <button type="button" className="tool-button tool-button--small" onClick={() => onRun(cue.id)}>
@@ -203,6 +200,9 @@ export const CuePanel = ({
                   ✕
                 </button>
               </span>
+              {index < cues.length - 1 ? (
+                <FollowField cue={cue} onChange={(seconds) => onSave(withFollow(cues, cue.id, seconds))} />
+              ) : null}
             </li>
           ))}
         </ol>
