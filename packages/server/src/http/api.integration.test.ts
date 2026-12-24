@@ -222,6 +222,20 @@ describe("publishing and revisions", () => {
     expect(reverted.body.screen.root).toEqual(old.body.screen.root);
   });
 
+  it("offers the demo show's screens, fitted to a show that has none of its signals", async () => {
+    await server.api("POST", "/api/shows", { name: "Pilot" });
+    await server.api("POST", "/api/shows/pilot/activate");
+    expect((await server.api("PUT", "/api/show/signals", { signals: [] })).status).toBe(200);
+    const { body } = await server.api<{ screens: Screen[] }>("GET", "/api/ready-made");
+    expect(body.screens.map((screen) => screen.id)).toEqual(expect.arrayContaining(["sickbay", "stellar-cartography", "laboratory"]));
+    expect(JSON.stringify(body.screens).includes('"signal":')).toBe(false);
+    for (const screen of body.screens) {
+      const created = await server.api<{ screen: Screen }>("POST", "/api/screens", { ...screen, id: `new-${screen.id}` });
+      expect(created.status, screen.id).toBe(201);
+      expect(created.body.screen.published).toBeUndefined();
+    }
+  });
+
   it("duplicates and deletes screens", async () => {
     const copy = await server.api<{ screen: Screen }>("POST", "/api/screens/tactical/duplicate", { name: "Weapons" });
     expect(copy.status).toBe(201);

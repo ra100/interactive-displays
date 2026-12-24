@@ -14,7 +14,6 @@ import { GenerateDialog } from "./GenerateDialog.tsx";
 import { NewScreenDialog } from "./NewScreenDialog.tsx";
 import { ShowsDialog } from "./ShowsDialog.tsx";
 import { SignalsDialog } from "./SignalsDialog.tsx";
-import { buildScreen, type NewScreen } from "./templates.ts";
 import "./library.css";
 
 const matches = (screen: ScreenSummary, query: string) => {
@@ -45,8 +44,8 @@ const Library = ({ overview, connection }: Tools) => {
   const sections = [...new Set(overview.screens.flatMap((screen) => screen.section ?? []))].sort();
   const live = useMemo(() => ({ signals: overview.show.signals, store: connection.signals }), [overview.show.signals, connection.signals]);
 
-  const create = async (input: NewScreen) => {
-    const result = await api("POST", "/api/screens", buildScreen(input));
+  const create = async (input: Screen) => {
+    const result = await api("POST", "/api/screens", input);
     if (!result.ok) return result.issues?.[0]?.message ?? result.error;
     navigate(`/builder/${input.id}`);
     return undefined;

@@ -14,6 +14,7 @@ import { registerApi } from "./http/api.ts";
 import { registerMcp } from "./mcp/route.ts";
 import { createPictures } from "./pictures.ts";
 import { SEED_DIR } from "./paths.ts";
+import { createReadyMade } from "./readyMade.ts";
 import { attachRealtime, connectedDisplayIds, countDisplays, type RealtimeServer } from "./realtime.ts";
 import { createShowService } from "./showService.ts";
 import { assetsDir, ensureSeeded, loadActiveShow } from "./storage/repository.ts";
@@ -71,9 +72,10 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
   }));
 
   const generation = createGeneration({ service, dataDir: config.dataDir, log: app.log });
+  const readyMade = createReadyMade({ service, seedDir: SEED_DIR, decor: decorCatalog, log: app.log });
   const assistant = config.ai ? createAssistant({ service, pictures, ...config.ai, log: app.log }) : undefined;
-  registerApi(app, service, generation, io, { editorToken: config.editorToken, publicUrl: config.publicUrl, assistant });
-  registerMcp(app, { service, generation, pictures, connected: () => connectedDisplayIds(io) }, { editorToken: config.editorToken });
+  registerApi(app, service, generation, readyMade, io, { editorToken: config.editorToken, publicUrl: config.publicUrl, assistant });
+  registerMcp(app, { service, generation, readyMade, pictures, connected: () => connectedDisplayIds(io) }, { editorToken: config.editorToken });
 
   // Show assets. Uploads can be SVG, so the files are sandboxed: opened directly they cannot run scripts.
   // The folder is looked up per request because the active show can change.

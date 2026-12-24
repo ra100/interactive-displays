@@ -96,6 +96,20 @@ describe("MCP endpoint", () => {
     expect(await refused({ id: "bridge", node: "nope" })).toContain("no node");
   });
 
+  it("adds a ready-made screen to a show without that screen's signals", async () => {
+    await start();
+    const client = await connect();
+    const text = async (name: string, args: Record<string, unknown> = {}) => {
+      const answer = (await client.callTool({ name, arguments: args })) as { content: Array<{ text: string }> };
+      return JSON.parse(answer.content[0]?.text ?? "null") as unknown;
+    };
+    expect(await text("create_show", { name: "Pilot" })).toBeTruthy();
+    expect(await text("list_ready_made")).toEqual(expect.arrayContaining([expect.objectContaining({ id: "sickbay", name: expect.any(String) })]));
+    expect(await text("add_ready_made", { screen: "sickbay", id: "ward-2", name: "Ward 2" })).toMatchObject({ id: "ward-2", name: "Ward 2" });
+    expect(await text("add_ready_made", { screen: "sickbay", id: "ward-2" })).toMatchObject({ status: 409 });
+    expect(await text("add_ready_made", { screen: "holodeck" })).toMatchObject({ status: 404 });
+  });
+
   it("lists its tools, resources and prompts", async () => {
     await start();
     const client = await connect();
@@ -114,6 +128,8 @@ describe("MCP endpoint", () => {
         "regenerate",
         "apply_ops",
         "create_screen",
+        "list_ready_made",
+        "add_ready_made",
         "lint_screen",
         "save_recipe",
         "save_block",

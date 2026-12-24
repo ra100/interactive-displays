@@ -17,6 +17,7 @@ export * from "./tree/tree.ts";
 export * from "./tree/when.ts";
 export * from "./tree/turn.ts";
 export * from "./tree/ids.ts";
+export * from "./tree/adaptScreen.ts";
 export * from "./signals/sample.ts";
 export * from "./signals/bindings.ts";
 export * from "./validate/validateScreen.ts";

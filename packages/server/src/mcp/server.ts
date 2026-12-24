@@ -25,12 +25,14 @@ import type { Generation } from "../generation.ts";
 import { GenerateBody, NewShowBody, RegenerateBody, toGenerateRequest, toRegenerateRequest } from "../http/api.ts";
 import { buildOverview } from "../overview.ts";
 import type { Pictures } from "../pictures.ts";
+import type { ReadyMade } from "../readyMade.ts";
 import type { CommandResult, ShowService } from "../showService.ts";
 import { DESIGN_GUIDE } from "./guide.ts";
 
 export interface McpDeps {
   service: ShowService;
   generation: Generation;
+  readyMade: ReadyMade;
   pictures: Pictures;
   // Displays connected right now, for list_displays.
   connected: () => ReadonlySet<string>;
@@ -64,7 +66,7 @@ const GENERATE_SHAPE = (({ suite: _suite, ...shape }) => shape)(GenerateBody.sha
 // The MCP face of the command layer. Every tool goes through the same service and generation the REST API uses,
 // so validation, revisions, locks and broadcasts are identical; MCP edits always respect locks. Publishing and
 // running the show (assigning screens, changing state or signals) are off until the operator allows them.
-export const createMcpServer = ({ service, generation, pictures, connected }: McpDeps): McpServer => {
+export const createMcpServer = ({ service, generation, readyMade, pictures, connected }: McpDeps): McpServer => {
   const server = new McpServer(
     { name: "interactive-displays", version: "2.0.0" },
     {
@@ -288,6 +290,33 @@ export const createMcpServer = ({ service, generation, pictures, connected }: Mc
       annotations: WRITE,
     },
     async ({ screen }) => result(await service.createScreen(screen), summary),
+  );
+
+  server.registerTool(
+    "list_ready_made",
+    {
+      title: "List ready-made screens",
+      description: "Finished screens that come with the server (bridge, sickbay, transporter room and more), which add_ready_made copies into this show.",
+      inputSchema: {},
+      annotations: READ,
+    },
+    async () => json((await readyMade.list()).map(({ id, name, section, tags, profile }) => ({ id, name, section, tags, aspect: profile.aspect }))),
+  );
+
+  server.registerTool(
+    "add_ready_made",
+    {
+      title: "Add a ready-made screen",
+      description:
+        "Copies a ready-made screen into the show as a draft. Values follow the show's signals where it has them and move on their own where it does not.",
+      inputSchema: {
+        screen: IdSchema.describe("Its id from list_ready_made"),
+        id: IdSchema.optional().describe("The new screen's id; the same as the ready-made one when left out"),
+        name: z.string().min(1).max(120).optional(),
+      },
+      annotations: WRITE,
+    },
+    async ({ screen, id, name }) => result(await readyMade.add(screen, { id, name }), summary),
   );
 
   server.registerTool(

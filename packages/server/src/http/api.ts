@@ -23,6 +23,7 @@ import { catalogInfo } from "../catalogInfo.ts";
 import { buildOverview } from "../overview.ts";
 import { connectedDisplayIds, type RealtimeServer } from "../realtime.ts";
 import type { GenerateRequest, Generation, RegenerateRequest } from "../generation.ts";
+import type { ReadyMade } from "../readyMade.ts";
 import type { LoggedService } from "../activity.ts";
 import type { CommandResult } from "../showService.ts";
 import { ASSET_LIMIT_BYTES } from "../storage/archive.ts";
@@ -127,6 +128,7 @@ export const registerApi = (
   app: FastifyInstance,
   service: LoggedService,
   generation: Generation,
+  readyMade: ReadyMade,
   io: RealtimeServer,
   {
     editorToken,
@@ -174,6 +176,9 @@ export const registerApi = (
     if (!params.success) return badRequest(reply, params.error);
     return send(reply, await generation.saveBlock(params.data.pack, request.body), (block) => ({ block }));
   });
+
+  // Screens that come with the server, fitted to the active show; the library adds one with POST /api/screens.
+  app.get("/api/ready-made", async () => ({ screens: await readyMade.list() }));
 
   app.post("/api/generate", async (request, reply) => {
     const body = GenerateBody.safeParse(request.body);
