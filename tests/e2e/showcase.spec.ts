@@ -1175,3 +1175,66 @@ test.describe("showcase interactions", () => {
     await page.screenshot({ path: out("editor-delayed") });
   });
 });
+
+// Dense readouts, science and medical widgets, dividers and the S-curve layout.
+test.describe("showcase dense", () => {
+  test.skip(phase !== "dense", "set SHOWCASE=dense to capture screenshots");
+
+  const K4 = { width: 3840, height: 2160 };
+
+  test.afterEach(async ({ request }) => {
+    expect((await request.put("/api/show/theme", { data: { id: "lcars" } })).ok()).toBe(true);
+    await setState(request, "normal");
+  });
+
+  const onScreen = async (page: Page, request: APIRequestContext, name: string, screen: string, look = "lcars", size = K4) => {
+    expect((await request.put("/api/show/theme", { data: { id: look } })).ok()).toBe(true);
+    expect((await request.put("/api/displays/test", { data: { screen } })).ok()).toBe(true);
+    await page.setViewportSize(size);
+    await page.goto("/d/test");
+    await expect(page.locator(".screen")).toBeVisible();
+    await settle(page);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: out(name) });
+  };
+
+  test("the new demo screens in every look", async ({ page, request }) => {
+    test.setTimeout(120_000);
+    for (const screen of ["sickbay", "stellar-cartography", "laboratory"]) await onScreen(page, request, screen, screen);
+    await onScreen(page, request, "sickbay-hud", "sickbay", "hud");
+    await onScreen(page, request, "stellar-cartography-hud", "stellar-cartography", "hud");
+    await onScreen(page, request, "laboratory-crt", "laboratory", "crt");
+    await onScreen(page, request, "sickbay-crt", "sickbay", "crt");
+    await onScreen(page, request, "sickbay-portrait", "sickbay", "lcars", { width: 1080, height: 1920 });
+    await setState(request, "red-alert");
+    await onScreen(page, request, "sickbay-red-alert", "sickbay");
+  });
+
+  test("generated screens", async ({ page, request }) => {
+    test.setTimeout(120_000);
+    for (const [id, section, archetype, look] of [
+      ["gen-astrometrics", "trek/astrometrics", "header-main", "lcars"],
+      ["gen-science", "trek/science", "dashboard", "lcars"],
+      ["gen-medbay", "corvette/medbay", "s-curve", "hud"],
+      ["gen-cryo", "freighter/cryo", "s-curve", "crt"],
+    ] as const) {
+      const made = await request.post("/api/generate", { data: { id, section, archetype, seed: 5, density: "dense" } });
+      expect(made.ok()).toBe(true);
+      expect((await request.post(`/api/screens/${id}/publish`, { data: {} })).ok()).toBe(true);
+      await onScreen(page, request, id, id, look);
+    }
+  });
+
+  test("the new widgets in the gallery", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1600, height: 900 });
+    for (const theme of ["lcars", "hud", "crt"]) {
+      await page.goto(`/gallery?theme=${theme}`);
+      await expect(page.locator(".gallery__row").first()).toBeVisible({ timeout: 30_000 });
+      await settle(page);
+      const row = page.locator(".gallery__row").filter({ has: page.getByRole("heading", { name: "Divider", exact: true }) });
+      await row.scrollIntoViewIfNeeded();
+      await row.screenshot({ path: out(`gallery-${theme}-divider`) });
+    }
+  });
+});

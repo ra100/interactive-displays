@@ -38,6 +38,43 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## Denser screens: science, medical and scans
+
+Screens now fill the panel: lists of small readings, scans and graphs side by side, parted by separators instead of
+gaps. Ten new widgets (readout list, divider, vital signs, body scan, DNA helix, molecule, field map, spectrogram, star
+system, sensor sweep), an **S-curve** layout and three new demo screens. All pictures are 4K, as on a 90" panel;
+`SHOWCASE=dense pnpm test:e2e showcase` captures them.
+
+![Sickbay](dense/sickbay.png)
+
+![Stellar cartography](dense/stellar-cartography.png)
+
+![Science laboratory](dense/laboratory.png)
+
+| Red alert | Portrait |
+|---|---|
+| ![Sickbay in red alert](dense/sickbay-red-alert.png) | <img src="dense/sickbay-portrait.png" alt="Sickbay on a portrait display" width="270" /> |
+
+**The other looks draw the S their own way**: a thin line with cut corners in the HUD, a double rule in the terminal.
+
+| Holo HUD | Terminal |
+|---|---|
+| ![Sickbay in the HUD](dense/sickbay-hud.png) | ![Sickbay on the terminal](dense/sickbay-crt.png) |
+| ![Stellar cartography in the HUD](dense/stellar-cartography-hud.png) | ![Laboratory on the terminal](dense/laboratory-crt.png) |
+
+**Generated in one click**, from the new and refilled sections:
+
+| Astrometrics | Science |
+|---|---|
+| ![Generated astrometrics screen](dense/gen-astrometrics.png) | ![Generated science screen](dense/gen-science.png) |
+| ![Generated corvette medbay](dense/gen-medbay.png) | ![Generated freighter cryo bay](dense/gen-cryo.png) |
+
+**Separators** come in seven shapes; this is the S in each look, in every slot of the gallery.
+
+| LCARS | Holo HUD | Terminal |
+|---|---|---|
+| ![S divider in LCARS](dense/gallery-lcars-divider.png) | ![S divider in the HUD](dense/gallery-hud-divider.png) | ![S divider on the terminal](dense/gallery-crt-divider.png) |
+
 ## AI sees the screens it edits
 
 AI used to read a screen as a list of parts. It can now **look** at the draft the way a display draws it, change it,
