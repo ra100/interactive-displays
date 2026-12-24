@@ -1,0 +1,148 @@
+/* The S-curve frame. Rows: title, aside, the upper bend, the bar, the lower bend, main and the foot. */
+.lcars-frame--s-curve {
+  --lc-side: calc(17 * var(--u));
+  --lc-head: calc(9 * var(--u));
+  --lc-sweep: calc(6 * var(--u));
+  --lc-elbow: calc(5 * var(--u));
+
+  grid-template-columns: var(--lc-side) var(--lc-sweep) minmax(0, 1fr) var(--lc-sweep) var(--lc-side);
+  grid-template-rows: var(--lc-head) minmax(0, 25%) var(--lc-elbow) var(--lc-bar) var(--lc-elbow) minmax(0, 1fr) var(--lc-foot);
+  column-gap: 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__title {
+  grid-row: 1;
+  grid-column: 3 / -1;
+}
+
+/* The content reaches into the bends beside the sweeps instead of stopping above and below them. */
+.lcars-frame--s-curve .lcars-frame__aside {
+  z-index: 1;
+  grid-row: 2 / 4;
+  grid-column: 2 / -1;
+  padding: calc(0.4 * var(--lc-pad)) 0 0 var(--lc-pad);
+}
+
+.lcars-frame--s-curve .lcars-frame__main {
+  z-index: 1;
+  grid-row: 5 / 7;
+  grid-column: 1 / 5;
+  padding: calc(0.4 * var(--lc-pad)) var(--lc-pad) calc(0.4 * var(--lc-pad)) 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow {
+  --lc-sweep-x: min(calc(var(--lc-side) * 0.7), calc(var(--lc-elbow) * 2.2));
+
+  border-radius: 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow-inner {
+  border-radius: 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="upper"] {
+  grid-row: 3 / 5;
+  grid-column: 1 / 3;
+  border-bottom-left-radius: var(--lc-sweep-x) min(100%, calc(var(--lc-sweep-x) * 1.1));
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="upper"] .lcars-frame__elbow-inner {
+  border-bottom-left-radius: var(--lc-inner);
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="lower"] {
+  grid-row: 4 / 6;
+  grid-column: 4 / 6;
+  border-top-right-radius: var(--lc-sweep-x) min(100%, calc(var(--lc-sweep-x) * 1.1));
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow:is([data-part="lower"], [data-part="foot"]) .lcars-frame__elbow-inner {
+  right: var(--lc-side);
+  left: 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="lower"] .lcars-frame__elbow-inner {
+  top: var(--lc-bar);
+  bottom: 0;
+  border-top-right-radius: var(--lc-inner);
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="foot"] {
+  grid-row: 7;
+  grid-column: 1 / -1;
+  border-bottom-left-radius: calc(var(--lc-bar) / 2);
+  border-bottom-right-radius: var(--lc-sweep-x) min(100%, calc(var(--lc-sweep-x) * 1.1));
+}
+
+.lcars-frame--s-curve .lcars-frame__elbow[data-part="foot"] .lcars-frame__elbow-inner {
+  top: 0;
+  bottom: var(--lc-bar);
+  border-bottom-right-radius: var(--lc-inner);
+}
+
+.lcars-frame--s-curve .lcars-frame__segments {
+  grid-row: 4;
+  padding-right: var(--lc-gap);
+}
+
+.lcars-frame--s-curve .lcars-frame__segment:last-child {
+  flex: 1;
+  border-radius: 0;
+}
+
+.lcars-frame--s-curve .lcars-frame__nav {
+  z-index: 1;
+  grid-row: 6;
+  grid-column: 5;
+}
+
+.lcars-frame--s-curve .lcars-frame__status {
+  z-index: 1;
+  grid-row: 7;
+  grid-column: 1 / 5;
+  margin: 0 var(--lc-pad) calc(var(--lc-bar) + var(--lc-gap)) 0;
+}
+
+/* Nested in a screen, or used without navigation: a slim curve between two areas, and a foot only for a status. */
+.lcars-frame--s-curve:not(:has(.lcars-frame__nav > .slot)) {
+  --lc-side: calc(4.2 * var(--u));
+  --lc-head: calc(4.4 * var(--u));
+  --lc-bar: calc(1.6 * var(--u));
+  --lc-inner: calc(1.4 * var(--u));
+  --lc-sweep: calc(2.4 * var(--u));
+  --lc-elbow: calc(2.6 * var(--u));
+  --lc-pad: calc(1.2 * var(--u));
+  --lc-foot: calc(5 * var(--u));
+
+  grid-template-rows: var(--lc-head) minmax(0, 0.8fr) var(--lc-elbow) var(--lc-bar) var(--lc-elbow) minmax(0, 1fr) var(--lc-foot);
+}
+
+.lcars-frame--s-curve:not(:has(.lcars-frame__nav > .slot), :has(.lcars-frame__status > .slot)) {
+  --lc-foot: calc(2.4 * var(--u));
+}
+
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve {
+  --lc-side: calc(9 * var(--u));
+
+  grid-template-rows: var(--lc-head) minmax(0, 22%) var(--lc-elbow) var(--lc-bar) var(--lc-elbow) auto minmax(0, 1fr) var(--lc-foot);
+}
+
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve .lcars-frame__nav {
+  grid-row: 6;
+  grid-column: 1 / 5;
+  padding: 0 var(--lc-pad) 0 0;
+}
+
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve .lcars-frame__arm--portrait {
+  grid-row: 6 / 8;
+  grid-column: 5;
+}
+
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve .lcars-frame__main {
+  grid-row: 7;
+}
+
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve .lcars-frame__elbow[data-part="foot"],
+.frame[data-orientation="portrait"] > .lcars-frame--s-curve .lcars-frame__status {
+  grid-row: 8;
+}

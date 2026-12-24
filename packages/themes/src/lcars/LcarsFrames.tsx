@@ -8,7 +8,7 @@ import type { FrameRendererProps } from "../contract.ts";
  * the bracket beside it) and side panels move below the main area.
  */
 
-const Elbow = ({ corner, tone, part }: { corner: "tl" | "bl"; tone: string; part?: string }) => (
+const Elbow = ({ corner, tone, part }: { corner: "tl" | "tr" | "bl" | "br"; tone: string; part?: string }) => (
   <div className="lcars-frame__elbow" data-corner={corner} data-part={part} data-tone={tone} aria-hidden="true">
     <div className="lcars-frame__elbow-inner" />
   </div>
@@ -116,6 +116,33 @@ export const LcarsConsoleFrame = ({ slots }: FrameRendererProps) => (
     <div className="lcars-frame__divider" data-tone="info" aria-hidden="true" />
     <div className="lcars-frame__aside">{slots.aside}</div>
     <Elbow corner="bl" tone="primary" />
+    <div className="lcars-frame__status">{slots.status}</div>
+  </div>
+);
+
+/*
+ * The S-curve: one shape that runs down the left, sweeps into a bar across the screen, sweeps down again into the
+ * navigation column on the right and hooks back along the foot. The upper bend holds the title and the aside, the
+ * lower one the main area. Nested without navigation it slims down and parts an area in two.
+ */
+export const LcarsSCurveFrame = ({ slots }: FrameRendererProps) => (
+  <div className="lcars-frame lcars-frame--s-curve">
+    <div className="lcars-frame__column" data-part="upper" aria-hidden="true">
+      <span className="lcars-frame__fill" data-tone="info" />
+      <span className="lcars-frame__fill" data-tone="primary" />
+    </div>
+    <div className="lcars-frame__title">{slots.title}</div>
+    <div className="lcars-frame__aside">{slots.aside}</div>
+    <Elbow corner="bl" tone="primary" part="upper" />
+    <Segments part="s-curve" tones={["primary", "accent", "secondary", "primary"]} />
+    <Elbow corner="tr" tone="primary" part="lower" />
+    <div className="lcars-frame__nav">
+      {slots.nav}
+      <div className="lcars-frame__fill" data-tone="secondary" aria-hidden="true" />
+    </div>
+    <div className="lcars-frame__arm lcars-frame__arm--portrait" data-tone="secondary" aria-hidden="true" />
+    <div className="lcars-frame__main">{slots.main}</div>
+    <Elbow corner="br" tone="neutral" part="foot" />
     <div className="lcars-frame__status">{slots.status}</div>
   </div>
 );

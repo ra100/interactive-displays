@@ -750,6 +750,33 @@
   white-space: nowrap;
 }
 
+/* A readout about as tall as it is wide stands its value under the tag. */
+@container (max-aspect-ratio: 3 / 1) {
+  .lcars-readout {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: calc(0.4 * var(--u));
+  }
+
+  .lcars-readout__tag {
+    flex: none;
+    height: min(38cqh, calc(3 * var(--u)));
+    padding: 0 calc(0.8 * var(--u)) 0 calc(1.2 * var(--u));
+    font-size: min(30cqh, 11cqw, calc(2.2 * var(--u)));
+  }
+
+  .lcars-readout__code {
+    display: none;
+  }
+
+  .lcars-readout__value {
+    font-size: min(52cqh, 24cqw, calc(5 * var(--u)));
+    line-height: 1;
+    text-align: right;
+  }
+}
+
 .lcars-readout__unit,
 .lcars-gauge__unit {
   margin-left: 0.15em;
@@ -1273,7 +1300,7 @@
   --p-inner: calc(1.4 * var(--u));
 
   display: grid;
-  grid-template-columns: var(--p-arm) var(--p-in) minmax(0, 1fr) minmax(0, 42%) var(--p-cap);
+  grid-template-columns: var(--p-arm) var(--p-in) minmax(0, 1fr) minmax(0, 56%) var(--p-cap);
   grid-template-rows: var(--p-head) var(--p-in) minmax(0, 1fr) var(--p-in) var(--p-foot);
   column-gap: 0;
   width: 100%;
@@ -1356,8 +1383,26 @@
 }
 
 .lcars-panel .lcars-title--header .lcars-title__text {
+  min-height: calc(var(--p-bar) + 0.2 * var(--u));
   padding-inline: calc(0.8 * var(--u));
+  font-size: min(92cqh, 12.5cqw, calc(4.4 * var(--u)));
   background: var(--theme-bg);
+}
+
+.lcars-panel .lcars-title--header .lcars-title__code {
+  align-self: flex-start;
+  height: calc(var(--p-bar) + 0.1 * var(--u));
+  padding: 0 calc(0.6 * var(--u));
+  background: var(--theme-bg);
+  font-size: calc(1.5 * var(--u));
+  line-height: calc(var(--p-bar) + 0.1 * var(--u));
+}
+
+/* A narrow panel keeps its name and drops the number. */
+@container (max-aspect-ratio: 6 / 1) {
+  .lcars-panel .lcars-title--header .lcars-title__code {
+    display: none;
+  }
 }
 
 /* The title sits by the cap at the far end of the bar, or by the column when there is no top bar. */

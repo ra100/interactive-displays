@@ -1,13 +1,15 @@
 import { decorRenderer, defineRenderers, type ThemeRenderers } from "../contract.ts";
 import { arcs, corners, reticle, scale } from "./decor.ts";
 import { HudArcs, HudCorners, HudReticle, HudScale } from "./HudDecor.tsx";
-import { HudConsoleFrame, HudDashboardFrame, HudHeaderMainFrame, HudPanelFrame, HudSidebarFrame, HudSplitFrame } from "./HudFrames.tsx";
+import { HudConsoleFrame, HudDashboardFrame, HudHeaderMainFrame, HudPanelFrame, HudSCurveFrame, HudSidebarFrame, HudSplitFrame } from "./HudFrames.tsx";
 import { HudAlertBanner, HudButton, HudGauge, HudReadout, HudStatusLight, HudText, HudTitle } from "./HudWidgets.tsx";
 import "@fontsource/rajdhani/latin-400.css";
 import "@fontsource/rajdhani/latin-600.css";
 import "@fontsource/share-tech-mono/latin-400.css";
 import "./hud.css";
 import "./instruments.css";
+import "./s-curve.css";
+import "./science.css";
 
 export const hudRenderers: ThemeRenderers = defineRenderers({
   id: "hud",
@@ -26,6 +28,7 @@ export const hudRenderers: ThemeRenderers = defineRenderers({
     dashboard: HudDashboardFrame,
     split: HudSplitFrame,
     console: HudConsoleFrame,
+    "s-curve": HudSCurveFrame,
     panel: HudPanelFrame,
   },
   decor: {

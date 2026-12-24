@@ -13,6 +13,8 @@ const CATEGORY_LABELS: Record<WidgetCategory, string> = {
   control: "Controls",
   data: "Data",
   scan: "Scans and graphs",
+  science: "Science",
+  medical: "Medical",
   tactical: "Tactical",
   navigation: "Navigation",
   media: "Media",

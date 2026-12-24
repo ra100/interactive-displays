@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { FrameRendererProps } from "../contract.ts";
+import { NavListing } from "../NavListing.tsx";
 import { panelLook } from "../panel.ts";
 
 /*
@@ -29,11 +30,12 @@ const Status = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-export const CrtSidebarFrame = ({ slots }: FrameRendererProps) => (
+export const CrtSidebarFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="crt-frame crt-frame--sidebar">
     <Title>{slots.title}</Title>
     <Box area="nav" line="double" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Box>
     <Box area="main" line="single" tone="neutral">
       {slots.main}
@@ -55,7 +57,7 @@ export const CrtHeaderMainFrame = ({ slots }: FrameRendererProps) => (
   </div>
 );
 
-export const CrtSplitFrame = ({ slots }: FrameRendererProps) => (
+export const CrtSplitFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="crt-frame crt-frame--split">
     <Title>{slots.title}</Title>
     <Box area="aside" line="single" tone="secondary">
@@ -63,6 +65,7 @@ export const CrtSplitFrame = ({ slots }: FrameRendererProps) => (
     </Box>
     <Box area="nav" line="double" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Box>
     <Box area="main" line="double" tone="neutral">
       {slots.main}
@@ -71,11 +74,12 @@ export const CrtSplitFrame = ({ slots }: FrameRendererProps) => (
   </div>
 );
 
-export const CrtConsoleFrame = ({ slots }: FrameRendererProps) => (
+export const CrtConsoleFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="crt-frame crt-frame--console">
     <Title>{slots.title}</Title>
     <Box area="nav" line="double" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Box>
     <Box area="toolbar" line="dashed" tone="secondary">
       {slots.toolbar}
@@ -104,6 +108,27 @@ export const CrtDashboardFrame = ({ slots }: FrameRendererProps) => (
 );
 
 const PANEL_LINE = { sweep: "double", top: "single", bottom: "single", bracket: "single", rails: "double" } as const;
+
+// The S-curve in characters: a double rule that runs down beside the upper area, across, and down beside the
+// navigation on the other side, with square corners.
+export const CrtSCurveFrame = ({ nodeId, slots }: FrameRendererProps) => (
+  <div className="crt-frame crt-frame--s-curve">
+    <Title>{slots.title}</Title>
+    <span className="crt-frame__flow" data-part="upper" data-tone="primary" aria-hidden="true" />
+    <span className="crt-frame__flow" data-part="lower" data-tone="primary" aria-hidden="true" />
+    <div className="crt-frame__open" data-area="aside">
+      {slots.aside}
+    </div>
+    <div className="crt-frame__open" data-area="main">
+      {slots.main}
+    </div>
+    <div className="crt-frame__open" data-area="nav">
+      {slots.nav}
+      <NavListing nodeId={nodeId} />
+    </div>
+    <Status>{slots.status}</Status>
+  </div>
+);
 
 // A nested section: a ruled box with its title set into the top rule, as terminal screens frame a listing.
 export const CrtPanelFrame = ({ nodeId, variant, slots }: FrameRendererProps) => {

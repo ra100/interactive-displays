@@ -1,0 +1,52 @@
+/* A faint listing under a column of navigation buttons. */
+.nav-listing {
+  display: none;
+}
+
+/* Only under plain buttons, and only while the navigation stands in a column. */
+.frame:not([data-orientation="portrait"]) > * > :has(> .nav-listing):not(:has(> .slot > .slot__item > .widget-slot:not([data-kind="button"], [data-kind="toggle"], [data-kind="divider"]))) {
+  gap: calc(1.6 * var(--u));
+
+  > .slot {
+    flex: 0 1 auto;
+  }
+
+  > .slot > .slot__item:has(> .widget-slot:is([data-kind="button"], [data-kind="toggle"])) {
+    flex: 0 0 auto;
+    height: var(--touch);
+  }
+
+  > .nav-listing {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.35em;
+    overflow: hidden;
+    color: var(--tone);
+    font-family: "Share Tech Mono", monospace;
+    font-size: calc(1.5 * var(--u));
+    line-height: 1.2;
+  }
+}
+
+.nav-listing__line {
+  display: grid;
+  flex: none;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8em;
+  opacity: 0.4;
+}
+
+.nav-listing__line:is([data-mode="bright"], [data-mode="blink"]) {
+  opacity: 0.85;
+}
+
+.nav-listing__line[data-mode="blink"] {
+  animation: base-blink 1.6s steps(2, jump-none) infinite;
+}
+
+.nav-listing__bar {
+  height: 0.3em;
+  background: currentColor;
+}

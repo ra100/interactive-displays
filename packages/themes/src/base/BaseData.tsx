@@ -1,4 +1,5 @@
 import { formatClock, formatDuration, type WidgetPropsOf } from "@interactive-displays/core";
+import type { CSSProperties } from "react";
 import type { WidgetRendererProps } from "../contract.ts";
 import { formatValue, fractionOf, STATUS_TONE } from "../format.ts";
 import { useNow } from "../runtime.ts";
@@ -82,7 +83,7 @@ export const BaseStatusLight = ({ props }: WidgetRendererProps<WidgetPropsOf<"st
 );
 
 export const BaseDataGrid = ({ props }: WidgetRendererProps<WidgetPropsOf<"data-grid">>) => (
-  <table className="base-data-grid" data-tone={props.tone}>
+  <table className="base-data-grid" data-tone={props.tone} style={{ "--rows": props.rows.length + 1, "--cols": props.columns.length } as CSSProperties}>
     <thead>
       <tr>
         {props.columns.map((column, index) => (

@@ -1,0 +1,97 @@
+/*
+ * Terminal for readout lists, dividers and the science and medical widgets: one phosphor, square corners, bars in
+ * character blocks and double rules.
+ */
+
+.screen[data-theme="crt"] :is(
+    .base-list__label,
+    .base-vitals__label,
+    .base-body__label,
+    .base-helix__label,
+    .base-molecule__label,
+    .base-field__label,
+    .base-spectrogram__label,
+    .base-system__label,
+    .base-sweep__label
+  ) {
+  align-self: start;
+  max-width: 100%;
+  padding: 0 0.5em;
+  background: var(--tone);
+  color: var(--theme-bg);
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}
+
+.screen[data-theme="crt"] .base-list__rows {
+  letter-spacing: 0;
+}
+
+.screen[data-theme="crt"] :is(.base-list__value, .base-vitals__value) {
+  font-weight: 400;
+}
+
+.screen[data-theme="crt"] .base-list__code::after {
+  content: ">";
+}
+
+/* Out of range rows go inverse, as a terminal marks a line. */
+.screen[data-theme="crt"] .base-list__row[data-flagged="true"] {
+  background: var(--tone);
+  color: var(--theme-bg);
+  text-shadow: none;
+}
+
+.screen[data-theme="crt"] .base-list__row[data-flagged="true"] :is(.base-list__value, .base-list__fill) {
+  color: inherit;
+}
+
+.screen[data-theme="crt"] .base-list__row[data-flagged="true"] .base-list__fill {
+  background: var(--theme-bg);
+}
+
+.screen[data-theme="crt"] :is(.base-list__bar, .base-molecule__bar) {
+  height: 0.6em;
+  mask-image: repeating-linear-gradient(to right, #000 0 0.3em, transparent 0 0.42em);
+}
+
+/* Dividers: rules of the box-drawing kind. */
+.screen[data-theme="crt"] .base-divider {
+  --dv: calc(0.9 * var(--u));
+}
+
+.screen[data-theme="crt"] .base-divider:is([data-shape="bar"], [data-shape="double"]) .base-divider__lead {
+  background: linear-gradient(var(--dv-across, to bottom), var(--tone) 0 30%, transparent 0 70%, var(--tone) 0);
+}
+
+.screen[data-theme="crt"] .base-divider[data-shape="stepped"] .base-divider__lead,
+.screen[data-theme="crt"] .base-divider__pill {
+  mask-image: repeating-linear-gradient(var(--dv-along, to right), #000 0 calc(0.9 * var(--u)), transparent 0 calc(1.2 * var(--u)));
+}
+
+.screen[data-theme="crt"] .base-divider[data-shape="s-curve"] .base-divider__tail {
+  margin-inline-start: 0;
+}
+
+.screen[data-theme="crt"] .base-divider[data-shape="s-curve"] {
+  --dv: calc(0.6 * var(--u));
+  --dv-arm: calc(0.6 * var(--u));
+}
+
+/* Drawings are vector lines: no tinted fills. */
+.screen[data-theme="crt"] :is(.base-body__outline, .base-body__organ:not([data-organ="heart"])) {
+  fill: none;
+}
+
+.screen[data-theme="crt"] .base-helix__strand {
+  stroke-width: calc(0.45 * var(--u));
+}
+
+.screen[data-theme="crt"] .base-vitals__scope {
+  border-bottom-style: dashed;
+}
+
+.screen[data-theme="crt"] .base-field__map {
+  border-style: double;
+  border-width: calc(0.6 * var(--u));
+}

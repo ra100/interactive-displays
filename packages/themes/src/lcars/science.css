@@ -1,0 +1,196 @@
+/*
+ * LCARS for readout lists, dividers and the science and medical widgets: labels as capped tags, rows led by a
+ * block of colour with black type, bends with the asymmetric sweep, and no boxes.
+ */
+
+.screen[data-theme="lcars"] :is(
+    .base-list__label,
+    .base-vitals__label,
+    .base-body__label,
+    .base-helix__label,
+    .base-molecule__label,
+    .base-field__label,
+    .base-spectrogram__label,
+    .base-system__label,
+    .base-sweep__label
+  ) {
+  align-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.1em 1.2em 0.1em 0.9em;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+  font-size: min(12cqh, 6cqw, calc(2.1 * var(--u)));
+  letter-spacing: 0.08em;
+}
+
+/* Rows change colour down the list, as the show's tables do. */
+.screen[data-theme="lcars"] .base-list__row:nth-child(5n + 2):not([data-flagged]) {
+  --tone: var(--tone-primary);
+}
+
+.screen[data-theme="lcars"] .base-list__row:nth-child(5n + 3):not([data-flagged]) {
+  --tone: var(--tone-info);
+}
+
+.screen[data-theme="lcars"] .base-list__row:nth-child(5n + 4):not([data-flagged]) {
+  --tone: var(--tone-accent);
+}
+
+.screen[data-theme="lcars"] .base-list__code {
+  display: grid;
+  place-items: center;
+  height: 88%;
+  max-height: 2.4em;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+  opacity: 1;
+}
+
+.screen[data-theme="lcars"] .base-list__value {
+  font-weight: 400;
+}
+
+.screen[data-theme="lcars"] .base-list__bar {
+  border-radius: 0 999px 999px 0;
+}
+
+/* Dividers. */
+.screen[data-theme="lcars"] .base-divider__lead {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+}
+
+.screen[data-theme="lcars"] :is(.base-divider__tail, .base-divider__block:last-of-type) {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}
+
+.screen[data-theme="lcars"] .base-divider__pill {
+  border-radius: 999px;
+}
+
+.screen[data-theme="lcars"] .base-divider:is([data-shape="ticks"], [data-shape="pills"], [data-shape="double"]) .base-divider__lead {
+  border-radius: 0;
+}
+
+/* A stepped bar ends its heavy run square and carries on thin. */
+.screen[data-theme="lcars"] .base-divider[data-shape="stepped"] .base-divider__lead {
+  border-end-end-radius: calc(var(--dv) * 0.65);
+}
+
+.screen[data-theme="lcars"] .base-divider[data-shape="stepped"][data-flip="true"] .base-divider__lead {
+  border-start-end-radius: calc(var(--dv) * 0.65);
+  border-end-end-radius: 0;
+}
+
+.screen[data-theme="lcars"] .base-divider__down {
+  border-start-end-radius: calc(2.6 * var(--u)) calc(2.5 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-divider__up {
+  border-end-start-radius: calc(2.6 * var(--u)) calc(2.5 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-divider__down::after {
+  border-start-end-radius: var(--dv-in);
+}
+
+.screen[data-theme="lcars"] .base-divider__up::after {
+  border-end-start-radius: var(--dv-in);
+}
+
+.screen[data-theme="lcars"] .base-divider[data-flip="true"] .base-divider__down {
+  border-start-end-radius: 0;
+  border-end-end-radius: calc(2.6 * var(--u)) calc(2.5 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-divider[data-flip="true"] .base-divider__up {
+  border-end-start-radius: 0;
+  border-start-start-radius: calc(2.6 * var(--u)) calc(2.5 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-divider[data-flip="true"] .base-divider__down::after {
+  border-start-end-radius: 0;
+  border-end-end-radius: var(--dv-in);
+}
+
+.screen[data-theme="lcars"] .base-divider[data-flip="true"] .base-divider__up::after {
+  border-end-start-radius: 0;
+  border-start-start-radius: var(--dv-in);
+}
+
+/* Vital signs: each lane hangs from a capped block with its name. */
+.screen[data-theme="lcars"] .base-vitals__name {
+  padding: 0.05em 1em 0.05em 0.8em;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"] .base-vitals__value {
+  font-weight: 400;
+}
+
+.screen[data-theme="lcars"] .base-vitals__scope {
+  border-bottom-width: calc(0.4 * var(--u));
+  border-bottom-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  border-end-start-radius: calc(1 * var(--u));
+}
+
+/* Scans stand between brackets, not in boxes. */
+.screen[data-theme="lcars"] .base-field__map {
+  border: 0;
+  border-inline: calc(1 * var(--u)) solid var(--tone);
+  border-radius: calc(1.8 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-field__contour:nth-child(3n + 2):not([data-high="true"]) {
+  stroke: var(--tone-secondary);
+}
+
+.screen[data-theme="lcars"] .base-field__peak {
+  border: 0;
+  border-radius: 0;
+  background: var(--tone-warning);
+}
+
+.screen[data-theme="lcars"] .base-spectrogram__scale {
+  border-right: calc(0.9 * var(--u)) solid var(--tone);
+  border-radius: calc(1.4 * var(--u));
+  background: none;
+}
+
+.screen[data-theme="lcars"] :is(.base-molecule__symbol) {
+  border-radius: 999px 0 0 999px;
+  background: var(--element);
+  color: var(--theme-bg);
+  text-align: center;
+}
+
+.screen[data-theme="lcars"] .base-molecule__bar {
+  border-radius: 0 999px 999px 0;
+  overflow: hidden;
+}
+
+.screen[data-theme="lcars"] .base-helix__strand {
+  stroke-width: calc(0.9 * var(--u));
+}
+
+.screen[data-theme="lcars"] .base-sweep__row {
+  border-bottom: 0;
+  padding-inline: 0.8em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 24%, transparent);
+}
+
+.screen[data-theme="lcars"] .base-sweep__row:nth-child(3n + 1) {
+  background: var(--tone);
+  color: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"][data-effect="alert"] .base-divider :is(.base-divider__lead, .base-divider__tail, .base-divider__down, .base-divider__up) {
+  animation: lcars-alert-pulse 1.4s ease-in-out infinite;
+}
