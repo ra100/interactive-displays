@@ -1,0 +1,454 @@
+{
+  "id": "medbay",
+  "label": "Medbay",
+  "description": "The autodoc: crew vitals, trauma scans, bloodwork and drugs.",
+  "code": "MED",
+  "archetypes": {
+    "dashboard": 2,
+    "console": 2,
+    "s-curve": 2,
+    "header-main": 1
+  },
+  "titles": [
+    "MEDBAY",
+    "AUTODOC",
+    "TRAUMA STATION"
+  ],
+  "nav": [
+    "COUCH 1",
+    "COUCH 2",
+    "TRAUMA",
+    "DRUGS",
+    "BLOODWORK",
+    "CREW LOG"
+  ],
+  "status": [
+    "AUTODOC READY",
+    "CREW BIOMONITORS LINKED",
+    "DRUG STORES SEALED"
+  ],
+  "systems": [
+    {
+      "id": "vitals",
+      "label": "CREW VITALS",
+      "short": "VITALS",
+      "metrics": [
+        {
+          "id": "heart",
+          "label": "HEART RATE",
+          "range": [
+            62,
+            78
+          ],
+          "unit": "bpm",
+          "alertRange": [
+            130,
+            170
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        },
+        {
+          "id": "bp",
+          "label": "PRESSURE",
+          "range": [
+            110,
+            125
+          ],
+          "unit": "mmHg",
+          "alertRange": [
+            70,
+            90
+          ],
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "oxygen",
+          "label": "O2 SATURATION",
+          "range": [
+            96,
+            99
+          ],
+          "unit": "%",
+          "alertRange": [
+            70,
+            85
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "ADMINISTER"
+        },
+        {
+          "label": "DEFIBRILLATE",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "vital-signs"
+      ],
+      "notes": [
+        "G-load recovery in progress"
+      ]
+    },
+    {
+      "id": "trauma",
+      "label": "TRAUMA SCAN",
+      "short": "TRAUMA",
+      "metrics": [
+        {
+          "id": "fractures",
+          "label": "FRACTURES",
+          "range": [
+            0,
+            1
+          ],
+          "alertRange": [
+            3,
+            7
+          ],
+          "prefer": [
+            "readout"
+          ],
+          "precision": 0
+        },
+        {
+          "id": "bleed",
+          "label": "BLOOD LOSS",
+          "range": [
+            0,
+            40
+          ],
+          "unit": "mL",
+          "alertRange": [
+            600,
+            1400
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "SCAN AGAIN"
+        },
+        {
+          "label": "SEAL WOUND"
+        }
+      ],
+      "instruments": [
+        "body-scan"
+      ],
+      "notes": [
+        "Hairline fracture, left radius"
+      ]
+    },
+    {
+      "id": "bloodwork",
+      "label": "BLOODWORK",
+      "metrics": [
+        {
+          "id": "markers",
+          "label": "MARKERS",
+          "range": [
+            88,
+            99
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "rads",
+          "label": "RADIATION",
+          "range": [
+            2,
+            9
+          ],
+          "unit": "mSv",
+          "alertRange": [
+            80,
+            190
+          ],
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "RUN PANEL"
+        },
+        {
+          "label": "COMPARE"
+        }
+      ],
+      "instruments": [
+        "dna-helix",
+        "spectrogram"
+      ],
+      "notes": []
+    },
+    {
+      "id": "drugs",
+      "label": "DRUG SYNTHESIS",
+      "short": "DRUGS",
+      "metrics": [
+        {
+          "id": "stock",
+          "label": "STOCK",
+          "range": [
+            50,
+            90
+          ],
+          "unit": "%",
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "purity",
+          "label": "PURITY",
+          "range": [
+            92,
+            99
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "SYNTHESISE"
+        },
+        {
+          "label": "FLUSH LINE",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "molecule"
+      ],
+      "notes": []
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "scan-analysis",
+      "instrument-pair",
+      "data-wall",
+      "instrument-panel",
+      "scope-strip",
+      "trend-panel",
+      "readout-column",
+      "status-board"
+    ],
+    "avoid": [
+      "gauge-bank"
+    ]
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "heart",
+      "bleed",
+      "rads"
+    ],
+    "status": [
+      "PATIENT CRITICAL",
+      "TRAUMA TEAM TO MEDBAY"
+    ]
+  },
+  "tags": [
+    "medical",
+    "patient",
+    "health",
+    "vitals"
+  ],
+  "readings": [
+    {
+      "label": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "range": [
+        13,
+        16
+      ],
+      "precision": 1
+    },
+    {
+      "label": "GLUCOSE",
+      "unit": "mg/dL",
+      "range": [
+        80,
+        105
+      ]
+    },
+    {
+      "label": "LACTATE",
+      "unit": "mmol",
+      "range": [
+        0.6,
+        1.8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CORTISOL",
+      "unit": "ug/dL",
+      "range": [
+        8,
+        18
+      ],
+      "precision": 1
+    },
+    {
+      "label": "WHITE CELLS",
+      "unit": "K/uL",
+      "range": [
+        4,
+        10
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PLATELETS",
+      "unit": "K/uL",
+      "range": [
+        180,
+        320
+      ]
+    },
+    {
+      "label": "SODIUM",
+      "unit": "mmol",
+      "range": [
+        136,
+        144
+      ]
+    },
+    {
+      "label": "POTASSIUM",
+      "unit": "mmol",
+      "range": [
+        3.6,
+        4.8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CREATININE",
+      "unit": "mg/dL",
+      "range": [
+        0.7,
+        1.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BLOOD PH",
+      "unit": "",
+      "range": [
+        7.36,
+        7.44
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CO2 PRESSURE",
+      "unit": "mmHg",
+      "range": [
+        36,
+        44
+      ]
+    },
+    {
+      "label": "BILIRUBIN",
+      "unit": "mg/dL",
+      "range": [
+        0.2,
+        1.1
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DOPAMINE",
+      "unit": "pg/mL",
+      "range": [
+        12,
+        28
+      ]
+    },
+    {
+      "label": "SEROTONIN",
+      "unit": "ng/mL",
+      "range": [
+        110,
+        210
+      ]
+    },
+    {
+      "label": "SYNAPTIC DELAY",
+      "unit": "ms",
+      "range": [
+        11,
+        19
+      ],
+      "precision": 1
+    },
+    {
+      "label": "BONE DENSITY",
+      "unit": "g/cc",
+      "range": [
+        1.1,
+        1.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CELL REGEN",
+      "unit": "%",
+      "range": [
+        82,
+        97
+      ]
+    },
+    {
+      "label": "TOXIN LEVEL",
+      "unit": "ppm",
+      "range": [
+        0,
+        4
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RADIATION DOSE",
+      "unit": "mSv",
+      "range": [
+        1,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "ANTIBODIES",
+      "unit": "IU",
+      "range": [
+        210,
+        480
+      ]
+    }
+  ]
+}

@@ -65,7 +65,10 @@ const flipsTo = (node: ContainerNode, need: Need): Direction | undefined => {
 
 const turnsGrid = (node: ContainerNode, need: Need): boolean => {
   if (node.layout.kind !== "grid") return false;
-  const { columns, rows } = node.layout;
+  // Tracks sized by their content (a divider's) are not counted: they part the cells, they do not hold any.
+  const cells = (tracks: readonly string[]) => tracks.filter((track) => track !== "auto");
+  const columns = cells(node.layout.columns);
+  const rows = cells(node.layout.rows);
   if (need === "narrow") return columns.length > 1 && columns.length >= rows.length;
   if (need === "wide") return rows.length > 1 && rows.length >= columns.length;
   return false;

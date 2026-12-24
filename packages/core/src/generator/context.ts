@@ -1,6 +1,7 @@
 import type { Action } from "../schema/action.ts";
 import type { ContentPack, Recipe, Vocab } from "../schema/content.ts";
 import type { Effect, StateDef } from "../schema/show.ts";
+import type { Density } from "../schema/screen.ts";
 import type { SignalDef } from "../schema/signal.ts";
 import type { Tone } from "../schema/tone.ts";
 import { isSettable } from "../signals/sample.ts";
@@ -26,6 +27,9 @@ export interface Context {
   recipe: Recipe;
   show: ShowContext;
   tones: ToneRules;
+  density: Density;
+  // How many panels show each system so far, by its id.
+  shown: Map<string, number>;
   // Ids already used on the screen, including the locked parts it keeps.
   taken: Set<string>;
 }

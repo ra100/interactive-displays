@@ -6,7 +6,8 @@
   "archetypes": {
     "dashboard": 3,
     "sidebar": 2,
-    "header-main": 1
+    "header-main": 1,
+    "s-curve": 2
   },
   "titles": [
     "SENSORS",
@@ -80,6 +81,7 @@
         "Painting sector 4 with lidar"
       ],
       "instruments": [
+        "sensor-sweep",
         "waveform"
       ]
     },
@@ -135,6 +137,7 @@
         }
       ],
       "instruments": [
+        "star-system",
         "star-chart"
       ]
     },
@@ -177,12 +180,66 @@
         "Thermal bloom filtered"
       ],
       "instruments": [
+        "spectrogram",
         "spectrum"
       ]
+    },
+    {
+      "id": "gravity",
+      "label": "GRAVITY SURVEY",
+      "short": "GRAVITY",
+      "metrics": [
+        {
+          "id": "pull",
+          "label": "LOCAL PULL",
+          "range": [
+            1,
+            14
+          ],
+          "unit": "mG",
+          "alertRange": [
+            40,
+            80
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "tide",
+          "label": "TIDAL STRESS",
+          "range": [
+            2,
+            8
+          ],
+          "unit": "%",
+          "alertRange": [
+            20,
+            44
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        }
+      ],
+      "actions": [
+        {
+          "label": "RESURVEY"
+        },
+        {
+          "label": "MARK MASS"
+        }
+      ],
+      "instruments": [
+        "field-map"
+      ],
+      "notes": []
     }
   ],
   "blocks": {
     "prefer": [
+      "scan-analysis",
       "instrument-panel",
       "scope-strip",
       "trend-panel",
@@ -209,5 +266,159 @@
     "contacts",
     "radar",
     "lidar"
+  ],
+  "readings": [
+    {
+      "label": "NEUTRINO FLUX",
+      "unit": "/s",
+      "range": [
+        400,
+        900
+      ]
+    },
+    {
+      "label": "GRAVITON COUNT",
+      "unit": "",
+      "range": [
+        20,
+        88
+      ]
+    },
+    {
+      "label": "TACHYON DENSITY",
+      "unit": "/cc",
+      "range": [
+        0.2,
+        3.8
+      ],
+      "precision": 2
+    },
+    {
+      "label": "EM FIELD",
+      "unit": "mT",
+      "range": [
+        14,
+        62
+      ],
+      "precision": 1
+    },
+    {
+      "label": "SPIN VARIANCE",
+      "unit": "deg",
+      "range": [
+        0.1,
+        2.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BARYON SWEEP",
+      "unit": "%",
+      "range": [
+        40,
+        96
+      ]
+    },
+    {
+      "label": "SPECTRAL INDEX",
+      "unit": "",
+      "range": [
+        2.1,
+        7.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "REDSHIFT",
+      "unit": "z",
+      "range": [
+        0.01,
+        0.4
+      ],
+      "precision": 3
+    },
+    {
+      "label": "SUBSPACE SHEAR",
+      "unit": "mC",
+      "range": [
+        0.4,
+        2.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PHASE ANGLE",
+      "unit": "deg",
+      "range": [
+        12,
+        340
+      ]
+    },
+    {
+      "label": "ION DENSITY",
+      "unit": "/cc",
+      "range": [
+        110,
+        760
+      ]
+    },
+    {
+      "label": "DUST FRACTION",
+      "unit": "%",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "MAGNETOSPHERE",
+      "unit": "uT",
+      "range": [
+        22,
+        68
+      ]
+    },
+    {
+      "label": "QUANTUM NOISE",
+      "unit": "dB",
+      "range": [
+        -42,
+        -18
+      ]
+    },
+    {
+      "label": "SAMPLE RATE",
+      "unit": "kHz",
+      "range": [
+        44,
+        196
+      ]
+    },
+    {
+      "label": "CONFIDENCE",
+      "unit": "%",
+      "range": [
+        71,
+        99
+      ]
+    },
+    {
+      "label": "BACKGROUND TEMP",
+      "unit": "K",
+      "range": [
+        2.7,
+        2.8
+      ],
+      "precision": 3
+    },
+    {
+      "label": "POLARISATION",
+      "unit": "%",
+      "range": [
+        8,
+        64
+      ]
+    }
   ]
 }

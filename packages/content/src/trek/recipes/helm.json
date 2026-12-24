@@ -7,7 +7,8 @@
     "header-main": 3,
     "dashboard": 2,
     "sidebar": 1,
-    "console": 2
+    "console": 2,
+    "s-curve": 2
   },
   "titles": [
     "FLIGHT CONTROL",
@@ -157,8 +158,8 @@
         }
       ],
       "instruments": [
-        "heading",
-        "star-chart"
+        "star-chart",
+        "heading"
       ]
     },
     {
@@ -193,6 +194,9 @@
         {
           "label": "DOCKING MODE"
         }
+      ],
+      "instruments": [
+        "heading"
       ]
     },
     {
@@ -234,6 +238,7 @@
         }
       ],
       "instruments": [
+        "field-map",
         "spectrum",
         "ship-schematic"
       ]
@@ -241,6 +246,7 @@
   ],
   "blocks": {
     "prefer": [
+      "instrument-wide",
       "instrument-pair",
       "instrument-panel",
       "summary-strip",
@@ -265,5 +271,144 @@
     "navigation",
     "speed",
     "course"
+  ],
+  "readings": [
+    {
+      "label": "X AXIS",
+      "unit": "km",
+      "range": [
+        100,
+        9900
+      ]
+    },
+    {
+      "label": "Y AXIS",
+      "unit": "km",
+      "range": [
+        100,
+        9900
+      ]
+    },
+    {
+      "label": "Z AXIS",
+      "unit": "km",
+      "range": [
+        100,
+        9900
+      ]
+    },
+    {
+      "label": "PITCH",
+      "unit": "deg",
+      "range": [
+        -4,
+        8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "YAW",
+      "unit": "deg",
+      "range": [
+        -6,
+        6
+      ],
+      "precision": 1
+    },
+    {
+      "label": "ROLL",
+      "unit": "deg",
+      "range": [
+        -2,
+        2
+      ],
+      "precision": 1
+    },
+    {
+      "label": "INERTIAL DAMP",
+      "unit": "%",
+      "range": [
+        94,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RCS PORT",
+      "unit": "%",
+      "range": [
+        10,
+        60
+      ]
+    },
+    {
+      "label": "RCS STARBOARD",
+      "unit": "%",
+      "range": [
+        10,
+        60
+      ]
+    },
+    {
+      "label": "DRIFT",
+      "unit": "m/s",
+      "range": [
+        0,
+        4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PARALLAX",
+      "unit": "mas",
+      "range": [
+        1,
+        40
+      ],
+      "precision": 2
+    },
+    {
+      "label": "FIELD SYMMETRY",
+      "unit": "%",
+      "range": [
+        96,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "FUEL BURN",
+      "unit": "kg/s",
+      "range": [
+        0.4,
+        2.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "ARRIVAL ERROR",
+      "unit": "km",
+      "range": [
+        1,
+        90
+      ]
+    },
+    {
+      "label": "BEACON SIGNAL",
+      "unit": "dB",
+      "range": [
+        -60,
+        -20
+      ]
+    },
+    {
+      "label": "DEBRIS DENSITY",
+      "unit": "/km",
+      "range": [
+        0,
+        12
+      ],
+      "precision": 1
+    }
   ]
 }

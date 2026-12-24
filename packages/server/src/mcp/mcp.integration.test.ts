@@ -193,7 +193,7 @@ describe("MCP endpoint", () => {
     expect(regenerated.data).toMatchObject({ id: "weapons", revision: 2 });
 
     const suite = await call(client, "generate_suite", { section: "trek/medical", seed: 1 });
-    expect((suite.data as { id: string }[]).map((screen) => screen.id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine"]);
+    expect((suite.data as { id: string }[]).map((screen) => screen.id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine", "medical-genetics", "medical-pharmacy"]);
     expect((await call(client, "lint_screen", { id: "medical" })).isError).toBe(false);
   });
 

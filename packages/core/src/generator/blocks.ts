@@ -1,7 +1,10 @@
+import { BODY_SITES } from "../catalog/bodyScan.ts";
+import { DIVIDER_SHAPES, type DividerShape } from "../catalog/divider.ts";
 import { SHIP_SYSTEMS } from "../catalog/shipSchematic.ts";
 import type { Block, InstrumentWidget, Metric, MetricWidget, Part, System } from "../schema/content.ts";
 import type { ChildEntry, Node, When, WidgetNode } from "../schema/node.ts";
 import type { Binding } from "../schema/signal.ts";
+import type { Density } from "../schema/screen.ts";
 import type { Tone } from "../schema/tone.ts";
 import { alertStates, type Context, code, freshId, phrase, toneAt, usableActions } from "./context.ts";
 import type { Random } from "./random.ts";
@@ -191,6 +194,43 @@ const instrumentWidget = (kind: InstrumentWidget, system: System, tone: Tone, co
       return widget(id, kind, { label, sites: random.int(2, 5), tone });
     case "scan-progress":
       return widget(id, kind, { label: `${label} SCAN`.slice(0, 40), seconds: random.int(8, 20), tone });
+    case "vital-signs": {
+      const live = (id: string, range: readonly [number, number], alert: readonly [number, number]) => {
+        const metric = system.metrics.find((each) => each.id === id);
+        return metric ? bindingOf(metric, context, random) : wandering(range, alert, context, random, 0.2);
+      };
+      const bind = {
+        heart: live("heart", [62, 78], [130, 170]),
+        pressure: live("bp", [110, 125], [70, 90]),
+        oxygen: live("oxygen", [96, 99], [70, 85]),
+        respiration: live("respiration", [12, 16], [26, 34]),
+        neural: live("neural", [55, 70], [10, 30]),
+      };
+      return widget(id, kind, { label, tone }, { bind });
+    }
+    case "body-scan": {
+      const when = inAlert(context, { injured: random.shuffle(BODY_SITES).slice(0, 3) });
+      return widget(id, kind, { label, sites: random.shuffle(BODY_SITES).slice(0, 8), tone }, when ? { when } : {});
+    }
+    case "dna-helix":
+      return widget(id, kind, { label, pairs: random.pick([30, 36, 48]), markers: random.int(1, 4), tone });
+    case "molecule":
+      return widget(id, kind, { label, atoms: random.int(14, 26), tone });
+    case "field-map":
+      return widget(id, kind, { label, view: random.pick(["contour", "surface"] as const), sources: random.int(2, 5), ...(lead?.unit ? { unit: lead.unit } : {}), tone });
+    case "spectrogram": {
+      const when = inAlert(context, { speed: "fast" });
+      return widget(id, kind, { label, bands: random.pick([14, 18, 24]), tone }, when ? { when } : {});
+    }
+    case "star-system": {
+      const planets = random.int(5, 8);
+      return widget(id, kind, { label, star: word(context, random, 12), planets, target: random.int(1, planets), tone });
+    }
+    case "sensor-sweep": {
+      const contacts = random.int(5, 9);
+      const when = inAlert(context, { hostile: Math.ceil(contacts / 2) });
+      return widget(id, kind, { label, contacts, tone }, when ? { when } : {});
+    }
     case "ship-schematic": {
       // Tactical follows the shields and arms in an alert, engineering the power from the core; a system the
       // ship marks (its shuttlebay, its deflector) is picked out; a damaged state turns to damage control.
@@ -220,6 +260,7 @@ const showAs = (allowed: readonly MetricWidget[], metric: Metric, random: Random
 // shows the same reading twice.
 interface Supply {
   system: System;
+  title: string;
   metrics: Metric[];
   actions: System["actions"];
   instruments: InstrumentWidget[];
@@ -227,18 +268,56 @@ interface Supply {
   offset: number;
 }
 
+// An s-curve needs a panel's whole width to read, so blocks ask for it by name.
+const PANEL_DIVIDERS = DIVIDER_SHAPES.filter((shape) => shape !== "s-curve");
+
+export const dividerWidget = (context: Context, stem: string, shape: DividerShape, offset: number, random: Random): WidgetNode =>
+  widget(freshId(context, stem), "divider", {
+    shape,
+    ...(shape === "s-curve" ? { label: word(context, random, 20), flip: random.next() < 0.5, at: random.int(30, 70) } : {}),
+    code: code(context.pack.vocab, random),
+    tone: toneAt(context.tones.panels, offset),
+    toneEnd: toneAt(context.tones.panels, offset + 1),
+  });
+
+const DENSITY_ORDER: readonly Density[] = ["sparse", "normal", "dense"];
+
+const denseEnough = (part: Part, context: Context): boolean =>
+  part.from === undefined || DENSITY_ORDER.indexOf(context.density) >= DENSITY_ORDER.indexOf(part.from);
+
+// Rows for a list of small readings: the system's own first, then the section's, then made-up ones named after the
+// pack's words, so a list is always as long as it was asked to be.
+const listRows = (count: number, system: System, context: Context, random: Random): string[][] => {
+  const own = system.metrics.map((metric) => {
+    const middle = metric.range[0] + (metric.range[1] - metric.range[0]) * (0.3 + random.next() * 0.4);
+    return [metric.label, middle.toFixed(precisionOf(metric)), metric.unit ?? ""];
+  });
+  const section = random.shuffle(context.recipe.readings).map((reading) => {
+    const [low, high] = reading.range;
+    return [reading.label, (low + random.next() * (high - low)).toFixed(reading.precision), reading.unit];
+  });
+  const rows = [...own, ...section].slice(0, count);
+  const words = random.shuffle(context.pack.vocab.words);
+  while (rows.length < count) {
+    const name = `${words[rows.length % words.length] ?? "Channel"} ${rows.length + 1}`.toUpperCase();
+    rows.push([name, (random.next() * 100).toFixed(1), "%"]);
+  }
+  return rows;
+};
+
 const take = <T,>(items: T[], count: number): T[] => items.splice(0, count);
 
 type Built = { node: Node; weight?: number } | undefined;
 
 const buildPart = (part: Part, supply: Supply, context: Context, random: Random): Built => {
+  if (!denseEnough(part, context)) return undefined;
   const { system, tone } = supply;
   const weight = part.weight === undefined ? {} : { weight: part.weight };
   const vocab = context.pack.vocab;
   switch (part.part) {
     case "heading":
       return {
-        node: widget(freshId(context, `${system.id}-title`), "title", { text: system.label, code: code(vocab, random), tone }),
+        node: widget(freshId(context, `${system.id}-title`), "title", { text: supply.title, code: code(vocab, random), tone }),
         ...weight,
       };
     case "metric": {
@@ -279,6 +358,16 @@ const buildPart = (part: Part, supply: Supply, context: Context, random: Random)
       }));
       return { node: stack(context, `${system.id}-actions`, part.direction, children), ...weight };
     }
+    case "readouts": {
+      const rows = listRows(part.rows, system, context, random);
+      const when = inAlert(context, { activity: "busy", flagged: Math.ceil(rows.length / 5) });
+      const props = { rows, columns: part.columns, tone: toneAt(context.tones.panels, supply.offset + 2) };
+      return { node: widget(freshId(context, `${system.id}-readouts`), "readout-list", props, when ? { when } : {}), ...weight };
+    }
+    case "divider": {
+      const shape = part.shape ?? random.pick(PANEL_DIVIDERS);
+      return { node: dividerWidget(context, `${system.id}-divider`, shape, supply.offset, random), ...weight };
+    }
     case "ambient": {
       const kind = random.pick(part.show);
       const id = freshId(context, `${system.id}-${kind}`);
@@ -296,6 +385,10 @@ const buildPart = (part: Part, supply: Supply, context: Context, random: Random)
             return { label, shape: random.pick(["sine", "noise"] as const), traces: random.int(1, 3), tone };
           case "spectrum":
             return { label, bands: random.pick([24, 32]), activity, tone };
+          case "spectrogram":
+            return { label, bands: random.pick([12, 16, 20]), tone };
+          case "field-map":
+            return { label, view: random.pick(["contour", "surface"] as const), sources: random.int(2, 4), tone };
         }
       })();
       return { node: widget(id, kind, props), ...weight };
@@ -400,8 +493,20 @@ export const buildBlock = (
   context: Context,
   random: Random,
   id?: string,
+  // How many panels on the screen already show this system: the next one starts with other readings.
+  turn = 0,
 ): Node | undefined => {
-  const supply: Supply = { system, metrics: [...system.metrics], actions: [...system.actions], instruments: [...system.instruments], tone, offset };
+  const rotated = <T,>(items: readonly T[]): T[] => items.map((_, index) => items[(index + turn) % items.length]).filter((item): item is T => item !== undefined);
+  const supply: Supply = {
+    system,
+    // A second or third panel for the same system is named for the reading it leads with.
+    title: (turn > 0 ? system.metrics[turn % system.metrics.length] : undefined)?.label ?? system.label,
+    metrics: rotated(system.metrics),
+    actions: [...system.actions],
+    instruments: rotated(system.instruments),
+    tone,
+    offset,
+  };
   const built = buildPart(block.layout, supply, context, random);
   if (!built) return undefined;
   const node = built.node;

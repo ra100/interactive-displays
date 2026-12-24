@@ -6,7 +6,8 @@
   "archetypes": {
     "dashboard": 3,
     "sidebar": 2,
-    "header-main": 1
+    "header-main": 1,
+    "s-curve": 2
   },
   "titles": [
     "CRYO BAY",
@@ -85,6 +86,9 @@
       "short": "PODS",
       "notes": [
         "All occupants in deep stasis"
+      ],
+      "instruments": [
+        "body-scan"
       ]
     },
     {
@@ -141,6 +145,7 @@
         "Biomonitors reporting every 30 s"
       ],
       "instruments": [
+        "vital-signs",
         "waveform"
       ]
     },
@@ -195,6 +200,7 @@
   ],
   "blocks": {
     "prefer": [
+      "scan-analysis",
       "instrument-panel",
       "telemetry",
       "status-board",
@@ -222,5 +228,179 @@
     "crew",
     "vitals",
     "pods"
+  ],
+  "readings": [
+    {
+      "label": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "range": [
+        13,
+        16
+      ],
+      "precision": 1
+    },
+    {
+      "label": "GLUCOSE",
+      "unit": "mg/dL",
+      "range": [
+        80,
+        105
+      ]
+    },
+    {
+      "label": "LACTATE",
+      "unit": "mmol",
+      "range": [
+        0.6,
+        1.8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CORTISOL",
+      "unit": "ug/dL",
+      "range": [
+        8,
+        18
+      ],
+      "precision": 1
+    },
+    {
+      "label": "WHITE CELLS",
+      "unit": "K/uL",
+      "range": [
+        4,
+        10
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PLATELETS",
+      "unit": "K/uL",
+      "range": [
+        180,
+        320
+      ]
+    },
+    {
+      "label": "SODIUM",
+      "unit": "mmol",
+      "range": [
+        136,
+        144
+      ]
+    },
+    {
+      "label": "POTASSIUM",
+      "unit": "mmol",
+      "range": [
+        3.6,
+        4.8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CREATININE",
+      "unit": "mg/dL",
+      "range": [
+        0.7,
+        1.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BLOOD PH",
+      "unit": "",
+      "range": [
+        7.36,
+        7.44
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CO2 PRESSURE",
+      "unit": "mmHg",
+      "range": [
+        36,
+        44
+      ]
+    },
+    {
+      "label": "BILIRUBIN",
+      "unit": "mg/dL",
+      "range": [
+        0.2,
+        1.1
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DOPAMINE",
+      "unit": "pg/mL",
+      "range": [
+        12,
+        28
+      ]
+    },
+    {
+      "label": "SEROTONIN",
+      "unit": "ng/mL",
+      "range": [
+        110,
+        210
+      ]
+    },
+    {
+      "label": "SYNAPTIC DELAY",
+      "unit": "ms",
+      "range": [
+        11,
+        19
+      ],
+      "precision": 1
+    },
+    {
+      "label": "BONE DENSITY",
+      "unit": "g/cc",
+      "range": [
+        1.1,
+        1.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CELL REGEN",
+      "unit": "%",
+      "range": [
+        82,
+        97
+      ]
+    },
+    {
+      "label": "TOXIN LEVEL",
+      "unit": "ppm",
+      "range": [
+        0,
+        4
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RADIATION DOSE",
+      "unit": "mSv",
+      "range": [
+        1,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "ANTIBODIES",
+      "unit": "IU",
+      "range": [
+        210,
+        480
+      ]
+    }
   ]
 }

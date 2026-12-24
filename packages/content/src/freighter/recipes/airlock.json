@@ -6,7 +6,8 @@
   "archetypes": {
     "sidebar": 2,
     "header-main": 2,
-    "dashboard": 1
+    "dashboard": 1,
+    "s-curve": 2
   },
   "titles": [
     "AIRLOCK",
@@ -140,6 +141,9 @@
         {
           "label": "SCAN HULL"
         }
+      ],
+      "instruments": [
+        "field-map"
       ]
     },
     {
@@ -190,6 +194,9 @@
       "short": "EVA",
       "notes": [
         "Tethers inspected"
+      ],
+      "instruments": [
+        "vital-signs"
       ]
     }
   ],
@@ -220,5 +227,144 @@
     "eva",
     "hatch",
     "suit"
+  ],
+  "readings": [
+    {
+      "label": "OXYGEN",
+      "unit": "%",
+      "range": [
+        20.5,
+        21.2
+      ],
+      "precision": 1
+    },
+    {
+      "label": "NITROGEN",
+      "unit": "%",
+      "range": [
+        77.5,
+        78.4
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CARBON DIOXIDE",
+      "unit": "ppm",
+      "range": [
+        380,
+        610
+      ]
+    },
+    {
+      "label": "HUMIDITY",
+      "unit": "%",
+      "range": [
+        38,
+        52
+      ]
+    },
+    {
+      "label": "CABIN PRESSURE",
+      "unit": "kPa",
+      "range": [
+        100,
+        102
+      ],
+      "precision": 1
+    },
+    {
+      "label": "AIR FLOW",
+      "unit": "m3/s",
+      "range": [
+        12,
+        40
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PARTICULATES",
+      "unit": "ug",
+      "range": [
+        2,
+        14
+      ]
+    },
+    {
+      "label": "GRAVITY",
+      "unit": "g",
+      "range": [
+        0.98,
+        1.02
+      ],
+      "precision": 2
+    },
+    {
+      "label": "DECK 2 TEMP",
+      "unit": "C",
+      "range": [
+        19,
+        23
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECK 5 TEMP",
+      "unit": "C",
+      "range": [
+        19,
+        23
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECK 9 TEMP",
+      "unit": "C",
+      "range": [
+        18,
+        24
+      ],
+      "precision": 1
+    },
+    {
+      "label": "FILTER LIFE",
+      "unit": "%",
+      "range": [
+        44,
+        97
+      ]
+    },
+    {
+      "label": "SCRUBBER 1",
+      "unit": "%",
+      "range": [
+        80,
+        99
+      ]
+    },
+    {
+      "label": "SCRUBBER 2",
+      "unit": "%",
+      "range": [
+        78,
+        99
+      ]
+    },
+    {
+      "label": "WATER PURITY",
+      "unit": "%",
+      "range": [
+        98,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "WASTE RECYCLE",
+      "unit": "%",
+      "range": [
+        86,
+        97
+      ]
+    }
   ]
 }

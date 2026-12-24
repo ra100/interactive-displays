@@ -44,7 +44,7 @@ describe("generation over REST", () => {
 
   it("generates a suite and refuses unknown sections and taken ids", async () => {
     const suite = await server.api<Generated>("POST", "/api/generate", { section: "trek/medical", seed: 1, suite: true });
-    expect(suite.body.screens.map((screen) => screen.id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine"]);
+    expect(suite.body.screens.map((screen) => screen.id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine", "medical-genetics", "medical-pharmacy"]);
     expect((await server.api("POST", "/api/generate", { section: "trek/lounge" })).status).toBe(404);
     expect((await server.api("POST", "/api/generate", { section: "trek/medical", id: "medical" })).status).toBe(409);
     expect((await server.api("POST", "/api/generate", { section: "trek/medical", seed: -1 })).status).toBe(400);
