@@ -5,6 +5,9 @@ Screens drive the displays on a film set. A screen is a tree: containers lay out
 decor is theme-only ornament. Documents store meaning; the theme decides the look.
 
 ## Start from generation
+- list_ready_made and add_ready_made give finished, dense screens; look there before you build one.
+- Rows of a readout-list can be live: bind "rows:NAME" to a signal, or to an ambient value with the seed of the gauge
+  it should agree with.
 - Prefer generate_screen over building by hand: it picks a layout, fills it from a section recipe, wires live
   values and red-alert behaviour, and always validates. Then adjust with apply_ops.
 - regenerate rebuilds everything that is not locked; pass nodes to reroll single panels. Lock what you like first

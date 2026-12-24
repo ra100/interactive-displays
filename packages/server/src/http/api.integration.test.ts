@@ -234,6 +234,8 @@ describe("publishing and revisions", () => {
     expect((await server.api("PUT", "/api/show/signals", { signals: [] })).status).toBe(200);
     const { body } = await server.api<{ screens: Screen[] }>("GET", "/api/ready-made");
     expect(body.screens.map((screen) => screen.id)).toEqual(expect.arrayContaining(["sickbay", "stellar-cartography", "laboratory"]));
+    // It plays a video that only the demo show has.
+    expect(body.screens.map((screen) => screen.id)).not.toContain("viewscreen");
     expect(JSON.stringify(body.screens).includes('"signal":')).toBe(false);
     for (const screen of body.screens) {
       const created = await server.api<{ screen: Screen }>("POST", "/api/screens", { ...screen, id: `new-${screen.id}` });
