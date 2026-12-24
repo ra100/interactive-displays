@@ -154,7 +154,7 @@ describe("screen library", () => {
         }),
       }),
     ]);
-  }, 15_000);
+  });
 
   it("lists sections by content pack", async () => {
     await open();

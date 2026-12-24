@@ -208,16 +208,22 @@ describe("turning view", () => {
 
   it("keeps the ship on its stage at every angle", () => {
     const { stage } = turnGeometry(norway);
+    const { points } = norway.lines;
     for (let step = 0; step < 12; step += 1) {
       const yaw = (step / 12) * Math.PI * 2;
-      const { points } = norway.lines;
+      // One check per angle on the extent of all points: an expect per point takes seconds.
+      const extent = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
       for (let index = 0; index < points.length; index += 3) {
         const point = projectTurn(yaw, points[index] ?? 0, points[index + 1] ?? 0, points[index + 2] ?? 0);
-        expect(point.x).toBeGreaterThanOrEqual(stage.x);
-        expect(point.x).toBeLessThanOrEqual(stage.x + stage.width);
-        expect(point.y).toBeGreaterThanOrEqual(stage.y);
-        expect(point.y).toBeLessThanOrEqual(stage.y + stage.height);
+        extent.left = Math.min(extent.left, point.x);
+        extent.right = Math.max(extent.right, point.x);
+        extent.top = Math.min(extent.top, point.y);
+        extent.bottom = Math.max(extent.bottom, point.y);
       }
+      expect(extent.left).toBeGreaterThanOrEqual(stage.x);
+      expect(extent.right).toBeLessThanOrEqual(stage.x + stage.width);
+      expect(extent.top).toBeGreaterThanOrEqual(stage.y);
+      expect(extent.bottom).toBeLessThanOrEqual(stage.y + stage.height);
     }
   });
 
