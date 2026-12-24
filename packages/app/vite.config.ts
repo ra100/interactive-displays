@@ -17,5 +17,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    // The gallery and the Generate dialog render every widget; a CI runner takes several times longer than a laptop.
+    testTimeout: 20_000,
   },
 });
