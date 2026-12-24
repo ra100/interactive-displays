@@ -283,6 +283,74 @@ describe("drafts and publishing", () => {
       expect(await service.runCue("nope")).toMatchObject({ ok: false, status: 404 });
     });
 
+    describe("that follow by themselves", () => {
+      beforeEach(() => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
+      });
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
+      const timed = async () => {
+        const service = await open();
+        await service.defineCues([
+          { id: "one", label: "One", state: "yellow-alert", follow: 2 },
+          { id: "two", label: "Two", state: "red-alert", follow: 3 },
+          { id: "three", label: "Three", state: "normal", follow: 4 },
+        ]);
+        return service;
+      };
+      // The timer queues the cue behind any write still running, so its disk work is waited for in real time.
+      const pass = async (service: ShowService, ms: number, cue: string) => {
+        await vi.advanceTimersByTimeAsync(ms);
+        await vi.waitFor(() => expect(service.lastCue()).toBe(cue));
+      };
+
+      it("plays a timed beat from one GO and stops at the end", async () => {
+        const service = await timed();
+        await service.go();
+        expect(service.follow()).toMatchObject({ inMs: 2000 });
+        await vi.advanceTimersByTimeAsync(1900);
+        expect(service.lastCue()).toBe("one");
+        await pass(service, 100, "two");
+        expect(service.state()).toBe("red-alert");
+        await vi.waitFor(() => expect(service.follow()).not.toBeNull());
+        await pass(service, 3000, "three");
+        // Nothing comes after the last cue, so its own delay does nothing.
+        await service.setPanel({});
+        expect(service.follow()).toBeNull();
+      });
+
+      it("waits for GO again after a hold, a reset, a blackout or an edit that removes the delay", async () => {
+        const service = await timed();
+        const stops: Array<() => unknown> = [
+          () => service.holdCues(),
+          () => service.resetCues(),
+          () => service.setState("blackout"),
+          () => service.defineCues([{ id: "one", label: "One", state: "normal" }, { id: "two", label: "Two", state: "normal" }]),
+        ];
+        for (const stop of stops) {
+          await service.runCue("one");
+          expect(service.follow()).not.toBeNull();
+          await stop();
+          expect(service.follow()).toBeNull();
+          await vi.advanceTimersByTimeAsync(5000);
+          expect(service.lastCue()).not.toBe("two");
+        }
+        expect(service.holdCues()).toEqual({ ok: true, value: { held: false } });
+      });
+
+      it("lets GO overtake the wait without running a cue twice", async () => {
+        const service = await timed();
+        await service.go();
+        await vi.advanceTimersByTimeAsync(1000);
+        expect(await service.go()).toMatchObject({ value: { cue: "two" } });
+        expect(service.follow()).toMatchObject({ inMs: 3000 });
+        await vi.advanceTimersByTimeAsync(1500);
+        expect(service.lastCue()).toBe("two");
+      });
+    });
+
     it("refuses cues that name things the show does not have", async () => {
       const service = await open();
       const result = await service.defineCues([

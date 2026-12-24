@@ -246,6 +246,9 @@ export const registerApi = (
   // Back to the top of the running order.
   app.post("/api/cues/reset", async (_request, reply) => send(reply, await service.resetCues(), () => ({ cue: null })));
 
+  // Stops a timed cue that is waiting to run by itself.
+  app.post("/api/cues/hold", async (_request, reply) => send(reply, service.holdCues(), (held) => held));
+
   // Runs one cue out of order, e.g. to repeat a beat.
   app.post("/api/cues/:id/run", async (request, reply) => {
     const params = IdParams.safeParse(request.params);

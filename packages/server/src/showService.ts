@@ -163,6 +163,8 @@ export const createShowService = ({
   // Actions waiting for their `after`.
   const scheduled = new Set<NodeJS.Timeout>();
   let lastCue: string | null = loaded?.runtime.cue ?? null;
+  // The next cue waiting to run by itself. In memory only: after a restart the operator's GO carries on.
+  let following: { at: number; timer: NodeJS.Timeout } | undefined;
 
   const persistRuntime = async (current: LoadedShow) => {
     const { cue: _cue, ...rest } = current.runtime;
@@ -224,11 +226,20 @@ export const createShowService = ({
     return true;
   };
 
+  // Stops the next cue from running by itself. True when one was waiting.
+  const cancelFollow = (): boolean => {
+    if (!following) return false;
+    clearTimeout(following.timer);
+    following = undefined;
+    return true;
+  };
+
   const setState = async (stateId: string): Promise<CommandResult<string>> => {
     if (!loaded) return NO_SHOW;
-    if (!findState(loaded.show, stateId)) {
-      return { ok: false, status: 404, message: `The show has no state "${stateId}"` };
-    }
+    const next = findState(loaded.show, stateId);
+    if (!next) return { ok: false, status: 404, message: `The show has no state "${stateId}"` };
+    // Blackout is the panic button: a timed cue must not light the displays up again behind the operator's back.
+    if (next.effect === "blackout") cancelFollow();
     state = stateId;
     // Broadcast first: the 100 ms budget is for displays, the disk can follow.
     emit({ type: "state", state });
@@ -265,6 +276,7 @@ export const createShowService = ({
     const cue = current.show.cues.find((each) => each.id === cueId);
     if (!cue) return { ok: false, status: 404, message: `The show has no cue "${cueId}"` };
     const skipped: string[] = [];
+    cancelFollow();
 
     const screens = Object.entries(cue.screens ?? {});
     if (screens.length > 0) {
@@ -298,8 +310,26 @@ export const createShowService = ({
 
     lastCue = cue.id;
     await persistRuntime(current);
+    if (cue.follow !== undefined && nextCue(current.show, cue.id)) followAfter(cue.follow);
     emit({ type: "cue", cueId: cue.id });
     return { ok: true, value: { cue: cue.id, skipped } };
+  };
+
+  // Runs the cue after the last one run once `seconds` have passed, whatever the running order is by then.
+  const followAfter = (seconds: number): void => {
+    const delay = seconds * 1000;
+    const timer = setTimeout(() => {
+      serialize(async () => {
+        // Held, overtaken by a GO or reset while this waited its turn.
+        if (!loaded || following?.timer !== timer) return;
+        following = undefined;
+        const next = nextCue(loaded.show, lastCue);
+        if (next) await runCue(next.id);
+        else emit({ type: "cue", cueId: lastCue });
+      }).catch((error: unknown) => log.warn({ err: error }, "A timed cue failed"));
+    }, delay);
+    timer.unref();
+    following = { at: Date.now() + delay, timer };
   };
 
   // Every display the show knows: named in the show or seen since.
@@ -705,12 +735,26 @@ export const createShowService = ({
           lastCue = null;
           await persistRuntime(loaded);
         }
+        const current = parsed.data.find((cue) => cue.id === lastCue);
+        if (current?.follow === undefined || !nextCue(loaded.show, lastCue)) cancelFollow();
         emit({ type: "show" });
         return { ok: true, value: parsed.data };
       }),
 
     // The last cue run, or null before the first.
     lastCue: (): string | null => lastCue,
+
+    // When the next cue runs by itself, or null while the show waits for GO.
+    follow: (now: number = Date.now()): { at: number; inMs: number } | null =>
+      following ? { at: following.at, inMs: Math.max(0, following.at - now) } : null,
+
+    // Stops the timed cue that is waiting; GO carries on from here.
+    holdCues: (): CommandResult<{ held: boolean }> => {
+      if (!loaded) return NO_SHOW;
+      const held = cancelFollow();
+      if (held) emit({ type: "cue", cueId: lastCue });
+      return { ok: true, value: { held } };
+    },
 
     // Runs one cue: screens first, so displays are on the right screen when the state and values change, then
     // signals, the state and videos. A video the display does not show is skipped and reported, not fatal.
@@ -730,6 +774,7 @@ export const createShowService = ({
       serialize(async () => {
         if (!loaded) return NO_SHOW;
         cancelScheduled();
+        cancelFollow();
         lastCue = null;
         await persistRuntime(loaded);
         emit({ type: "cue", cueId: null });
@@ -902,6 +947,7 @@ export const createShowService = ({
 
     flush: async (): Promise<void> => {
       cancelScheduled();
+      cancelFollow();
       if (runtimeTimer) clearTimeout(runtimeTimer);
       runtimeTimer = undefined;
       if (loaded) await persistRuntime(loaded);

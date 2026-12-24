@@ -315,6 +315,28 @@ describe("live values and display controls", () => {
       expect(writes()[0]?.body).toMatchObject({ cues: [{}, {}, { id: "breach", label: "Breach", state: "normal", screens: { "eng-1": "engineering" } }] });
     });
 
+    it("sets how long after a cue the next one runs, and clears it again", async () => {
+      await open(withCues());
+      const field = screen.getByRole("spinbutton", { name: "Seconds after Top of scene until the next cue" });
+      expect(screen.queryByRole("spinbutton", { name: /First hit/ })).toBeNull();
+      await userEvent.type(field, "0{Enter}");
+      expect(field).toHaveValue(null);
+      await userEvent.type(field, "2.5{Enter}");
+      expect(writes().map((call) => call.body)).toEqual([
+        { cues: [expect.objectContaining({ id: "top", follow: 2.5 }), expect.objectContaining({ id: "hit" })] },
+      ]);
+    });
+
+    it("counts down to a timed cue and holds it", async () => {
+      await open({ ...withCues("top"), follow: { at: 5_000, inMs: 4_000 } });
+      expect(screen.getByRole("timer")).toHaveTextContent("in 4 s");
+      await userEvent.click(screen.getByRole("button", { name: "Hold" }));
+      expect(writes().map((call) => call.path)).toEqual(["/api/cues/hold"]);
+      fakeServer.send("overview", withCues("top"));
+      expect(screen.queryByRole("timer")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Hold" })).toBeNull();
+    });
+
     it("says when the running order is over", async () => {
       await open(withCues("hit"));
       expect(screen.getByRole("button", { name: "GO" })).toBeDisabled();

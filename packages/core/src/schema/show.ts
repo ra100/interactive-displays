@@ -97,6 +97,8 @@ export const CueSchema = z
       .array(z.object({ display: IdSchema, target: IdSchema, command: VideoCommandSchema }))
       .max(20)
       .optional(),
+    // Seconds after this cue until the next one runs by itself, so a timed beat needs one GO. Unset: wait for GO.
+    follow: z.number().min(0.5).max(3600).optional(),
   })
   .refine(
     (cue) =>

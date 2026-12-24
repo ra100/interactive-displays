@@ -111,6 +111,8 @@ export interface ShowOverview {
   state: string;
   // The last cue run (GO runs the one after it), or null before the first.
   cue: string | null;
+  // The next cue runs by itself at `at` (server clock, ms), `inMs` from when this was sent; null while GO decides.
+  follow: { at: number; inMs: number } | null;
   signals: SignalValues;
   screens: ScreenSummary[];
   displays: DisplayStatus[];

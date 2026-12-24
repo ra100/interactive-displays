@@ -374,7 +374,7 @@ export const createMcpServer = ({ service, generation, connected }: McpDeps): Mc
     {
       title: "Write the running order",
       description:
-        "Replaces the show's cues, first to last. Each cue has an id and label and changes at least one of: state, signals (shared manual ones, id -> value), screens (displayId -> screen id, or null for the default) and videos ({display, target, command}). Nothing goes on air until a cue runs.",
+        "Replaces the show's cues, first to last. Each cue has an id and label and changes at least one of: state, signals (shared manual ones, id -> value), screens (displayId -> screen id, or null for the default) and videos ({display, target, command}). A cue with follow (seconds) runs the next one by itself after that long. Nothing goes on air until a cue runs.",
       inputSchema: { cues: CueListSchema },
       annotations: WRITE,
     },
