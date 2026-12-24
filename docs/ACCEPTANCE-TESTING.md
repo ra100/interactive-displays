@@ -6,6 +6,37 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## Countdowns and the change log
+
+### Setup
+
+Start the server with the demo show. Open `/builder`, `/operator` and `/d/engineering-1`.
+
+### Checks
+
+1. **Make a countdown.** In `/builder` open **Signals** and press **Add signal**. Name it *Auto-destruct*, set
+   **Value** to **Counts down**, **Seconds** to `30` and **At zero** to **Run cue: Hull breach**, then save.
+2. **Show it.** Edit *Main engineering*, add a **Countdown** widget, and under Live values let its Seconds follow
+   *Auto-destruct*. Publish. The display shows `00:30` and does not move yet.
+3. **Run it.** In `/operator` the countdown is at the top of Live values. Press **Start**: console and display count
+   together. **Hold** stops it, **Start** carries on, **Reset** goes back to `00:30`.
+4. **Zero.** Let it run out. The last ten seconds pulse, and at `00:00` the show goes to Damaged by itself.
+5. **Blackout wins.** Start it again and press **Blackout** before zero: the displays stay dark.
+6. **From a panel.** Give a button the action **Run a countdown** with **Start**, publish, and press it on the
+   display.
+7. **In a cue.** Start the countdown and record a cue from what is on air. Running that cue starts the countdown from
+   the top; **Back to top** resets it.
+8. **What changed.** At the bottom of `/operator` press **What changed**. The steps above are listed, newest first,
+   each with the tool or display it came from. A dragged slider is one line with a count.
+9. **Restart** the server in the middle of a countdown: it comes back held at the time that was left, and the change
+   log is still there.
+
+### Known limitations
+
+- The change log names the tool (Operator, Editor, AI, Script) or the display, not a person: there are no user
+  accounts. It keeps the last 500 changes of each show and has no undo; use a screen's History for that.
+- Generated screens do not contain countdowns.
+
 ## Several shows, show files and timed cues
 
 ### Setup

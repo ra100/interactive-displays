@@ -32,6 +32,15 @@ and only changes go out, merged into one `signals` event at most every 100 ms. A
 reach the server: every display works them out from the same seed. Sampling lives in `core/signals`, so the
 server and the displays agree.
 
+**Countdowns.** A shared signal with a `countdown` source. `commandCountdown(id, command)` runs it; the tick sends one
+value a second and calls `finishCountdown` at zero, which runs the `atZero` cue unless the show is blacked out. The time
+left is saved in `runtime.json` and comes back held after a restart. The overview's `countdowns` lists the running ones.
+
+**Change log** (`src/activity.ts`). `withActivity` wraps the service that every adapter gets and notes each command that
+succeeded, with its actor: `asActor` is set per request in `app.ts` (`/mcp` is `ai`, the `x-client` header names the
+operator or editor, anything else is `api`), presses are the display's, timed cues are `timer`. A new command that
+changes the show needs a wrapper there. Entries with the same `key` within a minute are counted as one.
+
 **Several shows.** `loaded` is the active show with its content overlays. `activateShow` runs in the write queue: it
 saves the old runtime state, writes `settings.json`, drops timers, previews and navigation, swaps `loaded` and emits
 `switched`, on which realtime sends every display a snapshot. Read `service.loaded()` per call; never capture it.
@@ -85,6 +94,8 @@ Reads are open. With `EDITOR_TOKEN` set, every other method under `/api/` needs 
 | `POST /api/screens/:id/regenerate` | `{ baseRevision, seed?, nodes? }`: regenerate what is not locked, or reroll the panels in `nodes` |
 | `PUT /api/show/signals` | `{ signals }`: replaces the show's signal definitions (422 with issue paths) |
 | `GET /api/signals` | `{ values }`: current values of the server-owned signals |
+| `GET /api/activity` | `{ entries }`: the change log, newest first (last 500) |
+| `POST /api/signals/:id/countdown` | `{ command }`: `start`, `hold`, `reset` or `restart` a countdown; 409 for any other signal |
 | `PUT /api/signals/:id/value` | `{ value }` or `{ delta }` for a shared manual signal, clamped and snapped to its step; 409 for any other signal |
 | `GET /api/screens` | every draft |
 | `GET /api/screens/:id` | draft plus lint and `onAir` (displays showing its published copy) |
@@ -123,7 +134,7 @@ and test both (`mcp.integration.test.ts` uses the SDK client).
 - Show: `set_cues` writes the running order (nothing goes on air); `list_displays` includes the cues and the last
   one run.
 - Gated: `publish_screen` needs `settings.aiPublish`; `assign_screen`, `set_state`, `set_theme`, `run_cue`,
-  `set_scale`, `set_panel`, `set_signal`, `video_command` need `settings.aiLiveControl`. Refusals are tool errors naming the operator switch.
+  `set_scale`, `set_panel`, `set_signal`, `countdown_command`, `video_command` need `settings.aiLiveControl`. Refusals are tool errors naming the operator switch.
 - Resources: `interactive-displays://guide` (design rules, `src/mcp/guide.ts`), `://catalog`, `://recipes`,
   `://screens/{id}`. Prompts: `design-screen`, `fill-placeholders`, `new-section-recipe`.
 
@@ -152,6 +163,7 @@ shows/<showId>/show.json                         Show: theme (+variant), scale, 
                                                  rewritten whole on every change
 shows/<showId>/runtime.json                      current state, shared manual signal values, last cue run,
                                                  last-seen displays
+shows/<showId>/activity.json                     the change log; not in show copies or show files
 shows/<showId>/screens/<screenId>.json           draft Screen; file name must equal its id
 shows/<showId>/screens/.history/<id>/<rev>.json  replaced revisions, last 50 kept
 shows/<showId>/screens/.trash/<id>-<time>.json   deleted drafts
