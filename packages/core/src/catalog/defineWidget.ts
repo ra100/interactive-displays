@@ -13,6 +13,8 @@ export interface WidgetDefinition<Props extends z.ZodType = z.ZodType> {
   readonly example: z.input<Props>;
   // Props that can follow a live value (a signal) instead of a fixed one.
   readonly bindable?: readonly (keyof z.output<Props> & string)[];
+  // A table prop whose rows (name, value, unit) can each follow a live value: `bind` names one as `rows:NAME`.
+  readonly liveRows?: keyof z.output<Props> & string;
   // A control an actor uses; only these may carry actions.
   readonly interactive?: boolean;
 }

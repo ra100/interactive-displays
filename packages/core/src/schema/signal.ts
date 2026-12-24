@@ -101,6 +101,9 @@ export const SignalDefSchema = z.object({
 // so a generated gauge can swing harder in red alert.
 export const AmbientBindingSchema = z.strictObject({
   ambient: AmbientSourceSchema,
+  // Bindings with the same seed and source move together, so a gauge and a list row can show one reading. Seeded by
+  // the node and prop without it.
+  seed: z.string().min(1).max(64).optional(),
   byState: z.record(z.string(), z.strictObject(SourceOverrideSchema.omit({ value: true }).shape)).optional(),
 });
 

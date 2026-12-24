@@ -11,6 +11,8 @@ import {
   COUNTDOWN_COMMANDS,
   isCountdown,
   isSettable,
+  rowKey,
+  rowOfKey,
   VIDEO_COMMANDS,
   type WidgetNode,
   widgetIds,
@@ -39,7 +41,20 @@ const rangeOf = (node: WidgetNode): { min: number; max: number } => {
 const movesOnItsOwn = (field: Field | undefined): boolean =>
   field?.type === "value" || (field?.type === "number" && !field.integer);
 
-const BindingRow = ({ node, prop, wanders }: { node: WidgetNode; prop: string; wanders: boolean }) => {
+const BindingRow = ({
+  node,
+  prop,
+  wanders,
+  label = humanize(prop),
+  range = rangeOf(node),
+}: {
+  node: WidgetNode;
+  prop: string;
+  wanders: boolean;
+  label?: string;
+  // Where a value that moves on its own starts out.
+  range?: { min: number; max: number };
+}) => {
   const { overview, apply, notify } = useEditor();
   const signals = overview.show.signals;
   const binding = node.bind?.[prop];
@@ -56,13 +71,13 @@ const BindingRow = ({ node, prop, wanders }: { node: WidgetNode; prop: string; w
     apply([{ op: "set", id: node.id, bind: Object.keys(bind).length > 0 ? bind : null }]);
   };
 
-  // Edits keep the per-state ranges a generated value came with.
-  const setAmbient = (next: AmbientSource) => set(byState ? { ambient: next, byState } : { ambient: next });
+  // Edits keep the per-state ranges and the seed a generated value came with.
+  const setAmbient = (next: AmbientSource) => set(binding && "ambient" in binding ? { ...binding, ambient: next } : { ambient: next });
 
   const choose = (next: string) => {
     if (next === "") return set(undefined);
     if (next.startsWith(SIGNAL)) return set({ signal: next.slice(SIGNAL.length) });
-    const { min, max } = binding && "ambient" in binding ? binding.ambient : rangeOf(node);
+    const { min, max } = binding && "ambient" in binding ? binding.ambient : range;
     setAmbient(next === "wave" ? { kind: "wave", min, max, periodMs: 4000 } : { kind: "walk", min, max, volatility: 0.3 });
   };
 
@@ -80,7 +95,7 @@ const BindingRow = ({ node, prop, wanders }: { node: WidgetNode; prop: string; w
   return (
     <div className="binding">
       <label className="tool-field">
-        <span className="field__label">{humanize(prop)}</span>
+        <span className="field__label">{label}</span>
         <select className="tool-select" value={mode} onChange={(event) => choose(event.target.value)}>
           <option value="">Its own value</option>
           {signals.length > 0 ? (
@@ -134,17 +149,65 @@ const BindingRow = ({ node, prop, wanders }: { node: WidgetNode; prop: string; w
   );
 };
 
+const rowsOf = (node: WidgetNode, prop: string): string[][] => {
+  const table = node.props[prop];
+  return Array.isArray(table) ? table.filter(Array.isArray).map((row: unknown[]) => row.map(String)) : [];
+};
+
+// A row that moves on its own starts within a tenth of the value it was written with.
+const rowRange = (row: readonly string[] | undefined): { min: number; max: number } => {
+  const value = Number(row?.[1]);
+  if (!row?.[1] || Number.isNaN(value) || value === 0) return { min: 0, max: 100 };
+  const around = Math.abs(value) * 0.1;
+  const round = (each: number) => Number(each.toPrecision(3));
+  return { min: round(value - around), max: round(value + around) };
+};
+
+// The rows of a list that follow a live value, by name, and a way to make another one live.
+const LiveRows = ({ node, prop }: { node: WidgetNode; prop: string }) => {
+  const { apply } = useEditor();
+  const rows = rowsOf(node, prop);
+  const names = [...new Set(rows.map(([name]) => name ?? ""))].filter(Boolean);
+  const live = Object.keys(node.bind ?? {}).flatMap((key) => {
+    const row = rowOfKey(key);
+    return row?.prop === prop ? [{ key, name: row.name }] : [];
+  });
+  const rest = names.filter((name) => !live.some((each) => each.name === name));
+  const add = (name: string) =>
+    apply([{ op: "set", id: node.id, bind: { ...node.bind, [rowKey(prop, name)]: { ambient: { kind: "walk", ...rowRange(rows.find(([each]) => each === name)), volatility: 0.3 } } } }]);
+
+  return (
+    <>
+      {live.map(({ key, name }) => (
+        <BindingRow key={key} node={node} prop={key} wanders label={names.includes(name) ? name : `${name} (no such row)`} range={rowRange(rows.find(([each]) => each === name))} />
+      ))}
+      {rest.length > 0 ? (
+        <label className="tool-field">
+          <span className="field__label">Make a row live</span>
+          <select className="tool-select" value="" onChange={(event) => event.target.value && add(event.target.value)}>
+            <option value="">Choose a row…</option>
+            {rest.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+    </>
+  );
+};
+
 // Which props follow a live value instead of their own: a show signal, or a value that moves by itself.
 export const LiveValues = ({ node }: { node: WidgetNode }) => {
   const definition = catalog.get(node.kind);
   const bindable = definition?.bindable ?? [];
-  if (!definition || bindable.length === 0) return null;
+  if (!definition || (bindable.length === 0 && !definition.liveRows)) return null;
   const fields = describeFields(definition.props);
   return (
     <Section title="Live value">
       {bindable.map((prop) => (
         <BindingRow key={prop} node={node} prop={prop} wanders={movesOnItsOwn(fields.find((field) => field.key === prop))} />
       ))}
+      {definition.liveRows ? <LiveRows node={node} prop={definition.liveRows} /> : null}
       <p className="panel-note">Shared signals show the same value on every display; the operator sets them.</p>
     </Section>
   );

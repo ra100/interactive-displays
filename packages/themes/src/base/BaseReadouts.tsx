@@ -17,8 +17,11 @@ export const BaseReadoutList = ({ props, nodeId }: WidgetRendererProps<WidgetPro
     <div className="base-list" data-columns={props.columns} data-tone={props.tone} data-bars={props.bars} data-length={lines >= 7 ? "long" : lines >= 4 ? "medium" : "short"}>
       {props.label ? <span className="base-list__label">{props.label}</span> : null}
       <div className="base-list__rows" style={{ "--lines": lines, "--half-lines": Math.ceil(lines / 2), "--columns": props.columns } as CSSProperties}>
-        {props.rows.map(([name = "", value = "", unit = ""], index) => {
+        {props.rows.map(([name = "", value = "", unit = "", level], index) => {
           const key = `${nodeId}/${index}`;
+          // A row with a level of its own (one that follows a live value) says exactly what it is given.
+          const own = level === undefined ? drift : 0;
+          const fill = level ? Math.min(1, Math.max(0, Number(level) / 100 || 0)) : driftLevel(key, now, own);
           return (
             <div key={index} className="base-list__row" {...(flagged.has(index) ? { "data-tone": "danger", "data-flagged": true } : {})}>
               <span className="base-list__cells">
@@ -28,10 +31,10 @@ export const BaseReadoutList = ({ props, nodeId }: WidgetRendererProps<WidgetPro
                 <span className="base-list__name">{name}</span>
                 {props.bars ? (
                   <span className="base-list__bar" aria-hidden="true">
-                    <span className="base-list__fill" style={{ transform: `scaleX(${(flagged.has(index) ? 1 : driftLevel(key, now, drift)).toFixed(3)})` }} />
+                    <span className="base-list__fill" style={{ transform: `scaleX(${(flagged.has(index) && !level ? 1 : fill).toFixed(3)})` }} />
                   </span>
                 ) : null}
-                <span className="base-list__value">{driftText(value, key, now, drift)}</span>
+                <span className="base-list__value">{driftText(value, key, now, own)}</span>
                 <span className="base-list__unit">{unit}</span>
               </span>
             </div>

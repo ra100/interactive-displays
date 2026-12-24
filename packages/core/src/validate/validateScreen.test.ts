@@ -232,6 +232,15 @@ describe("validateScreen", () => {
       ]);
     });
 
+    it("lets the rows of a reading list follow live values, by name", () => {
+      const list = (bind: object) => ({ node: { id: "l", type: "widget", kind: "readout-list", props: { rows: [["HULL", "98", "%"]] }, bind } });
+      expect(validateScreen(screen([list({ "rows:HULL": { signal: "hull" } })]), catalog).ok).toBe(true);
+      const result = validateScreen(screen([list({ rows: { signal: "hull" } })]), catalog);
+      expect(result.ok ? [] : result.issues.map((issue) => issue.message)).toEqual([
+        '"rows" cannot follow a live value; bind a row of readout-list by its name, like "rows:NAME"',
+      ]);
+    });
+
     it("rejects actions on a widget that is not a control", () => {
       const result = validateScreen(screen([bound(undefined, [{ do: "back" }])]), catalog);
       expect(result.ok ? [] : result.issues.map((issue) => issue.path)).toEqual(["root.children.0.node.actions"]);

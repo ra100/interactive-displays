@@ -278,7 +278,8 @@ describe("dense readouts and separators", () => {
     const { props } = widgets["readout-list"];
     expect(props.parse({ rows: [["GLUCOSE", "91", "mg/dL"], ["STATUS"]] })).toMatchObject({ columns: 1, bars: true, flagged: 0 });
     expect(props.safeParse({ rows: [] }).success).toBe(false);
-    expect(props.safeParse({ rows: [["A", "1", "x", "extra"]] }).success).toBe(false);
+    expect(props.safeParse({ rows: [["A", "1", "x", "40"]] }).success).toBe(true);
+    expect(props.safeParse({ rows: [["A", "1", "x", "40", "extra"]] }).success).toBe(false);
   });
 
   it("gives a divider a shape and two tones, and rejects a shape no theme draws", () => {

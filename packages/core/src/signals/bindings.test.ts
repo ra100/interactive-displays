@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { SignalDefSchema } from "../schema/signal.ts";
+import { type Bindings, SignalDefSchema } from "../schema/signal.ts";
 import { bindingTicks, bindingValue, bindProps, coerceTo, type SignalEnvironment } from "./bindings.ts";
 import { sampleAmbient, seedOf } from "./sample.ts";
 
@@ -110,5 +110,40 @@ describe("bindProps", () => {
 
   it("keeps the fixed value when the signal is missing", () => {
     expect(bindProps({ value: 3 }, { value: { signal: "nope" } }, "g", environment())).toEqual({ value: 3 });
+  });
+});
+
+describe("live rows of a list", () => {
+  const rows = [
+    ["HULL", "98.0", "%"],
+    ["CORE", "5", "K"],
+    ["STATUS", "OK"],
+  ];
+  const bound = (bindings: Bindings, patch: Partial<SignalEnvironment> = {}) => bindProps({ rows }, bindings, "list", environment(patch))["rows"];
+
+  it("writes the value into the row with that name, with the row's decimals, unit and a level", () => {
+    expect(bound({ "rows:HULL": { signal: "shields" } }, { values: { shields: 41.26 } })).toEqual([["HULL", "41.3", "%", "41"], rows[1], rows[2]]);
+  });
+
+  it("sets the level from the range the value moves in, and shows words as they are", () => {
+    const wave = { ambient: { kind: "wave", min: 0, max: 10, periodMs: 1000 } } as const;
+    const [, core] = bound({ "rows:CORE": wave }) as string[][];
+    expect(core).toHaveLength(4);
+    expect(Number(core?.[3])).toBeGreaterThanOrEqual(20);
+    expect(Number(core?.[3])).toBeLessThanOrEqual(80);
+    expect(bound({ "rows:STATUS": { signal: "status" } })).toEqual([rows[0], rows[1], ["STATUS", "ONLINE", "", ""]]);
+  });
+
+  it("leaves the list alone when no row has that name", () => {
+    expect(bound({ "rows:GONE": { signal: "shields" } })).toEqual(rows);
+  });
+});
+
+describe("a binding's seed", () => {
+  it("makes two widgets move together", () => {
+    const binding = { ambient: { kind: "walk", min: 0, max: 100, volatility: 0.5 }, seed: "core.temp" } as const;
+    const { seed: _seed, ...alone } = binding;
+    expect(bindingValue(binding, "a", "value", environment())).toBe(bindingValue(binding, "b", "rows:X", environment()));
+    expect(bindingValue(alone, "a", "value", environment())).not.toBe(bindingValue(alone, "b", "rows:X", environment()));
   });
 });

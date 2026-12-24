@@ -162,6 +162,13 @@ describe("readout list", () => {
     expect([...container.querySelectorAll(".base-list__value")].map((value) => value.textContent)).toEqual(["71.4", "O NEG", "72"]);
   });
 
+  it("shows a live row exactly as it is given, at its own level", () => {
+    const live = [["CORE TEMP", "412", "K", "35"], ...rows];
+    const { container } = render(<BaseReadoutList props={propsOf("readout-list", { rows: live, activity: "busy" })} nodeId="list" />);
+    expect(container.querySelector(".base-list__value")?.textContent).toBe("412");
+    expect(container.querySelector(".base-list__row")?.innerHTML).toContain("0.35");
+  });
+
   it("marks as many rows as are out of range, at a full level", () => {
     const { container } = render(<BaseReadoutList props={propsOf("readout-list", { rows, flagged: 2 })} nodeId="list" />);
     const flagged = [...container.querySelectorAll('.base-list__row[data-flagged="true"]')];
