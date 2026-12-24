@@ -169,6 +169,41 @@
   max-width: calc(8 * var(--touch));
 }
 
+/*
+ * Dividers are as thick as their shape needs and take no share of the space, whatever their weight. The same goes
+ * across a row, where a divider stands up, and in an "auto" track of a grid.
+ */
+.widget-slot[data-kind="divider"] {
+  --divider: calc(2.2 * var(--u));
+
+  min-width: var(--divider);
+  min-height: var(--divider);
+}
+
+.widget-slot[data-kind="divider"]:has(> [data-shape="s-curve"]) {
+  --divider: calc(5.6 * var(--u));
+}
+
+:is(.stack, .slot):is([data-direction="column"], [data-direction="row"]) > :is(.stack__item, .slot__item):has(> .widget-slot[data-kind="divider"]) {
+  flex: 0 0 auto !important;
+}
+
+/*
+ * Lines of text and flat bars stop growing at the size they read well at, so the rest of a column goes to what
+ * can use it (graphs, scans, lists) instead of being left blank around them.
+ */
+:is(.stack, .slot)[data-direction="column"] > :is(.stack__item, .slot__item):has(> .widget-slot[data-kind="title"]) {
+  max-height: calc(6 * var(--u));
+}
+
+:is(.stack, .slot)[data-direction="column"] > :is(.stack__item, .slot__item):has(> .widget-slot:is([data-kind="readout"], [data-kind="scan-progress"], [data-kind="gauge"]:not(:has([data-variant="arc"])))) {
+  max-height: calc(8.5 * var(--u));
+}
+
+:is(.stack, .slot)[data-direction="column"] > :is(.stack__item, .slot__item):has(> .widget-slot[data-kind="status-light"]) {
+  max-height: calc(5 * var(--u));
+}
+
 .grid {
   display: grid;
   box-sizing: border-box;

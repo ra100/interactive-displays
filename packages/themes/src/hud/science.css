@@ -1,0 +1,107 @@
+/*
+ * HUD for readout lists, dividers and the science and medical widgets: hairlines, mono figures and a soft glow;
+ * dividers change edge on a diagonal.
+ */
+
+.screen[data-theme="hud"] :is(
+    .base-list__label,
+    .base-vitals__label,
+    .base-body__label,
+    .base-helix__label,
+    .base-molecule__label,
+    .base-field__label,
+    .base-spectrogram__label,
+    .base-system__label,
+    .base-sweep__label
+  ) {
+  color: var(--tone);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.screen[data-theme="hud"] :is(.base-list__value, .base-list__code, .base-vitals__value, .base-helix__sequence, .base-molecule__share, .base-molecule__count, .base-body__reading, .base-system__distance, .base-divider__code) {
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 400;
+}
+
+.screen[data-theme="hud"] .base-list__row {
+  border-bottom: var(--hud-line) solid color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.screen[data-theme="hud"] .base-list__code::before {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-end: 0.3em;
+  background: var(--tone);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.screen[data-theme="hud"] .base-list__bar {
+  height: 0.22em;
+  overflow: visible;
+}
+
+.screen[data-theme="hud"] .base-list__fill {
+  box-shadow: 0 0 var(--hud-glow) color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+/* Dividers: thin bright runs. */
+.screen[data-theme="hud"] .base-divider {
+  --dv: max(2px, calc(0.45 * var(--u)));
+}
+
+.screen[data-theme="hud"] .base-divider :is(.base-divider__lead, .base-divider__block, .base-divider__tail) {
+  box-shadow: 0 0 var(--hud-glow) color-mix(in srgb, var(--tone) 50%, transparent);
+}
+
+.screen[data-theme="hud"] .base-divider:is([data-shape="double"], [data-shape="ticks"]) {
+  --dv: calc(0.9 * var(--u));
+}
+
+.screen[data-theme="hud"] .base-divider:is([data-shape="double"], [data-shape="ticks"]) .base-divider__lead {
+  box-shadow: none;
+}
+
+.screen[data-theme="hud"] .base-divider__pill {
+  flex-basis: calc(1.4 * var(--u));
+  transform: skewX(-35deg);
+}
+
+/* The step between the two edges is one diagonal stroke, corner to corner, whichever way the divider stands. */
+.screen[data-theme="hud"] .base-divider[data-shape="s-curve"] .base-divider__tail {
+  margin-inline-start: 0;
+}
+
+.screen[data-theme="hud"] .base-divider__step {
+  background: linear-gradient(to top right, transparent calc(50% - var(--hud-line)), var(--tone) calc(50% - var(--hud-line)) calc(50% + var(--hud-line)), transparent calc(50% + var(--hud-line)));
+}
+
+.screen[data-theme="hud"] .base-divider[data-flip="true"] .base-divider__step {
+  background: linear-gradient(to bottom right, transparent calc(50% - var(--hud-line)), var(--tone) calc(50% - var(--hud-line)) calc(50% + var(--hud-line)), transparent calc(50% + var(--hud-line)));
+}
+
+.screen[data-theme="hud"] :is(.base-divider__down, .base-divider__up) {
+  display: none;
+}
+
+/* Traces and scans glow. */
+.screen[data-theme="hud"] :is(.base-vitals__trace path, .base-helix__strand[data-layer="front"], .base-body__outline, .base-system__orbit) {
+  filter: drop-shadow(0 0 calc(0.5 * var(--u)) color-mix(in srgb, var(--tone) 60%, transparent));
+}
+
+.screen[data-theme="hud"] .base-helix__strand {
+  stroke-width: calc(0.4 * var(--u));
+}
+
+.screen[data-theme="hud"] .base-field__map {
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 5%, transparent);
+}
+
+.screen[data-theme="hud"] .base-sweep__row {
+  border-left: calc(2 * var(--hud-line)) solid var(--tone);
+  padding-inline-start: 0.6em;
+}

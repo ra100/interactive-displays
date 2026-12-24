@@ -3,6 +3,7 @@ import { type CSSProperties, useRef } from "react";
 import type { WidgetRendererProps } from "../contract.ts";
 import { ACTIVITY_PERIOD, cascadeLines, fractionOf, noiseFor } from "../format.ts";
 import { useNow } from "../runtime.ts";
+import { zoomRange } from "../science.ts";
 
 // Self-animating decoration runs on CSS animations with seeded timings: smooth, cheap on a Raspberry Pi, and
 // nothing re-renders. Each bar, lamp and column gets its own period and phase so nothing moves in lockstep.
@@ -48,6 +49,9 @@ const leadIn = (seed: number, first: number, count: number): number[] =>
   });
 
 // A bound sparkline traces its value over time; an unbound one draws a believable trace of its own.
+// Quarter lines behind a trend.
+const TREND_GRID = "M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100";
+
 export const BaseSparkline = ({ props, nodeId }: WidgetRendererProps<WidgetPropsOf<"sparkline">>) => {
   const now = useNow(SAMPLE_MS);
   const history = useRef<number[]>([]);
@@ -68,14 +72,17 @@ export const BaseSparkline = ({ props, nodeId }: WidgetRendererProps<WidgetProps
     values = history.current;
   }
 
+  const zoomed = zoomRange(values);
   const points = values
-    .map((value, index) => `${((index / Math.max(1, props.points - 1)) * 100).toFixed(2)},${(100 - value * 100).toFixed(2)}`)
+    .map((value, index) => `${((index / Math.max(1, props.points - 1)) * 100).toFixed(2)},${(100 - zoomed(value) * 100).toFixed(2)}`)
     .join(" ");
 
   return (
     <div className="base-sparkline" data-tone={props.tone}>
       {props.label ? <span className="base-sparkline__label">{props.label}</span> : null}
       <svg className="base-sparkline__plot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path className="base-sparkline__grid" d={TREND_GRID} vectorEffect="non-scaling-stroke" />
+        <polygon className="base-sparkline__area" points={`0,100 ${points} 100,100`} />
         <polyline points={points} vectorEffect="non-scaling-stroke" />
       </svg>
     </div>

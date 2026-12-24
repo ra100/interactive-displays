@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { FrameRendererProps } from "../contract.ts";
+import { NavListing } from "../NavListing.tsx";
 import { panelLook } from "../panel.ts";
 
 /*
@@ -30,11 +31,12 @@ const Status = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-export const HudSidebarFrame = ({ slots }: FrameRendererProps) => (
+export const HudSidebarFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="hud-frame hud-frame--sidebar">
     <Header>{slots.title}</Header>
     <Panel area="nav" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Panel>
     <Panel area="main" tone="neutral">
       {slots.main}
@@ -56,7 +58,7 @@ export const HudHeaderMainFrame = ({ slots }: FrameRendererProps) => (
   </div>
 );
 
-export const HudSplitFrame = ({ slots }: FrameRendererProps) => (
+export const HudSplitFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="hud-frame hud-frame--split">
     <Header>{slots.title}</Header>
     <Panel area="aside" tone="secondary">
@@ -64,6 +66,7 @@ export const HudSplitFrame = ({ slots }: FrameRendererProps) => (
     </Panel>
     <Panel area="nav" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Panel>
     <Panel area="main" tone="neutral">
       {slots.main}
@@ -72,11 +75,12 @@ export const HudSplitFrame = ({ slots }: FrameRendererProps) => (
   </div>
 );
 
-export const HudConsoleFrame = ({ slots }: FrameRendererProps) => (
+export const HudConsoleFrame = ({ nodeId, slots }: FrameRendererProps) => (
   <div className="hud-frame hud-frame--console">
     <Header>{slots.title}</Header>
     <Panel area="nav" tone="primary">
       {slots.nav}
+      <NavListing nodeId={nodeId} />
     </Panel>
     <Panel area="toolbar" tone="secondary">
       {slots.toolbar}
@@ -100,6 +104,27 @@ export const HudDashboardFrame = ({ slots }: FrameRendererProps) => (
     <Panel area="aside" tone="secondary">
       {slots.aside}
     </Panel>
+    <Status>{slots.status}</Status>
+  </div>
+);
+
+// The S-curve: one bright line runs down beside the upper area, turns across the screen and runs on down beside the
+// navigation on the other side, cutting its corners. The contents stand free of boxes along it.
+export const HudSCurveFrame = ({ nodeId, slots }: FrameRendererProps) => (
+  <div className="hud-frame hud-frame--s-curve">
+    <Header>{slots.title}</Header>
+    <span className="hud-frame__flow" data-part="upper" data-tone="primary" aria-hidden="true" />
+    <span className="hud-frame__flow" data-part="lower" data-tone="secondary" aria-hidden="true" />
+    <div className="hud-frame__open" data-area="aside">
+      {slots.aside}
+    </div>
+    <div className="hud-frame__open" data-area="main">
+      {slots.main}
+    </div>
+    <div className="hud-frame__open" data-area="nav">
+      {slots.nav}
+      <NavListing nodeId={nodeId} />
+    </div>
     <Status>{slots.status}</Status>
   </div>
 );

@@ -12,10 +12,11 @@ import { text } from "./text.ts";
 import { title } from "./title.ts";
 
 describe("catalog", () => {
-  it("contains the text, control, data, alert and media widgets", () => {
+  it("contains every widget, in the order the editor lists them", () => {
     expect([...catalog.keys()]).toEqual([
       "title",
       "text",
+      "divider",
       "button",
       "button-group",
       "toggle",
@@ -28,11 +29,20 @@ describe("catalog", () => {
       "status-matrix",
       "data-cascade",
       "data-grid",
+      "readout-list",
       "reactor",
       "waveform",
       "spectrum",
       "globe",
       "scan-progress",
+      "spectrogram",
+      "field-map",
+      "star-system",
+      "sensor-sweep",
+      "molecule",
+      "vital-signs",
+      "body-scan",
+      "dna-helix",
       "shield-status",
       "weapons",
       "target-lock",
@@ -260,5 +270,25 @@ describe("scans, tactical and navigation widgets", () => {
       "speed-ladder": "navigation",
       "star-chart": "navigation",
     });
+  });
+});
+
+describe("dense readouts and separators", () => {
+  it("lists readings as rows of a name, a value and a unit", () => {
+    const { props } = widgets["readout-list"];
+    expect(props.parse({ rows: [["GLUCOSE", "91", "mg/dL"], ["STATUS"]] })).toMatchObject({ columns: 1, bars: true, flagged: 0 });
+    expect(props.safeParse({ rows: [] }).success).toBe(false);
+    expect(props.safeParse({ rows: [["A", "1", "x", "extra"]] }).success).toBe(false);
+  });
+
+  it("gives a divider a shape and two tones, and rejects a shape no theme draws", () => {
+    const { props } = widgets.divider;
+    expect(props.parse({})).toEqual({ shape: "bar", flip: false, at: 50, tone: "primary", toneEnd: "secondary" });
+    expect(props.safeParse({ shape: "zigzag" }).success).toBe(false);
+  });
+
+  it("only takes known body sites and vital signs", () => {
+    expect(widgets["body-scan"].props.safeParse({ injured: ["warp-core"] }).success).toBe(false);
+    expect(widgets["vital-signs"].props.safeParse({ channels: [] }).success).toBe(false);
   });
 });

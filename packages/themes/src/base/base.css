@@ -388,15 +388,17 @@
 .base-data-grid {
   width: 100%;
   border-collapse: collapse;
+  max-height: 100%;
   color: var(--tone);
   font-family: var(--font-display);
-  font-size: calc(2.4 * var(--u));
+  /* Rows shrink to fit a short box and grow a little in a tall one. */
+  font-size: min(calc(100cqh / var(--rows) / 1.75), calc(100cqw / var(--cols) / 5), calc(2.8 * var(--u)));
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
 }
 
 .base-data-grid th {
-  padding: calc(0.5 * var(--u)) var(--u);
+  padding: 0.18em 0.4em;
   border-bottom: calc(0.25 * var(--u)) solid var(--tone);
   font-size: 0.85em;
   font-weight: 400;
@@ -406,7 +408,7 @@
 }
 
 .base-data-grid td {
-  padding: calc(0.4 * var(--u)) var(--u);
+  padding: 0.14em 0.4em;
   color: var(--theme-fg);
 }
 
@@ -520,6 +522,15 @@
   width: 100%;
   min-height: 0;
   border-bottom: calc(0.15 * var(--u)) solid color-mix(in srgb, var(--tone) 40%, transparent);
+}
+
+.base-sparkline__plot .base-sparkline__area {
+  fill: color-mix(in srgb, var(--tone) 24%, transparent);
+}
+
+.base-sparkline__plot .base-sparkline__grid {
+  stroke: color-mix(in srgb, var(--tone) 28%, transparent);
+  stroke-width: 1;
 }
 
 .base-sparkline__plot polyline {

@@ -40,6 +40,12 @@ export const ARCHETYPES = {
     description: "Navigation down one side, tools across the top and a side panel around one main area.",
     slots: ["title", "nav", "toolbar", "main", "aside", "status"],
   },
+  "s-curve": {
+    label: "S-curve",
+    description:
+      "One continuous S: a column down the left sweeps into a bar across the screen and down into a navigation column on the right. A summary panel sits above the bar, the main area below it. Also works nested, to divide an area in two.",
+    slots: ["title", "aside", "nav", "main", "status"],
+  },
   panel: {
     label: "Panel",
     description:

@@ -6,6 +6,8 @@ import { bannerText, BaseAlertBanner } from "./BaseAlertBanner.tsx";
 import { BaseButtonGroup, BaseSlider, BaseToggle } from "./BaseControls.tsx";
 import { BaseSparkline } from "./BaseAmbient.tsx";
 import { BaseGauge, gaugeTone } from "./BaseData.tsx";
+import { BaseVitalSigns } from "./BaseMedical.tsx";
+import { BaseDivider, BaseReadoutList } from "./BaseReadouts.tsx";
 
 const propsOf = <Kind extends WidgetKind>(kind: Kind, overrides: Partial<WidgetPropsOf<Kind>> = {}): WidgetPropsOf<Kind> => {
   const definition = catalog.get(kind);
@@ -32,11 +34,14 @@ describe("arc gauge", () => {
 });
 
 describe("sparkline", () => {
-  it("starts a live trace with a full history that ends at the first value", () => {
+  it("starts a live trace with a full history that ends at the first value, zoomed in on the range it covers", () => {
     const { container } = render(<BaseSparkline props={propsOf("sparkline", { value: 50, points: 20 })} nodeId="trace" />);
     const points = container.querySelector("polyline")?.getAttribute("points")?.split(" ") ?? [];
     expect(points).toHaveLength(20);
-    expect(points.at(-1)).toBe("100.00,50.00");
+    const heights = points.map((point) => Number(point.split(",")[1]));
+    expect(heights.every((height) => height >= 0 && height <= 100)).toBe(true);
+    expect(points.at(-1)).toMatch(/^100\.00,/);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(30);
   });
 });
 
@@ -145,5 +150,42 @@ describe("controls", () => {
       render(<BaseSlider props={propsOf("slider", { value: 9.5, min: 1, max: 9.9, step: 0.1 })} nodeId="w" />);
       expect(screen.getByText("9.5")).toBeInTheDocument();
     });
+  });
+});
+
+describe("readout list", () => {
+  const rows = [["MASS", "71.4", "kg"], ["BLOOD TYPE", "O NEG"], ["PULSE", "72", "bpm"]];
+
+  it("lays its rows out in columns and keeps text as it is", () => {
+    const { container } = render(<BaseReadoutList props={propsOf("readout-list", { rows, columns: 2, activity: "still" })} nodeId="list" />);
+    expect(container.querySelector<HTMLElement>(".base-list__rows")?.style.getPropertyValue("--lines")).toBe("2");
+    expect([...container.querySelectorAll(".base-list__value")].map((value) => value.textContent)).toEqual(["71.4", "O NEG", "72"]);
+  });
+
+  it("marks as many rows as are out of range, at a full level", () => {
+    const { container } = render(<BaseReadoutList props={propsOf("readout-list", { rows, flagged: 2 })} nodeId="list" />);
+    const flagged = [...container.querySelectorAll('.base-list__row[data-flagged="true"]')];
+    expect(flagged).toHaveLength(2);
+    expect(flagged.map((row) => row.getAttribute("data-tone"))).toEqual(["danger", "danger"]);
+  });
+});
+
+describe("divider", () => {
+  it("is a separator with its label and code, whatever its shape", () => {
+    for (const shape of ["bar", "s-curve", "blocks", "pills"] as const) {
+      const { unmount } = render(<BaseDivider props={propsOf("divider", { shape, label: "SUBSECTION", code: "47-118" })} nodeId="line" />);
+      expect(screen.getByRole("separator")).toHaveAttribute("data-shape", shape);
+      expect(screen.getByText("SUBSECTION")).toBeInTheDocument();
+      expect(screen.getByText("47-118")).toBeInTheDocument();
+      unmount();
+    }
+  });
+});
+
+describe("vital signs", () => {
+  it("shows one lane per channel", () => {
+    const { container } = render(<BaseVitalSigns props={propsOf("vital-signs", { channels: ["heart", "oxygen"], heart: 81 })} nodeId="vitals" />);
+    expect(container.querySelectorAll(".base-vitals__lane")).toHaveLength(2);
+    expect(screen.getByText("81")).toBeInTheDocument();
   });
 });

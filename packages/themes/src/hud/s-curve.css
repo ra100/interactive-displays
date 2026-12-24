@@ -1,0 +1,112 @@
+/* The HUD S-curve frame: a line with cut corners that flows from one side of the screen to the other. */
+
+.hud-frame--s-curve {
+  --flow-pad: calc(2.4 * var(--u));
+
+  grid-template:
+    "header header" var(--hud-head)
+    "aside aside" minmax(0, 28%)
+    "main nav" minmax(0, 1fr)
+    "status status" var(--hud-foot) / minmax(0, 1fr) minmax(0, 17%);
+  column-gap: 0;
+}
+
+.hud-frame__open {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hud-frame__open > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hud-frame__open[data-area="aside"] {
+  grid-area: aside;
+  padding: 0 0 var(--flow-pad) var(--flow-pad);
+}
+
+.hud-frame__open[data-area="main"] {
+  grid-area: main;
+  padding: var(--flow-pad) calc(0.5 * var(--flow-pad)) 0 0;
+}
+
+.hud-frame__open[data-area="nav"] {
+  grid-area: nav;
+  flex-direction: column;
+  padding: calc(1.4 * var(--flow-pad)) var(--flow-pad) 0 calc(0.5 * var(--flow-pad));
+}
+
+.hud-frame__flow[data-part="upper"] {
+  grid-area: aside;
+}
+
+.hud-frame__flow[data-part="lower"] {
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+/* Portrait: the navigation lies in a band above the main area, still inside the lower bend. */
+.frame[data-orientation="portrait"] > .hud-frame--s-curve {
+  grid-template:
+    "header" var(--hud-head)
+    "aside" minmax(0, 24%)
+    "nav" calc(var(--hud-band) + var(--flow-pad))
+    "main" minmax(0, 1fr)
+    "status" var(--hud-foot) / minmax(0, 1fr);
+}
+
+.frame[data-orientation="portrait"] > .hud-frame--s-curve .hud-frame__open[data-area="nav"] {
+  flex-direction: row;
+  padding: var(--flow-pad) var(--flow-pad) 0 0;
+}
+
+.frame[data-orientation="portrait"] > .hud-frame--s-curve .hud-frame__open[data-area="main"] {
+  padding: 0 var(--flow-pad) 0 0;
+}
+
+.frame[data-orientation="portrait"] > .hud-frame--s-curve .hud-frame__flow[data-part="lower"] {
+  grid-row: 3 / 5;
+}
+
+.hud-frame__flow {
+  --cut: calc(3.5 * var(--u));
+  --run: calc(2 * var(--hud-line));
+
+  position: relative;
+  background: linear-gradient(to right, var(--tone), color-mix(in srgb, var(--tone) 45%, transparent));
+  pointer-events: none;
+}
+
+.hud-frame__flow[data-part="upper"] {
+  clip-path: polygon(
+    0 0,
+    var(--run) 0,
+    var(--run) calc(100% - var(--cut)),
+    var(--cut) calc(100% - var(--run)),
+    100% calc(100% - var(--run)),
+    100% 100%,
+    calc(var(--cut) - 0.4 * var(--run)) 100%,
+    0 calc(100% - var(--cut) + 0.4 * var(--run))
+  );
+}
+
+.hud-frame__flow[data-part="lower"] {
+  background: linear-gradient(to left, var(--tone), color-mix(in srgb, var(--tone) 45%, transparent));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut) + 0.4 * var(--run)) 0,
+    100% calc(var(--cut) - 0.4 * var(--run)),
+    100% 100%,
+    calc(100% - var(--run)) 100%,
+    calc(100% - var(--run)) var(--cut),
+    calc(100% - var(--cut)) var(--run),
+    0 var(--run)
+  );
+}
+
+.screen[data-theme="hud"][data-effect="alert"] .hud-frame__flow {
+  animation: hud-blink 1.2s ease-in-out infinite;
+}

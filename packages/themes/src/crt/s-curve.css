@@ -1,0 +1,92 @@
+/* The terminal S-curve frame: a double rule with square corners that crosses the screen. */
+
+.crt-frame--s-curve {
+  --flow-pad: calc(2.4 * var(--u));
+
+  grid-template:
+    "title title" var(--crt-head)
+    "aside aside" minmax(0, 28%)
+    "main nav" minmax(0, 1fr)
+    "status status" var(--crt-foot) / minmax(0, 1fr) minmax(0, 17%);
+  column-gap: 0;
+}
+
+.crt-frame__open {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.crt-frame__open > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.crt-frame__open[data-area="aside"] {
+  grid-area: aside;
+  padding: 0 0 var(--flow-pad) var(--flow-pad);
+}
+
+.crt-frame__open[data-area="main"] {
+  grid-area: main;
+  padding: var(--flow-pad) calc(0.5 * var(--flow-pad)) 0 0;
+}
+
+.crt-frame__open[data-area="nav"] {
+  grid-area: nav;
+  flex-direction: column;
+  padding: calc(1.4 * var(--flow-pad)) var(--flow-pad) 0 calc(0.5 * var(--flow-pad));
+}
+
+.crt-frame__flow[data-part="upper"] {
+  grid-area: aside;
+}
+
+.crt-frame__flow[data-part="lower"] {
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+/* Portrait: the navigation lies in a band above the main area, still inside the lower bend. */
+.frame[data-orientation="portrait"] > .crt-frame--s-curve {
+  grid-template:
+    "title" var(--crt-head)
+    "aside" minmax(0, 24%)
+    "nav" calc(var(--crt-band) + var(--flow-pad))
+    "main" minmax(0, 1fr)
+    "status" var(--crt-foot) / minmax(0, 1fr);
+}
+
+.frame[data-orientation="portrait"] > .crt-frame--s-curve .crt-frame__open[data-area="nav"] {
+  flex-direction: row;
+  padding: var(--flow-pad) var(--flow-pad) 0 0;
+}
+
+.frame[data-orientation="portrait"] > .crt-frame--s-curve .crt-frame__open[data-area="main"] {
+  padding: 0 var(--flow-pad) 0 0;
+}
+
+.frame[data-orientation="portrait"] > .crt-frame--s-curve .crt-frame__flow[data-part="lower"] {
+  grid-row: 3 / 5;
+}
+
+.crt-frame__flow {
+  box-sizing: border-box;
+  border: 0 double var(--tone);
+  pointer-events: none;
+}
+
+.crt-frame__flow[data-part="upper"] {
+  border-bottom-width: calc(3 * var(--crt-line));
+  border-left-width: calc(3 * var(--crt-line));
+}
+
+.crt-frame__flow[data-part="lower"] {
+  border-top-width: calc(3 * var(--crt-line));
+  border-right-width: calc(3 * var(--crt-line));
+}
+
+.screen[data-theme="crt"][data-effect="warning"] .crt-frame__flow {
+  animation: crt-warn 1.6s steps(1) infinite;
+}

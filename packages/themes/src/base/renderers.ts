@@ -7,20 +7,25 @@ import { BaseClock, BaseCountdown, BaseDataGrid, BaseGauge, BaseReadout, BaseSta
 import { BaseFrame } from "./BaseFrame.tsx";
 import { BaseImage } from "./BaseImage.tsx";
 import { BaseHeading, BaseReactor, BaseSpeedLadder, BaseStarChart } from "./BaseNavigation.tsx";
+import { BaseBodyScan, BaseDnaHelix, BaseVitalSigns } from "./BaseMedical.tsx";
 import { BasePlaceholder } from "./BasePlaceholder.tsx";
+import { BaseDivider, BaseReadoutList } from "./BaseReadouts.tsx";
 import { BaseGlobe, BaseScanProgress, BaseSpectrum, BaseWaveform } from "./BaseScans.tsx";
+import { BaseFieldMap, BaseMolecule, BaseSensorSweep, BaseSpectrogram, BaseStarSystem } from "./BaseScience.tsx";
 import { BaseShieldStatus, BaseTargetLock, BaseWeapons } from "./BaseTactical.tsx";
 import { BaseShipSchematic } from "./BaseShip.tsx";
 import { BaseText } from "./BaseText.tsx";
 import { BaseTitle } from "./BaseTitle.tsx";
 import { BaseVideo } from "./BaseVideo.tsx";
 import "./base.css";
+import "./science.css";
 
 export const baseRenderers: BaseThemeRenderers = defineRenderers({
   id: "base",
   widgets: {
     title: BaseTitle,
     text: BaseText,
+    divider: BaseDivider,
     button: BaseButton,
     "button-group": BaseButtonGroup,
     toggle: BaseToggle,
@@ -33,11 +38,20 @@ export const baseRenderers: BaseThemeRenderers = defineRenderers({
     "status-matrix": BaseStatusMatrix,
     "data-cascade": BaseDataCascade,
     "data-grid": BaseDataGrid,
+    "readout-list": BaseReadoutList,
     reactor: BaseReactor,
     waveform: BaseWaveform,
     spectrum: BaseSpectrum,
     globe: BaseGlobe,
     "scan-progress": BaseScanProgress,
+    spectrogram: BaseSpectrogram,
+    "field-map": BaseFieldMap,
+    "star-system": BaseStarSystem,
+    "sensor-sweep": BaseSensorSweep,
+    molecule: BaseMolecule,
+    "vital-signs": BaseVitalSigns,
+    "body-scan": BaseBodyScan,
+    "dna-helix": BaseDnaHelix,
     "shield-status": BaseShieldStatus,
     weapons: BaseWeapons,
     "target-lock": BaseTargetLock,
@@ -58,6 +72,7 @@ export const baseRenderers: BaseThemeRenderers = defineRenderers({
     dashboard: BaseFrame,
     split: BaseFrame,
     console: BaseFrame,
+    "s-curve": BaseFrame,
     panel: BaseFrame,
   },
   decor: {},
