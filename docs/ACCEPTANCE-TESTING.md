@@ -6,6 +6,34 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## Denser screens, science and medical
+
+### Setup
+
+Start with an empty data directory to get the new demo screens (an existing show keeps its own screens; import or
+generate them there). Open a 4K display, `/operator` and `/builder`.
+
+### Checks
+
+1. **New demo screens.** Put *Sickbay*, *Stellar cartography* and *Science laboratory* on a display. Each is full of
+   readings, scans and separators; nothing overlaps or is cut off. The S-curve on the first two runs down the left,
+   across, and down into the navigation on the right.
+2. **States.** Red alert on *Sickbay*: the heart rate climbs, more of the body scan is marked as injured, and some rows
+   in the lists turn red and flash.
+3. **Looks.** Switch the show to Holo HUD and then Terminal: the S-curve becomes a thin line with cut corners, then a
+   double rule with square corners; dividers follow.
+4. **Generate.** In `/builder` press **Generate** and try *Medical*, *Laboratory* and *Astrometrics* at Normal and Dense.
+   Dense screens have six panels with lists in most of them. Try the *Patrol corvette* pack's *Medbay* too.
+5. **Dividers.** In the editor add a **Divider** between two panels and go through its shapes; tick **Flip**. Put one
+   in a row: it stands up.
+6. **Readout list.** Add one, edit its rows, and make the panel narrower: reference numbers go first, then the bars.
+7. **Portrait.** Turn a display showing *Sickbay*: the navigation becomes a band and the panels stack.
+
+### Known limitations
+
+- Readings in a list drift around the values you typed; they do not follow live signals. Use a readout or gauge for those.
+- Long names in narrow lists are cut with an ellipsis.
+
 ## AI sees screens and manages shows
 
 ### Setup

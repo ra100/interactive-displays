@@ -34,8 +34,8 @@ packages/
             protocol/ typed Socket.io events: hello (display, operator, builder) → snapshot or overview,
                       state, signals, video, identify, reload, watch → screen, press, error
   content/  @interactive-displays/content
-            trek/     the Starship pack for LCARS: recipes/<section>.json (9 sections), blocks.json, vocab.json
-            corvette/ the Patrol corvette pack written for the HUD (6 sections); freighter/ the Deep-space
+            trek/     the Starship pack for LCARS: recipes/<section>.json (11 sections), blocks.json, vocab.json
+            corvette/ the Patrol corvette pack written for the HUD (7 sections); freighter/ the Deep-space
                       freighter pack for the CRT terminal (7 sections); a pack names its `theme`
                       index.ts exports `packs` (schema-checked on load) and `findRecipe("trek/engineering")`
   themes/   @interactive-displays/themes
@@ -128,8 +128,12 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   Types, validation, JSON Schema, contract tests and the editor's inspector all come from it.
 - Themes are packs: a pure-data manifest (tokens, variants, effects, decor) plus React renderers for widgets,
   frames and decor. Missing renderers fall back to `base`.
-- Archetypes: `sidebar`, `header-main`, `dashboard`, `split` (the LCARS double frame) and `console` (all six
-  slots). LCARS sources and the element inventory are in `docs/reference/lcars.md`.
+- Archetypes: `sidebar`, `header-main`, `dashboard`, `split` (the LCARS double frame), `console` (all six
+  slots), `s-curve` (one S from the left edge across the screen to the navigation on the right) and `panel` (nested only).
+  A `divider` widget parts sections (bar, double, s-curve, stepped, blocks, ticks, pills); it is as thick as its
+  shape needs whatever its weight, stands up in a tall box, and sits in an `auto` track of a grid.
+- Screens are dense by default: `readout-list` widgets hold the small print and measure themselves, dropping codes
+  and bars and breaking into more columns as the box asks. LCARS sources and the element inventory are in `docs/reference/lcars.md`.
 - Layout is fluid: stacks with weights, `--u` and container query units. `--u` is 1% of the display's shorter side
   times the scale: the show's (0.7 by default, for 4K panels of 80–100"), a display's own, and any node's `scale`.
 - A screen on a display turned the other way from its `profile.aspect` is rearranged, not stretched: frames draw

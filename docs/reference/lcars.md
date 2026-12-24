@@ -82,15 +82,21 @@ centimetres (see `docs/deviations/2026-10-16-physical-button-size.md`).
 | Heading as bearing and mark, tape or rose | TNG Conn | `heading` widget |
 | Warp factor scale | TNG Conn, Titan.DS | `speed-ladder` widget |
 | Star chart with plotted course and waypoints | VOY Astrometrics, Titan.DS MAP, System 47 | `star-chart` widget |
+| One S running through the screen: down the left, across, down the right | TNG Sickbay and Science, RITOS | `s-curve` layout |
+| Separators: S-bend, stepped bar, double rule, broken blocks, ruler ticks, row of pills | Every era | `divider` widget, seven shapes |
+| Tables of small numbered readings | Every era | `readout-list` widget |
+| Biobed: vital signs in lanes, body scan with callouts | TNG and VOY Sickbay | `vital-signs`, `body-scan` widgets |
+| DNA helix, molecule models | TNG Sickbay, Science | `dna-helix`, `molecule` widgets |
+| Contour and surface maps of a field, spectrograms | TNG Science, VOY Astrometrics | `field-map`, `spectrogram` widgets |
+| Star system with orbits, fan-shaped long range sweep | VOY Astrometrics, TNG Conn | `star-system`, `sensor-sweep` widgets |
 | Warp core column pulsing towards the chamber | TNG Engineering, RITOS | `reactor` widget |
 
 ## Not drawn yet
 
 - A keypad for codes and authorisations.
-- A DNA helix.
 - Transporter pad and pattern buffer readouts.
 
 - Picard double elbows (two thin parallel sweeps) and the rounded-rectangle Picard panels.
 - Callout elbows (an elbow with a block hanging off its bar).
 - Pulse-wave and grid backgrounds, and the multimeter slider from CB-LCARS.
-- Right-hand sweeps in frames (the decor elbow already has `tr` and `br` corners).
+- Right-hand sweeps in the other full-screen frames (panels and the S-curve have them; the decor elbow already has `tr` and `br` corners).
