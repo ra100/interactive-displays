@@ -6,6 +6,35 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## AI sees screens and manages shows
+
+### Setup
+
+Run the server on a machine with Chrome or Chromium installed. With Docker, put `DISPLAYS_TARGET=full` in `.env` and
+run `docker compose up -d --build`. Connect an MCP client (see README, AI and MCP) and open `/operator` and one display.
+
+### Checks
+
+1. **Look.** Ask "show me the engineering screen and tell me what looks wrong". It gets a picture and talks about what
+   is really on it. The displays do not change, and the operator console shows no extra display.
+2. **Edit and look again.** Ask it to fill the empty part of that screen and check the result. It edits, looks, and
+   corrects itself. The draft follows live in `/builder`; displays wait for Publish.
+3. **Other conditions.** Ask how the screen looks in red alert, in the Holo HUD, or on a portrait panel.
+4. **Fill with AI.** With `ANTHROPIC_API_KEY` set, use Fill with AI in the editor. It can now look at its own proposal
+   before you see it.
+5. **Shows.** Ask which shows there are, then for a copy of this one called *Night shoot*. It appears under **Shows** in
+   `/builder` and the displays do not change.
+6. **Switching.** Ask it to switch to *Night shoot*: refused. Turn on **AI may run the show** in `/operator` and ask
+   again: every display switches. Ask it to delete the show that is running: refused.
+7. **No browser.** On a server without one (the standard Docker image) ask for a picture: it says what to install.
+
+### Known limitations
+
+- The first picture takes a few seconds while the browser starts; later ones about a second.
+- Moving parts are frozen in a picture, and a video may show only its first frame or poster.
+- In another state, shared values stay what they are now.
+- AI works on the running show only; to edit another one it has to switch to it.
+
 ## Countdowns and the change log
 
 ### Setup

@@ -131,6 +131,11 @@ and test both (`mcp.integration.test.ts` uses the SDK client).
   `list_displays`, `list_recipes`, `list_blocks`.
 - Make and edit: `generate_screen`, `generate_suite`, `regenerate`, `apply_ops` (always `respectLocks`),
   `create_screen`, `lint_screen`, `save_recipe`, `save_block`.
+- See: `render_preview` returns a PNG of a draft, or of one node close up (`src/pictures.ts`). The server opens the
+  app's `/preview` page in a headless browser and leaves the snapshot on it, so unsaved documents work too: Fill with
+  AI's `see` tool draws its working copy. One picture at a time; the browser closes after a minute without use.
+  Without a browser both say so, and Fill with AI gets no `see` tool.
+- Shows: `list_shows`, `create_show`; `switch_show` and `delete_show` are gated by `settings.aiLiveControl`.
 - Show: `set_cues` writes the running order (nothing goes on air); `list_displays` includes the cues and the last
   one run.
 - Gated: `publish_screen` needs `settings.aiPublish`; `assign_screen`, `set_state`, `set_theme`, `run_cue`,
@@ -153,6 +158,7 @@ Errors come back as tool results with `isError` and `{ error, status, issues?, r
 | `PUBLIC_URL` | unset: QR codes use the browser's address |
 | `ANTHROPIC_API_KEY` | unset: no Fill with AI (`/api/screens/:id/fill` answers 503, `/api/session` has `ai: null`) |
 | `AI_MODEL` | `claude-opus-5-5` |
+| `CHROMIUM_PATH` | unset: looks for an installed Chrome or Chromium, then Playwright's |
 
 ## Data directory
 

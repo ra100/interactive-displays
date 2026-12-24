@@ -38,6 +38,22 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## AI sees the screens it edits
+
+AI used to read a screen as a list of parts. It can now **look** at the draft the way a display draws it, change it,
+and look again, in any show state, look or display shape, or close up on one part. These are the pictures it gets;
+`SHOWCASE=ai-eyes pnpm test:e2e preview` captures them.
+
+| The draft | In red alert |
+|---|---|
+| ![Main engineering as AI sees it](ai-eyes/1-draft.png) | ![The same screen in red alert](ai-eyes/3-red-alert.png) |
+
+| In the Holo HUD | On a portrait panel | Close up |
+|---|---|---|
+| ![The same screen in the Holo HUD](ai-eyes/4-hud.png) | ![The same screen on a portrait panel](ai-eyes/5-portrait.png) | ![One panel close up](ai-eyes/2-close-up.png) |
+
+AI can also list, start and copy shows, and switch or delete them once the operator allows it.
+
 ## Countdowns and the change log
 
 A show can now hold **countdowns**: an auto-destruct, a docking window, a launch. Every display shows the same
