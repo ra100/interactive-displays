@@ -6,12 +6,45 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## Ship stations, live lists and finished screens
+
+### Setup
+
+Any show will do; a new one (empty data directory) also has the new demo screens. Open a 4K display, `/operator` and
+`/builder`.
+
+### Checks
+
+1. **Finished screens.** In `/builder` press **New screen** and scroll to **Or add a finished screen**. Pick
+   *Transporter room*: name and id fill in. Press **Create and edit**, publish it and put it on a display. In a show
+   without the demo signals the readings still move.
+2. **New screens.** Look at *Transporter room*, *Security office* and *Communications*: people form and fade on the
+   pads, crew walk the corridors of deck 8, energy runs along the relay lines, and the logs keep scrolling.
+3. **Refilled screens.** *Bridge operations*, *Main engineering*, *Operations*, *Tactical*, *Long range sensors* and
+   *Ship schematic* (new data directory) have no large black areas left, and their buttons do what they did.
+4. **States.** Red alert on *Security office*: three contacts turn into intruders, sections seal, urgent lines top the
+   log. *Damaged* on *Main engineering*: three loads lose power and read OFF.
+5. **Live lists.** On *Bridge operations*, Core output in the small list follows the same value as Main engineering.
+   In the editor select a **Readout list**, open **Live value**, choose a row under **Make a row live**, and link it to
+   Shields: moving the operator's slider moves the row and its bar. The other rows drift as before.
+6. **Generate.** Generate *Transporter room* and *Security* a few times: most takes lead with the pads or the deck plan.
+   A reading that shows in several panels has the same value in all of them.
+7. **Looks.** Switch to Holo HUD and Terminal; the new widgets follow.
+
+### Known limitations
+
+- Finished screens that need uploaded files (*Viewscreen*) are not offered.
+- Buttons on a finished screen that go to a screen this show does not have do nothing until you add it; the editor
+  warns about them.
+- Renaming a row that follows a live value stops it from following; the inspector shows it as *no such row*.
+- An existing show keeps its own older demo screens. Add the refilled one as a finished screen under a new id.
+
 ## Denser screens, science and medical
 
 ### Setup
 
-Start with an empty data directory to get the new demo screens (an existing show keeps its own screens; import or
-generate them there). Open a 4K display, `/operator` and `/builder`.
+Start with an empty data directory to get the new demo screens (in an existing show, add them with **New
+screen**). Open a 4K display, `/operator` and `/builder`.
 
 ### Checks
 
@@ -31,7 +64,7 @@ generate them there). Open a 4K display, `/operator` and `/builder`.
 
 ### Known limitations
 
-- Readings in a list drift around the values you typed; they do not follow live signals. Use a readout or gauge for those.
+- Readings in a list drift around the values you typed unless you make a row live.
 - Long names in narrow lists are cut with an ellipsis.
 
 ## AI sees screens and manages shows

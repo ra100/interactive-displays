@@ -88,14 +88,13 @@ centimetres (see `docs/deviations/2026-10-16-physical-button-size.md`).
 | Biobed: vital signs in lanes, body scan with callouts | TNG and VOY Sickbay | `vital-signs`, `body-scan` widgets |
 | DNA helix, molecule models | TNG Sickbay, Science | `dna-helix`, `molecule` widgets |
 | Contour and surface maps of a field, spectrograms | TNG Science, VOY Astrometrics | `field-map`, `spectrogram` widgets |
+| Transporter platform, deck plan with contacts, power distribution, running logs | TNG transporter room, security, engineering | `transporter`, `deck-plan`, `power-flow`, `message-log` widgets |
 | Star system with orbits, fan-shaped long range sweep | VOY Astrometrics, TNG Conn | `star-system`, `sensor-sweep` widgets |
 | Warp core column pulsing towards the chamber | TNG Engineering, RITOS | `reactor` widget |
 
 ## Not drawn yet
 
 - A keypad for codes and authorisations.
-- Transporter pad and pattern buffer readouts.
-
 - Picard double elbows (two thin parallel sweeps) and the rounded-rectangle Picard panels.
 - Callout elbows (an elbow with a block hanging off its bar).
 - Pulse-wave and grid backgrounds, and the multimeter slider from CB-LCARS.

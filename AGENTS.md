@@ -34,7 +34,7 @@ packages/
             protocol/ typed Socket.io events: hello (display, operator, builder) → snapshot or overview,
                       state, signals, video, identify, reload, watch → screen, press, error
   content/  @interactive-displays/content
-            trek/     the Starship pack for LCARS: recipes/<section>.json (11 sections), blocks.json, vocab.json
+            trek/     the Starship pack for LCARS: recipes/<section>.json (12 sections), blocks.json, vocab.json
             corvette/ the Patrol corvette pack written for the HUD (7 sections); freighter/ the Deep-space
                       freighter pack for the CRT terminal (7 sections); a pack names its `theme`
                       index.ts exports `packs` (schema-checked on load) and `findRecipe("trek/engineering")`
@@ -48,6 +48,7 @@ packages/
             ships/      ship line art per class (norway.json: views, systems, turning edges and shell) and its layout; drawn by
                         the ship-schematic widget
   server/   Fastify + Socket.io + static app, one process, one port; runs TS directly (no build)
+            readyMade.ts    the seed's demo screens offered to any show, fitted by core's `adaptScreen`
             showService.ts  the command layer: every change is validated, persisted and broadcast here;
                             drafts, publish, revisions, previews, assets, signals, display presses
             signals.ts      shared signal values: manual ones set by people, walking ones ticked every 250 ms, countdowns
@@ -102,6 +103,8 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   no network; `shared` ones are owned by the server (set by the operator or display buttons, or ticked) and
   broadcast at most every 100 ms. A `countdown` source is shared too: commands (start, hold, reset, restart) run it and
   its `atZero` cue runs at zero, except in blackout. Widgets follow them through `bind`; per-state ranges go in `byState`.
+  A row of a `readout-list` follows one by name (`rows:HULL`); ambient bindings with the same `seed` move together, which is
+  how generated gauges and lists show the same reading.
 - Controls (button, button group, toggle, slider) carry `actions`: navigate and back, setState, setSignal, countdown and cue
   (show-wide, behind the `displayGlobalActions` setting), video and sound, and trigger (use a control on another
   display, which flashes and runs its own actions there). Navigate, back, video, sound and trigger take

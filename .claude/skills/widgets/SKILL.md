@@ -38,6 +38,9 @@ Optional flags on the definition:
   value (values that wander or swing only for props taking any number); the bound value replaces the prop as it
   is when it fits, coerced only when it does not, and is re-validated, so a value that does not fit leaves the
   widget's own prop in place.
+- `liveRows: "rows"`: a table prop whose rows (name, value, unit) can each follow a live value, bound by name as
+  `bind: { "rows:HULL": … }`. The bound row gets a fourth cell, its level from 0 to 100, and the renderer must not
+  drift such a row.
 - `interactive: true`: a control that can carry `actions`. Its renderer calls `onUse(value?)` on every use (the
   slider position, the chosen option, 1 or 0 for a toggle); the runtime plays sounds, runs video commands and
   sends the press to the server. Pass `nodeId` to `usePressFlash(nodeId)` so the control also flashes when another
