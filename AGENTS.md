@@ -57,6 +57,7 @@ packages/
             generation.ts   content packs (built in plus the show's saved recipes and blocks), generate, regenerate
             mcp/            MCP at /mcp (Streamable HTTP, stateless): tools, resources and prompts over the same
                             command layer; publishing and live control only when the operator allows them
+            pictures.ts     draws a screen in a headless browser (the app's /preview page) for AI to look at; CHROMIUM_PATH
             realtime.ts     Socket.io adapter: display snapshots, tool overviews, watched drafts
             storage/        data directory: atomic JSON writes, revision history, published copies, assets; archive.ts
                             exports and imports a show as a .zip
@@ -66,6 +67,7 @@ packages/
                       (shared values store, controls), sound.ts (Web Audio player for theme sounds)
             display/  /d/:displayId: connection, state changes, signals, presses, video commands, state
                       sounds, identify overlay, draft preview badge
+            preview/  /preview (lazy): one still screen from a snapshot the server leaves on the page, for pictures.ts
             gallery/  /gallery (lazy): every frame, widget-by-slot and decor per theme, variant and effect
             operator/ /operator (lazy): cues (GO, space bar, record what is on air), state buttons, blackout,
                       live value sliders, Look (theme, variant, size, sound pack), display switches, display cards
@@ -120,8 +122,8 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   Ops change a screen's draft; displays show its published copy until someone publishes (or the show is in
   live edit mode). The editor, the operator console and MCP clients all go through the same command layer.
 - AI works through MCP at `/mcp`: discover (catalog, theme, screens, recipes), generate, edit with ops (locks always
-  respected), lint, save recipes and blocks. Publishing needs the show's `aiPublish` setting and assigning screens,
-  changing state or signals needs `aiLiveControl`; both are off until the operator turns them on.
+  respected), lint, look (`render_preview`, a picture of a draft), save recipes and blocks, manage shows. Publishing needs the show's `aiPublish` setting and assigning screens,
+  changing state or signals, switching and deleting shows needs `aiLiveControl`; both are off until the operator turns them on.
 - Every widget is one `defineWidget()` definition: Zod props schema, defaults, an example, a description for AI.
   Types, validation, JSON Schema, contract tests and the editor's inspector all come from it.
 - Themes are packs: a pure-data manifest (tokens, variants, effects, decor) plus React renderers for widgets,

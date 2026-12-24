@@ -110,6 +110,11 @@ curl -X PUT http://<server>:3010/api/displays/bridge-2 -H 'content-type: applica
 
 - Publishing and running the show (assigning screens, changing state or signals) stay off for AI until the operator
   turns on **AI may publish** or **AI may run the show** in `/operator`.
+- **AI can look at a screen** it works on: a picture of the draft, whole or one part close up, in any show state, look or
+  display shape. The server needs Chrome or Chromium for this and finds an installed one. With Docker, put
+  `DISPLAYS_TARGET=full` in `.env` and run `docker compose up -d --build`; that image is several times larger.
+- **AI can manage shows:** list, start and copy them. Switching the displays to another show or deleting one needs
+  **AI may run the show**.
 - **Fill with AI** in the editor: with `ANTHROPIC_API_KEY` set, describe a change ("fill the placeholders", "make
   this the torpedo bay") and review the proposal before applying it; Undo takes it back.
 
@@ -125,6 +130,7 @@ curl -X PUT http://<server>:3010/api/displays/bridge-2 -H 'content-type: applica
 | `PUBLIC_URL` | unset | The address tablets use to reach the server (`http://10.0.0.5:3010`), for QR codes |
 | `ANTHROPIC_API_KEY` | unset | Turns on the editor's Fill with AI; MCP clients bring their own model and need no key |
 | `AI_MODEL` | `claude-opus-5-5` | The model Fill with AI uses |
+| `CHROMIUM_PATH` | an installed browser | The Chrome or Chromium that draws screens for AI to look at |
 
 With Docker, put them in a `.env` file next to `docker-compose.yml`.
 
