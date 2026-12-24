@@ -5,6 +5,7 @@ import { clamp, levelTone } from "../instruments.ts";
 import { useNow, useStill } from "../runtime.ts";
 import {
   type Fit,
+  type Frame,
   type FlatLayout,
   flatLayout,
   type PartState,
@@ -13,7 +14,7 @@ import {
   systemState,
   taggedSystems,
   turnGeometry,
-  turnHull,
+  traceTurn,
   turnFont,
   turnPolyline,
   turnShield,
@@ -214,10 +215,76 @@ const FlatShip = ({ ship, view, props, fit, still }: ViewProps & { view: FlatVie
   );
 };
 
+interface Stroke {
+  colour: string;
+  width: number;
+  alpha: number;
+  filter: string;
+}
+
+// How the theme strokes a class of line, read from a path that carries it (themes style SVG, not canvas).
+const strokeOf = (probe: SVGPathElement): Stroke => {
+  const style = getComputedStyle(probe);
+  return {
+    colour: style.stroke,
+    width: Number.parseFloat(style.strokeWidth) || 1,
+    alpha: (Number.parseFloat(style.opacity) || 1) * (Number.parseFloat(style.strokeOpacity) || 1),
+    filter: style.filter || "none",
+  };
+};
+
+// The edges are thousands of segments that change every frame, so they go on a canvas under the SVG, placed
+// the way the SVG's viewBox places the stage.
+const drawTurn = (canvas: HTMLCanvasElement, near: Stroke, far: Stroke, ship: Ship, yaw: number, stage: Frame) => {
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.round(canvas.clientWidth * ratio);
+  const height = Math.round(canvas.clientHeight * ratio);
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  // jsdom has no canvas.
+  const context = typeof navigator !== "undefined" && navigator.userAgent.includes("jsdom") ? null : canvas.getContext("2d");
+  if (!context || width === 0 || height === 0) return;
+  const scale = Math.min(width / stage.width, height / stage.height);
+  const left = (width - stage.width * scale) / 2 - stage.x * scale;
+  const top = (height - stage.height * scale) / 2 - stage.y * scale;
+  const paths = { near: new Path2D(), far: new Path2D() };
+  const ends = { near: [Number.NaN, Number.NaN], far: [Number.NaN, Number.NaN] };
+  traceTurn(ship, yaw, (visible, x0, y0, x1, y1) => {
+    const side = visible ? "near" : "far";
+    const path = paths[side];
+    const end = ends[side];
+    const fromX = left + x0 * scale;
+    const fromY = top + y0 * scale;
+    if (Math.abs(fromX - (end[0] ?? Number.NaN)) > 0.01 || Math.abs(fromY - (end[1] ?? Number.NaN)) > 0.01) path.moveTo(fromX, fromY);
+    end[0] = left + x1 * scale;
+    end[1] = top + y1 * scale;
+    path.lineTo(end[0], end[1]);
+  });
+  context.clearRect(0, 0, width, height);
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  for (const [path, stroke] of [
+    [paths.far, far],
+    [paths.near, near],
+  ] as const) {
+    context.strokeStyle = stroke.colour;
+    context.lineWidth = stroke.width * ratio;
+    context.globalAlpha = stroke.alpha;
+    context.filter = stroke.filter;
+    context.stroke(path);
+  }
+};
+
 const TurnShip = ({ ship, props, fit, now }: ViewProps & { now: number }) => {
   const geometry = turnGeometry(ship);
   const yaw = RESTING_YAW + ((now / 1000 / props.seconds) % 1) * Math.PI * 2;
-  const hull = turnHull(ship, yaw);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const nearProbe = useRef<SVGPathElement>(null);
+  const farProbe = useRef<SVGPathElement>(null);
+  useEffect(() => {
+    if (!canvas.current || !nearProbe.current || !farProbe.current) return;
+    drawTurn(canvas.current, strokeOf(nearProbe.current), strokeOf(farProbe.current), ship, yaw, geometry.stage);
+  });
   const marked = markedParts(ship, props);
   const { stage } = geometry;
   const font = turnFont(stage, fit);
@@ -228,59 +295,62 @@ const TurnShip = ({ ship, props, fit, now }: ViewProps & { now: number }) => {
     return [{ system, at: [at.x, at.y] as const }];
   });
   return (
-    <svg
-      className="base-ship__drawing"
-      viewBox={`${stage.x} ${stage.y} ${stage.width} ${stage.height}`}
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-    >
-      {props.mode === "tactical" ? (
-        <path
-          className="base-ship__shield base-ship__shield--rings"
-          data-tone={levelTone(props.shields, 50, 25, "accent")}
-          data-down={props.shields < 1}
-          d={turnShield(geometry.shield, yaw)}
-          style={{ opacity: 0.2 + (clamp(props.shields) / 100) * 0.8 }}
-        />
-      ) : null}
-      <path className="base-ship__hull-far" d={hull.far} />
-      <path className="base-ship__hull-near" d={hull.near} />
-      {props.mode === "engineering"
-        ? ship.conduits.map((conduit) => (
-            <path
-              key={conduit.id}
-              className="base-ship__flow"
-              data-tone={tagTone(marked, conduit.system, FLOW_TONE)}
-              data-state={systemState(conduit.system, props)}
-              d={turnPolyline(yaw, conduit.points)}
-            />
-          ))
-        : null}
-      {marked.map(({ part, state, tone }) => {
-        const at = projectTurn(yaw, ...part.centre);
-        return (
-          <circle
-            key={part.id}
-            className="base-ship__marker"
-            data-system={part.system}
-            data-state={state}
-            data-tone={tone}
-            data-far={at.depth < 0}
-            cx={at.x}
-            cy={at.y}
-            r={font * 0.32}
+    <>
+      <canvas ref={canvas} className="base-ship__canvas" aria-hidden="true" />
+      <svg
+        className="base-ship__drawing"
+        viewBox={`${stage.x} ${stage.y} ${stage.width} ${stage.height}`}
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
+        {props.mode === "tactical" ? (
+          <path
+            className="base-ship__shield base-ship__shield--rings"
+            data-tone={levelTone(props.shields, 50, 25, "accent")}
+            data-down={props.shields < 1}
+            d={turnShield(geometry.shield, yaw)}
+            style={{ opacity: 0.2 + (clamp(props.shields) / 100) * 0.8 }}
           />
-        );
-      })}
-      {turnTags(anchors, stage, font).map((tag) => (
-        <g key={tag.system} className="base-ship__tag" data-tone={tagTone(marked, tag.system, props.tone)}>
-          <path className="base-ship__leader" d={tag.leader} />
-          <text className="base-ship__tag-text" x={tag.x} y={tag.y} fontSize={font} data-anchor={tag.side === "left" ? "start" : "end"}>
-            {tag.text}
-          </text>
-        </g>
-      ))}
-    </svg>
+        ) : null}
+        <path ref={farProbe} className="base-ship__hull-far" d="" />
+        <path ref={nearProbe} className="base-ship__hull-near" d="" />
+        {props.mode === "engineering"
+          ? ship.conduits.map((conduit) => (
+              <path
+                key={conduit.id}
+                className="base-ship__flow"
+                data-tone={tagTone(marked, conduit.system, FLOW_TONE)}
+                data-state={systemState(conduit.system, props)}
+                d={turnPolyline(yaw, conduit.points)}
+              />
+            ))
+          : null}
+        {marked.map(({ part, state, tone }) => {
+          const at = projectTurn(yaw, ...part.centre);
+          return (
+            <circle
+              key={part.id}
+              className="base-ship__marker"
+              data-system={part.system}
+              data-state={state}
+              data-tone={tone}
+              data-far={at.depth < 0}
+              cx={at.x}
+              cy={at.y}
+              r={font * 0.32}
+            />
+          );
+        })}
+        {turnTags(anchors, stage, font).map((tag) => (
+          <g key={tag.system} className="base-ship__tag" data-tone={tagTone(marked, tag.system, props.tone)}>
+            <path className="base-ship__leader" d={tag.leader} />
+            <text className="base-ship__tag-text" x={tag.x} y={tag.y} fontSize={font} data-anchor={tag.side === "left" ? "start" : "end"}>
+              {tag.text}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </>
   );
 };
 

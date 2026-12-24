@@ -1,6 +1,7 @@
 """Draws a ship data file the way the widget will, without the app: the three flat views with their line art,
 windows and every system in its own colour (dashed outline where the hull hides it, a dot on its label anchor),
-and the turning view's lines plan from four angles with the conduits. Check it before wiring a class in:
+and the turning view's edges from four angles with the conduits (edges facing away faint; the app also
+hides the ones behind the hull). Check it before wiring a class in:
 
     python preview.py ../../packages/themes/src/ships/norway.json out/preview.png
 
@@ -53,13 +54,44 @@ def rects(data):
     return result
 
 
-def section(text):
-    values = [float(n) for n in NUMBER.findall(text)]
-    points = [values[0:3]]
-    for index in range(3, len(values) - 2, 3):
-        last = points[-1]
-        points.append([last[0] + values[index], last[1] + values[index + 1], last[2] + values[index + 2]])
-    return points
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+
+def varints(text):
+    """The packing build.py writes: zigzag integers, five bits a character, the sixth saying more follow."""
+    values, value, shift = [], 0, 0
+    for char in text:
+        digit = ALPHABET.index(char)
+        value |= (digit & 31) << shift
+        if digit & 32:
+            shift += 5
+            continue
+        values.append(value // 2 if value % 2 == 0 else -(value + 1) // 2)
+        value, shift = 0, 0
+    return values
+
+
+def normal(pair):
+    u, v = (ALPHABET.index(c) / 63 * 2 - 1 for c in pair)
+    z = 1 - abs(u) - abs(v)
+    if z < 0:
+        u, v = (1 - abs(v)) * math.copysign(1, u), (1 - abs(u)) * math.copysign(1, v)
+    length = math.hypot(u, v, z) or 1
+    return u / length, v / length, z / length
+
+
+def edges(turn):
+    """Segments of the turning view as (start, end, normal, normal), in metres."""
+    result = []
+    pairs = iter(turn["facing"][i : i + 2] for i in range(0, len(turn["facing"]), 2))
+    for chain in turn["edges"].split(" "):
+        values = varints(chain)
+        for i in range(3, len(values)):
+            values[i] += values[i - 3]
+        points = [tuple(v / 10 for v in values[i : i + 3]) for i in range(0, len(values) - 2, 3)]
+        for a, b in zip(points, points[1:]):
+            result.append((a, b, normal(next(pairs)), normal(next(pairs))))
+    return result
 
 
 def dashed(draw, points, colour):
@@ -111,9 +143,13 @@ def turned(ship, yaw, pitch=math.radians(20)):
         sy = across * math.sin(pitch) - z * math.cos(pitch)
         return sx * SCALE * 0.6 + size / 2, sy * SCALE * 0.6 + image.height / 2
 
-    for text in ship["sections"]:
-        points = section(text)
-        draw.line([project(*p) for p in points + points[:1]], fill=(130, 190, 255), width=1)
+    view = (math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), math.sin(pitch))
+    lines = edges(ship["turn"])
+    for front in (False, True):
+        for a, b, n1, n2 in lines:
+            facing = max(sum(p * q for p, q in zip(n, view)) for n in (n1, n2)) > -0.1
+            if facing == front:
+                draw.line([project(*a), project(*b)], fill=(130, 190, 255) if front else (30, 45, 70), width=1)
     for conduit in ship["conduits"]:
         draw.line([project(*p) for p in conduit["points"]], fill=SYSTEM_COLOURS.get(conduit["system"], (255, 255, 0)), width=2)
     return image
@@ -130,4 +166,4 @@ for tile in tiles[:3]:
 for index, tile in enumerate(tiles[3:]):
     sheet.paste(tile, ((index % 2) * tile.width, y + (index // 2) * tile.height))
 sheet.save(sys.argv[2])
-print(f"{sys.argv[2]}: {len(ship['parts'])} parts, {len(ship['sections'])} section loops")
+print(f"{sys.argv[2]}: {len(ship['parts'])} parts, {len(edges(ship['turn']))} edge segments")

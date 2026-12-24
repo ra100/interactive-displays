@@ -66,10 +66,5 @@
     { "id": "impulse-port", "system": "impulse", "points": [[0, -40, -8], [30, -30, -8], [70, -14, -5]] },
     { "id": "impulse-starboard", "system": "impulse", "points": [[0, -40, -8], [-30, -30, -8], [-70, -14, -5]] },
     { "id": "deflector", "system": "deflector", "points": [[0, -40, -14], [0, -100, -14], [0, -150, -3]] }
-  ],
-  "sections": {
-    "stations": { "from": -204, "to": 144, "step": 12 },
-    "waterlines": [-20, -12, -4, 4, 12],
-    "buttocks": [0, -35, 35, -98, 98]
-  }
+  ]
 }

@@ -45,7 +45,7 @@ packages/
             lcars/      LCARS: TNG palette + variants, effects, sounds, three frames, four decor pieces, Antonio font
             hud/        Holo HUD: translucent panels, Rajdhani + Share Tech Mono, reticle/corners/scale/arcs decor
             crt/        Terminal: green phosphor CRT (amber and ice variants), VT323, rules/brackets/radar decor
-            ships/      ship line art per class (norway.json: views, systems, lines plan) and its layout; drawn by
+            ships/      ship line art per class (norway.json: views, systems, turning edges and shell) and its layout; drawn by
                         the ship-schematic widget
   server/   Fastify + Socket.io + static app, one process, one port; runs TS directly (no build)
             showService.ts  the command layer: every change is validated, persisted and broadcast here;
