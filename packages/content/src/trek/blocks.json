@@ -2,83 +2,308 @@
   {
     "id": "hero-gauge",
     "label": "Hero gauge",
-    "description": "A heading, one large gauge and two readouts beneath it.",
-    "fits": ["main"],
+    "description": "One large gauge over its readouts, with a list of small readings beside it.",
+    "fits": [
+      "main"
+    ],
     "size": "large",
-    "needs": { "metrics": 2 },
-    "tags": ["output", "gauge", "level", "power"],
+    "needs": {
+      "metrics": 2
+    },
+    "tags": [
+      "output",
+      "gauge",
+      "level",
+      "power"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
+      "part": "panel",
       "children": [
-        { "part": "heading" },
-        { "part": "metric", "show": ["gauge"], "weight": 3 },
-        { "part": "metrics", "show": ["readout"], "max": 2, "direction": "row", "weight": 1 }
+        {
+          "part": "heading"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "children": [
+            {
+              "part": "stack",
+              "direction": "column",
+              "weight": 3,
+              "children": [
+                {
+                  "part": "metric",
+                  "show": [
+                    "gauge"
+                  ],
+                  "weight": 3
+                },
+                {
+                  "part": "metrics",
+                  "show": [
+                    "readout"
+                  ],
+                  "max": 2,
+                  "direction": "row"
+                },
+                {
+                  "part": "ambient",
+                  "show": [
+                    "bar-graph",
+                    "spectrum"
+                  ],
+                  "weight": 2,
+                  "from": "normal"
+                }
+              ]
+            },
+            {
+              "part": "readouts",
+              "rows": 14,
+              "columns": 1,
+              "weight": 2,
+              "from": "normal"
+            }
+          ]
+        }
       ]
     }
   },
   {
     "id": "gauge-bank",
     "label": "Gauge bank",
-    "description": "A heading over a row of gauges, one per reading.",
-    "fits": ["main"],
+    "description": "A row of gauges, one per reading, over a two-column list of small readings.",
+    "fits": [
+      "main"
+    ],
     "size": "large",
-    "needs": { "metrics": 3 },
-    "tags": ["levels", "gauges", "bank", "power"],
+    "needs": {
+      "metrics": 3
+    },
+    "tags": [
+      "levels",
+      "gauges",
+      "bank",
+      "power"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "heading" }, { "part": "metrics", "show": ["gauge"], "max": 4, "direction": "row", "weight": 4 }]
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "gauge"
+          ],
+          "max": 4,
+          "direction": "row",
+          "weight": 3
+        },
+        {
+          "part": "divider",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 12,
+          "columns": 2,
+          "weight": 3,
+          "from": "normal"
+        }
+      ]
     }
   },
   {
     "id": "trend-panel",
     "label": "Trend panel",
-    "description": "A heading, a sparkline of the main reading and a note.",
-    "fits": ["main", "aside"],
+    "description": "The main reading's trend over a short list of readings.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "medium",
-    "needs": { "metrics": 1 },
-    "tags": ["trend", "history", "graph", "flow"],
+    "needs": {
+      "metrics": 1
+    },
+    "tags": [
+      "trend",
+      "history",
+      "graph",
+      "flow"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "heading" }, { "part": "metric", "show": ["sparkline"], "weight": 3 }, { "part": "notes" }]
+      "part": "panel",
+      "shape": "top",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "metric",
+          "show": [
+            "sparkline"
+          ],
+          "weight": 2
+        },
+        {
+          "part": "divider",
+          "from": "dense"
+        },
+        {
+          "part": "readouts",
+          "rows": 8,
+          "columns": 1,
+          "weight": 3,
+          "from": "normal"
+        }
+      ]
     }
   },
   {
     "id": "readout-column",
     "label": "Readout column",
-    "description": "A heading over a column of readouts.",
-    "fits": ["main", "aside"],
+    "description": "The system's readings large beside a running trace, then a list of small ones.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "small",
-    "needs": { "metrics": 2 },
-    "tags": ["readings", "values", "numbers"],
+    "needs": {
+      "metrics": 2
+    },
+    "tags": [
+      "readings",
+      "values",
+      "numbers"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "heading" }, { "part": "metrics", "show": ["readout"], "max": 4, "direction": "column", "weight": 3 }]
+      "part": "panel",
+      "shape": "bracket",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "weight": 2.5,
+          "children": [
+            {
+              "part": "metrics",
+              "show": [
+                "readout"
+              ],
+              "max": 3,
+              "direction": "column",
+              "weight": 3
+            },
+            {
+              "part": "ambient",
+              "show": [
+                "waveform",
+                "spectrum"
+              ],
+              "weight": 2,
+              "from": "normal"
+            }
+          ]
+        },
+        {
+          "part": "divider",
+          "shape": "stepped",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 9,
+          "columns": 1,
+          "weight": 4,
+          "from": "normal"
+        }
+      ]
     }
   },
   {
     "id": "control-panel",
     "label": "Control panel",
-    "description": "A heading, the main reading and the system's buttons.",
-    "fits": ["main"],
+    "description": "The main reading and a running trace beside the system's buttons.",
+    "fits": [
+      "main"
+    ],
     "size": "medium",
-    "needs": { "metrics": 1, "actions": 2 },
-    "tags": ["controls", "buttons", "commands", "operate"],
+    "needs": {
+      "metrics": 1,
+      "actions": 2
+    },
+    "tags": [
+      "controls",
+      "buttons",
+      "commands",
+      "operate"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
+      "part": "panel",
       "children": [
-        { "part": "heading" },
+        {
+          "part": "heading"
+        },
         {
           "part": "stack",
           "direction": "row",
-          "weight": 4,
+          "gap": "medium",
           "children": [
-            { "part": "metric", "show": ["gauge", "readout"], "weight": 2 },
-            { "part": "actions", "max": 3, "direction": "column", "weight": 1 }
+            {
+              "part": "stack",
+              "direction": "column",
+              "weight": 2,
+              "children": [
+                {
+                  "part": "metric",
+                  "show": [
+                    "gauge",
+                    "readout"
+                  ]
+                },
+                {
+                  "part": "ambient",
+                  "show": [
+                    "waveform",
+                    "spectrum",
+                    "bar-graph"
+                  ],
+                  "weight": 3
+                }
+              ]
+            },
+            {
+              "part": "stack",
+              "direction": "column",
+              "children": [
+                {
+                  "part": "actions",
+                  "max": 3,
+                  "direction": "column"
+                },
+                {
+                  "part": "ambient",
+                  "show": [
+                    "status-matrix"
+                  ],
+                  "weight": 2,
+                  "from": "normal"
+                }
+              ]
+            },
+            {
+              "part": "readouts",
+              "rows": 8,
+              "columns": 1,
+              "weight": 2,
+              "from": "dense"
+            }
           ]
         }
       ]
@@ -87,196 +312,830 @@
   {
     "id": "button-column",
     "label": "Button column",
-    "description": "A heading over the system's buttons.",
-    "fits": ["main", "aside"],
+    "description": "The system's buttons over a list of small readings.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "small",
-    "needs": { "actions": 2 },
-    "tags": ["controls", "buttons", "commands"],
+    "needs": {
+      "actions": 2
+    },
+    "tags": [
+      "controls",
+      "buttons",
+      "commands"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "heading" }, { "part": "actions", "max": 4, "direction": "column", "weight": 4 }]
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "actions",
+          "max": 4,
+          "direction": "column"
+        },
+        {
+          "part": "divider",
+          "shape": "pills"
+        },
+        {
+          "part": "readouts",
+          "rows": 10,
+          "columns": 1,
+          "weight": 4
+        }
+      ]
     }
   },
   {
     "id": "status-board",
     "label": "Status board",
-    "description": "A heading, a status light per reading and a note.",
-    "fits": ["main", "aside"],
+    "description": "A status light per reading beside a lamp panel, with small readings beneath.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "small",
-    "needs": { "metrics": 2 },
-    "tags": ["status", "lights", "health", "alarms"],
+    "needs": {
+      "metrics": 2
+    },
+    "tags": [
+      "status",
+      "lights",
+      "health",
+      "alarms"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "heading" }, { "part": "lights", "max": 5, "weight": 3 }, { "part": "notes" }]
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "weight": 2,
+          "children": [
+            {
+              "part": "lights",
+              "max": 6
+            },
+            {
+              "part": "ambient",
+              "show": [
+                "status-matrix"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "part": "divider",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 6,
+          "columns": 1,
+          "weight": 2,
+          "from": "normal"
+        }
+      ]
     }
   },
   {
     "id": "telemetry",
     "label": "Telemetry",
-    "description": "A sparkline beside busy ambient activity and readouts.",
-    "fits": ["main"],
+    "description": "A trend beside busy activity, lists of small readings and scrolling data.",
+    "fits": [
+      "main"
+    ],
     "size": "large",
-    "needs": { "metrics": 2 },
-    "tags": ["telemetry", "scan", "trend", "activity"],
+    "needs": {
+      "metrics": 2
+    },
+    "tags": [
+      "telemetry",
+      "scan",
+      "trend",
+      "activity"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "column",
+      "part": "panel",
       "children": [
-        { "part": "heading" },
+        {
+          "part": "heading"
+        },
         {
           "part": "stack",
           "direction": "row",
-          "weight": 4,
+          "weight": 3,
           "children": [
-            { "part": "metric", "show": ["sparkline"], "weight": 2 },
-            { "part": "ambient", "show": ["status-matrix", "bar-graph"], "weight": 1 }
+            {
+              "part": "metric",
+              "show": [
+                "sparkline"
+              ],
+              "weight": 2
+            },
+            {
+              "part": "ambient",
+              "show": [
+                "status-matrix",
+                "bar-graph"
+              ]
+            }
           ]
         },
-        { "part": "metrics", "show": ["readout"], "max": 3, "direction": "row", "weight": 1 }
+        {
+          "part": "divider",
+          "from": "dense"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "weight": 3,
+          "from": "normal",
+          "children": [
+            {
+              "part": "readouts",
+              "rows": 10,
+              "columns": 2,
+              "weight": 3
+            },
+            {
+              "part": "ambient",
+              "show": [
+                "data-cascade"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "readout"
+          ],
+          "max": 3,
+          "direction": "row"
+        }
       ]
     }
   },
   {
     "id": "data-log",
     "label": "Data log",
-    "description": "A heading over a table of coded entries.",
-    "fits": ["main", "aside"],
+    "description": "A table of coded entries over a running graph.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "medium",
-    "tags": ["log", "records", "table", "data", "history"],
-    "layout": { "part": "stack", "direction": "column", "children": [{ "part": "heading" }, { "part": "log", "rows": 5, "weight": 4 }] }
+    "tags": [
+      "log",
+      "records",
+      "table",
+      "data",
+      "history"
+    ],
+    "layout": {
+      "part": "panel",
+      "shape": "rails",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "log",
+          "rows": 8,
+          "weight": 3
+        },
+        {
+          "part": "ambient",
+          "show": [
+            "bar-graph",
+            "spectrum"
+          ],
+          "weight": 1.4,
+          "from": "normal"
+        }
+      ]
+    },
+    "needs": {}
   },
   {
     "id": "cascade",
     "label": "Data cascade",
-    "description": "Scrolling data beside the system's status lights.",
-    "fits": ["main", "aside"],
+    "description": "Scrolling data over a list of small readings.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "small",
-    "needs": { "metrics": 1 },
-    "tags": ["activity", "data", "processing", "computer"],
+    "needs": {
+      "metrics": 1
+    },
+    "tags": [
+      "activity",
+      "data",
+      "processing",
+      "computer"
+    ],
     "layout": {
-      "part": "stack",
-      "direction": "row",
-      "children": [{ "part": "ambient", "show": ["data-cascade"], "weight": 2 }, { "part": "lights", "max": 3, "weight": 1 }]
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "ambient",
+          "show": [
+            "data-cascade"
+          ],
+          "weight": 3
+        },
+        {
+          "part": "divider",
+          "shape": "ticks"
+        },
+        {
+          "part": "readouts",
+          "rows": 8,
+          "columns": 1,
+          "weight": 3
+        }
+      ]
     }
   },
   {
     "id": "chronometer",
     "label": "Chronometer",
-    "description": "Stardate clock above a busy bar graph.",
-    "fits": ["aside"],
+    "description": "Stardate clock over a busy graph and small readings.",
+    "fits": [
+      "aside"
+    ],
     "size": "small",
-    "tags": ["time", "clock", "stardate"],
-    "layout": {
-      "part": "stack",
-      "direction": "column",
-      "children": [{ "part": "clock" }, { "part": "ambient", "show": ["bar-graph", "status-matrix"], "weight": 2 }]
-    }
-  },
-  {
-    "id": "summary-strip",
-    "label": "Summary strip",
-    "description": "Readouts in a row with status lights underneath.",
-    "fits": ["main"],
-    "size": "medium",
-    "needs": { "metrics": 3 },
-    "tags": ["summary", "overview", "values"],
+    "tags": [
+      "time",
+      "clock",
+      "stardate"
+    ],
     "layout": {
       "part": "stack",
       "direction": "column",
       "children": [
-        { "part": "heading" },
-        { "part": "metrics", "show": ["readout", "gauge"], "max": 3, "direction": "row", "weight": 2 },
-        { "part": "lights", "max": 3, "weight": 1 }
+        {
+          "part": "clock",
+          "weight": 1
+        },
+        {
+          "part": "divider",
+          "shape": "blocks"
+        },
+        {
+          "part": "ambient",
+          "show": [
+            "bar-graph",
+            "status-matrix"
+          ],
+          "weight": 2
+        },
+        {
+          "part": "readouts",
+          "rows": 6,
+          "columns": 1,
+          "weight": 2,
+          "from": "normal"
+        }
+      ]
+    },
+    "needs": {}
+  },
+  {
+    "id": "summary-strip",
+    "label": "Summary strip",
+    "description": "Readouts in a row over status lights and small readings.",
+    "fits": [
+      "main"
+    ],
+    "size": "medium",
+    "needs": {
+      "metrics": 3
+    },
+    "tags": [
+      "summary",
+      "overview",
+      "values"
+    ],
+    "layout": {
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "readout",
+            "gauge"
+          ],
+          "max": 3,
+          "direction": "row"
+        },
+        {
+          "part": "divider",
+          "from": "normal"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "weight": 3,
+          "children": [
+            {
+              "part": "lights",
+              "max": 4
+            },
+            {
+              "part": "readouts",
+              "rows": 12,
+              "columns": 2,
+              "weight": 3
+            }
+          ]
+        }
       ]
     }
   },
   {
     "id": "instrument-panel",
     "label": "Instrument panel",
-    "description": "A panel with its own sweep around one of the system's instruments, with two readouts under it.",
-    "fits": ["main"],
+    "description": "A panel with its own sweep around one of the system's instruments, small readings beside it and the main ones under it.",
+    "fits": [
+      "main"
+    ],
     "size": "large",
-    "needs": { "instruments": 1 },
-    "tags": ["instrument", "shields", "weapons", "course", "scan", "core"],
+    "needs": {
+      "instruments": 1
+    },
+    "tags": [
+      "instrument",
+      "shields",
+      "weapons",
+      "course",
+      "scan",
+      "core"
+    ],
     "layout": {
       "part": "panel",
       "children": [
-        { "part": "heading" },
-        { "part": "instrument", "weight": 4 },
-        { "part": "metrics", "show": ["readout"], "max": 2, "direction": "row", "weight": 1 }
+        {
+          "part": "heading"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "weight": 4,
+          "children": [
+            {
+              "part": "instrument",
+              "weight": 3
+            },
+            {
+              "part": "readouts",
+              "rows": 12,
+              "columns": 1,
+              "weight": 2,
+              "from": "normal"
+            }
+          ]
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "readout"
+          ],
+          "max": 3,
+          "direction": "row"
+        }
       ]
     }
   },
   {
     "id": "instrument-pair",
     "label": "Instrument pair",
-    "description": "Two of the system's instruments side by side in one panel, its buttons beneath.",
-    "fits": ["main"],
+    "description": "Two of the system's instruments side by side, small readings and its buttons beneath.",
+    "fits": [
+      "main"
+    ],
     "size": "large",
-    "needs": { "instruments": 2 },
-    "tags": ["instrument", "tactical", "navigation"],
+    "needs": {
+      "instruments": 2
+    },
+    "tags": [
+      "instrument",
+      "tactical",
+      "navigation"
+    ],
     "layout": {
       "part": "panel",
-      "shape": "sweep",
       "children": [
-        { "part": "heading" },
+        {
+          "part": "heading"
+        },
         {
           "part": "stack",
           "direction": "row",
           "gap": "medium",
           "weight": 4,
-          "children": [{ "part": "instrument" }, { "part": "instrument" }]
+          "children": [
+            {
+              "part": "instrument"
+            },
+            {
+              "part": "instrument"
+            }
+          ]
         },
-        { "part": "actions", "max": 3, "direction": "row", "weight": 1 }
+        {
+          "part": "divider",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 10,
+          "columns": 2,
+          "weight": 1.8,
+          "from": "normal"
+        },
+        {
+          "part": "actions",
+          "max": 3,
+          "direction": "row"
+        }
       ]
     }
   },
   {
     "id": "instrument-aside",
     "label": "Side instrument",
-    "description": "One instrument in a bracketed side panel.",
-    "fits": ["aside"],
+    "description": "One instrument in a bracketed side panel over small readings.",
+    "fits": [
+      "aside"
+    ],
     "size": "medium",
-    "needs": { "instruments": 1 },
-    "tags": ["instrument"],
-    "layout": { "part": "panel", "shape": "bracket", "children": [{ "part": "heading" }, { "part": "instrument" }] }
+    "needs": {
+      "instruments": 1
+    },
+    "tags": [
+      "instrument"
+    ],
+    "layout": {
+      "part": "panel",
+      "shape": "bracket",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "instrument",
+          "weight": 3
+        },
+        {
+          "part": "divider",
+          "shape": "stepped",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 7,
+          "columns": 1,
+          "weight": 2,
+          "from": "normal"
+        }
+      ]
+    }
   },
   {
     "id": "panel-gauges",
     "label": "Gauge panel",
-    "description": "Up to three gauges in a row inside a panel of their own.",
-    "fits": ["main"],
+    "description": "Up to three gauges in a row over a running scan.",
+    "fits": [
+      "main"
+    ],
     "size": "medium",
-    "needs": { "metrics": 2 },
-    "tags": ["gauge", "level", "power"],
+    "needs": {
+      "metrics": 2
+    },
+    "tags": [
+      "gauge",
+      "level",
+      "power"
+    ],
     "layout": {
       "part": "panel",
-      "children": [{ "part": "heading" }, { "part": "metrics", "show": ["gauge"], "max": 3, "direction": "row" }]
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "gauge"
+          ],
+          "max": 3,
+          "direction": "row",
+          "weight": 2
+        },
+        {
+          "part": "ambient",
+          "show": [
+            "spectrogram",
+            "waveform",
+            "spectrum"
+          ],
+          "weight": 3,
+          "from": "normal"
+        }
+      ]
     }
   },
   {
     "id": "scope-strip",
     "label": "Scope strip",
-    "description": "A running trace or spectrum between brackets, with readouts beside it.",
-    "fits": ["main", "aside"],
+    "description": "A running trace or spectrum beside small readings, the main ones beneath.",
+    "fits": [
+      "main",
+      "aside"
+    ],
     "size": "medium",
-    "needs": { "metrics": 1 },
-    "tags": ["trend", "scan", "signal", "wave"],
+    "needs": {
+      "metrics": 1
+    },
+    "tags": [
+      "trend",
+      "scan",
+      "signal",
+      "wave"
+    ],
     "layout": {
       "part": "panel",
       "shape": "bracket",
       "children": [
-        { "part": "heading" },
+        {
+          "part": "heading"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "weight": 3,
+          "children": [
+            {
+              "part": "ambient",
+              "show": [
+                "waveform",
+                "spectrum",
+                "spectrogram"
+              ],
+              "weight": 3
+            },
+            {
+              "part": "readouts",
+              "rows": 8,
+              "columns": 1,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "part": "metrics",
+          "show": [
+            "readout"
+          ],
+          "max": 2,
+          "direction": "row"
+        }
+      ]
+    }
+  },
+  {
+    "id": "data-wall",
+    "label": "Data wall",
+    "description": "Two columns of small readings over the system's trend, parted by an S-curve.",
+    "fits": [
+      "main"
+    ],
+    "size": "large",
+    "needs": {
+      "metrics": 1
+    },
+    "tags": [
+      "data",
+      "readings",
+      "analysis",
+      "numbers"
+    ],
+    "layout": {
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "readouts",
+          "rows": 28,
+          "columns": 2,
+          "weight": 5
+        },
+        {
+          "part": "divider",
+          "shape": "s-curve"
+        },
+        {
+          "part": "stack",
+          "direction": "row",
+          "gap": "medium",
+          "weight": 2,
+          "from": "normal",
+          "children": [
+            {
+              "part": "metric",
+              "show": [
+                "sparkline"
+              ],
+              "weight": 2
+            },
+            {
+              "part": "ambient",
+              "show": [
+                "data-cascade",
+                "status-matrix"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scan-analysis",
+    "label": "Scan analysis",
+    "description": "A scan over its field map or spectrogram, with a list of what was found.",
+    "fits": [
+      "main"
+    ],
+    "size": "large",
+    "needs": {
+      "instruments": 1
+    },
+    "tags": [
+      "scan",
+      "analysis",
+      "science",
+      "survey"
+    ],
+    "layout": {
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
         {
           "part": "stack",
           "direction": "row",
           "gap": "medium",
           "children": [
-            { "part": "ambient", "show": ["waveform", "spectrum"], "weight": 3 },
-            { "part": "metrics", "show": ["readout"], "max": 2, "direction": "column", "weight": 1 }
+            {
+              "part": "instrument",
+              "weight": 3
+            },
+            {
+              "part": "stack",
+              "direction": "column",
+              "weight": 2,
+              "children": [
+                {
+                  "part": "ambient",
+                  "show": [
+                    "spectrogram",
+                    "field-map"
+                  ],
+                  "weight": 2
+                },
+                {
+                  "part": "divider",
+                  "shape": "ticks"
+                },
+                {
+                  "part": "readouts",
+                  "rows": 8,
+                  "columns": 1,
+                  "weight": 2
+                }
+              ]
+            }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "instrument-wide",
+    "label": "Wide instrument",
+    "description": "One instrument across the panel with the readings in columns beneath.",
+    "fits": [
+      "main"
+    ],
+    "size": "medium",
+    "needs": {
+      "instruments": 1
+    },
+    "tags": [
+      "instrument",
+      "scan"
+    ],
+    "layout": {
+      "part": "panel",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "instrument",
+          "weight": 3
+        },
+        {
+          "part": "divider",
+          "shape": "double",
+          "from": "normal"
+        },
+        {
+          "part": "readouts",
+          "rows": 8,
+          "columns": 2,
+          "weight": 1.6,
+          "from": "normal"
+        }
+      ]
+    }
+  },
+  {
+    "id": "readout-stack",
+    "label": "Readout stack",
+    "description": "Two lists of small readings parted by a divider.",
+    "fits": [
+      "aside"
+    ],
+    "size": "medium",
+    "needs": {},
+    "tags": [
+      "readings",
+      "data",
+      "numbers"
+    ],
+    "layout": {
+      "part": "panel",
+      "shape": "top",
+      "children": [
+        {
+          "part": "heading"
+        },
+        {
+          "part": "readouts",
+          "rows": 8,
+          "columns": 1,
+          "weight": 3
+        },
+        {
+          "part": "divider",
+          "shape": "blocks"
+        },
+        {
+          "part": "ambient",
+          "show": [
+            "bar-graph",
+            "waveform"
+          ],
+          "weight": 2
+        },
+        {
+          "part": "divider",
+          "shape": "stepped",
+          "from": "dense"
+        },
+        {
+          "part": "readouts",
+          "rows": 6,
+          "columns": 1,
+          "weight": 2,
+          "from": "dense"
         }
       ]
     }

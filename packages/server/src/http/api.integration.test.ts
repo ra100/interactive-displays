@@ -35,7 +35,7 @@ describe("GET /api/catalog", () => {
     expect(status).toBe(200);
     expect(body.widgets.map((widget) => widget.kind)).toEqual([...catalog.keys()]);
     expect(body.widgets[2]?.props.properties).toHaveProperty("label");
-    expect(Object.keys(body.archetypes)).toEqual(["sidebar", "header-main", "dashboard", "split", "console", "panel"]);
+    expect(Object.keys(body.archetypes)).toEqual(["sidebar", "header-main", "dashboard", "split", "console", "s-curve", "panel"]);
     expect(body.effects).toContain("blackout");
 
     const lcars = body.themes.find((theme) => theme.id === "lcars");
@@ -58,8 +58,11 @@ describe("GET /api/show", () => {
       "sensors",
       "engineering",
       "operations",
+      "laboratory",
       "schematic",
+      "sickbay",
       "standby",
+      "stellar-cartography",
       "tactical",
       "viewscreen",
       "weapons-control",
@@ -107,8 +110,11 @@ describe("screens", () => {
       "Long range sensors",
       "Main engineering",
       "Operations",
+      "Science laboratory",
       "Ship schematic",
+      "Sickbay",
       "Standby",
+      "Stellar cartography",
       "Tactical",
       "Viewscreen",
       "Weapons control",

@@ -7,7 +7,8 @@
     "sidebar": 3,
     "header-main": 2,
     "dashboard": 1,
-    "split": 2
+    "split": 2,
+    "s-curve": 2
   },
   "titles": [
     "COMMUNICATIONS",
@@ -127,6 +128,10 @@
         {
           "label": "ANALYSE SYNTAX"
         }
+      ],
+      "instruments": [
+        "spectrogram",
+        "waveform"
       ]
     },
     {
@@ -168,6 +173,10 @@
           "label": "JAM SIGNAL",
           "danger": true
         }
+      ],
+      "instruments": [
+        "spectrogram",
+        "scan-progress"
       ]
     },
     {
@@ -201,11 +210,16 @@
         {
           "label": "BRIDGE"
         }
+      ],
+      "instruments": [
+        "waveform",
+        "ship-schematic"
       ]
     }
   ],
   "blocks": {
     "prefer": [
+      "scan-analysis",
       "scope-strip",
       "instrument-panel",
       "data-log",
@@ -230,5 +244,139 @@
     "signal",
     "channel",
     "message"
+  ],
+  "readings": [
+    {
+      "label": "CARRIER",
+      "unit": "GHz",
+      "range": [
+        4,
+        92
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BANDWIDTH",
+      "unit": "kq/s",
+      "range": [
+        120,
+        840
+      ]
+    },
+    {
+      "label": "SIGNAL LOSS",
+      "unit": "dB",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PACKET ERROR",
+      "unit": "%",
+      "range": [
+        0.1,
+        2.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "RELAY 04",
+      "unit": "%",
+      "range": [
+        80,
+        99
+      ]
+    },
+    {
+      "label": "RELAY 11",
+      "unit": "%",
+      "range": [
+        78,
+        99
+      ]
+    },
+    {
+      "label": "ENCRYPTION",
+      "unit": "bit",
+      "range": [
+        512,
+        4096
+      ]
+    },
+    {
+      "label": "QUEUE",
+      "unit": "",
+      "range": [
+        0,
+        28
+      ]
+    },
+    {
+      "label": "UPLINK POWER",
+      "unit": "kW",
+      "range": [
+        14,
+        88
+      ]
+    },
+    {
+      "label": "DOWNLINK POWER",
+      "unit": "kW",
+      "range": [
+        9,
+        64
+      ]
+    },
+    {
+      "label": "NOISE FLOOR",
+      "unit": "dB",
+      "range": [
+        -90,
+        -60
+      ]
+    },
+    {
+      "label": "TRANSLATION",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "LATENCY",
+      "unit": "s",
+      "range": [
+        0.1,
+        4.2
+      ],
+      "precision": 1
+    },
+    {
+      "label": "HAILS LOGGED",
+      "unit": "",
+      "range": [
+        2,
+        44
+      ]
+    },
+    {
+      "label": "ANTENNA AZ",
+      "unit": "deg",
+      "range": [
+        0,
+        359
+      ]
+    },
+    {
+      "label": "ANTENNA EL",
+      "unit": "deg",
+      "range": [
+        0,
+        89
+      ]
+    }
   ]
 }

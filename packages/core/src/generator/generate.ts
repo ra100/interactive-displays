@@ -6,7 +6,7 @@ import type { ChildEntry, GridArea, Node, WidgetNode } from "../schema/node.ts";
 import { DEFAULT_PROFILE, type Density, type GeneratorInfo, type Profile, SCREEN_SCHEMA_VERSION, type Screen } from "../schema/screen.ts";
 import { collectIds, findNode, lockedParts, walkNodes } from "../tree/tree.ts";
 import { validateScreen } from "../validate/validateScreen.ts";
-import { blockFits, buildBlock, chooseBlock } from "./blocks.ts";
+import { blockFits, buildBlock, chooseBlock, dividerWidget } from "./blocks.ts";
 import { bannerStates, type Context, code, freshId, type ShowContext, type ToneRules, toneAt } from "./context.ts";
 import { createRandom, type Random, subSeed } from "./random.ts";
 
@@ -38,8 +38,8 @@ export interface GenerateOptions {
 
 const COUNTS: Record<Density, { panels: number; aside: number; nav: number; toolbar: number }> = {
   sparse: { panels: 2, aside: 1, nav: 4, toolbar: 3 },
-  normal: { panels: 3, aside: 1, nav: 5, toolbar: 4 },
-  dense: { panels: 4, aside: 2, nav: 7, toolbar: 5 },
+  normal: { panels: 4, aside: 2, nav: 6, toolbar: 5 },
+  dense: { panels: 6, aside: 3, nav: 8, toolbar: 7 },
 };
 
 const PORTRAIT = new Set<Profile["aspect"]>(["9:16"]);
@@ -105,6 +105,7 @@ const widget = (id: string, kind: string, props: Record<string, unknown>, extra:
 });
 
 // Cells of the main grid for n panels: the first one is the largest.
+// `gridPlan` lays out n panels; `dividedPlan` puts a separator between its first two rows.
 const gridPlan = (count: number, portrait: boolean): { columns: string[]; rows: string[]; areas: GridArea[] } => {
   const cell = (col: number, row: number, colSpan?: number, rowSpan?: number): GridArea => ({
     col,
@@ -127,7 +128,7 @@ const gridPlan = (count: number, portrait: boolean): { columns: string[]; rows: 
     case 3:
       return { columns: ["2fr", "1fr"], rows: ["1fr", "1fr"], areas: [cell(1, 1, undefined, 2), cell(2, 1), cell(2, 2)] };
     case 4:
-      return { columns: ["1fr", "1fr"], rows: ["1fr", "1fr"], areas: [cell(1, 1), cell(2, 1), cell(1, 2), cell(2, 2)] };
+      return { columns: ["3fr", "2fr"], rows: ["1fr", "1fr"], areas: [cell(1, 1), cell(2, 1), cell(1, 2), cell(2, 2)] };
     case 5:
       return {
         columns: ["2fr", "1fr", "1fr"],
@@ -137,7 +138,7 @@ const gridPlan = (count: number, portrait: boolean): { columns: string[]; rows: 
     default: {
       const rows = Math.ceil(count / 3);
       return {
-        columns: ["1fr", "1fr", "1fr"],
+        columns: ["1.3fr", "1fr", "1fr"],
         rows: Array(rows).fill("1fr"),
         areas: Array.from({ length: count }, (_, i) => cell((i % 3) + 1, Math.floor(i / 3) + 1)),
       };
@@ -145,12 +146,50 @@ const gridPlan = (count: number, portrait: boolean): { columns: string[]; rows: 
   }
 };
 
+interface DividedPlan {
+  columns: string[];
+  rows: string[];
+  areas: GridArea[];
+  divider?: GridArea;
+}
+
+// A panel that reaches across the first two rows keeps doing so past the divider's own thin row, and the divider runs
+// beside it.
+const dividedPlan = (plan: ReturnType<typeof gridPlan>): DividedPlan => {
+  const [first, ...rest] = plan.rows;
+  if (!first || rest.length === 0) return plan;
+  const crosses = (area: GridArea) => area.row === 1 && (area.rowSpan ?? 1) > 1;
+  const taken = plan.areas.filter(crosses).map((area) => area.col + (area.colSpan ?? 1));
+  const col = Math.max(1, ...taken);
+  if (col > plan.columns.length) return plan;
+  const areas = plan.areas.map((area) => {
+    if (crosses(area)) return { ...area, rowSpan: (area.rowSpan ?? 1) + 1 };
+    return area.row > 1 ? { ...area, row: area.row + 1 } : area;
+  });
+  return { columns: plan.columns, rows: [first, "auto", ...rest], areas, divider: { col, row: 2, colSpan: plan.columns.length - col + 1 } };
+};
+
+// Layouts whose aside is a low band across the screen rather than a column down its side.
+const BANDED: ReadonlySet<ArchetypeId> = new Set(["split", "s-curve"]);
+
+// What a layout takes away from the number of panels its main area gets.
+const FEWER_PANELS: Partial<Record<ArchetypeId, number>> = { dashboard: 1, console: 1, split: 2, "s-curve": 2 };
+
+const MAIN_DIVIDERS = ["s-curve", "s-curve", "s-curve", "blocks", "stepped", "double", "ticks"] as const;
+
 interface PanelPlan {
   kept?: Node;
   system?: System;
   tags?: string[];
   size?: "large";
 }
+
+// The system the screen shows least so far, so a dense screen goes round them all before it repeats one.
+const leastShown = (context: Context, random: Random): System => {
+  const times = (system: System) => context.shown.get(system.id) ?? 0;
+  const least = Math.min(...context.recipe.systems.map(times));
+  return random.pick(context.recipe.systems.filter((system) => times(system) === least));
+};
 
 // Fills a content slot (main or aside) with panels: kept parts and filled placeholders where they were,
 // generated panels around them.
@@ -174,7 +213,7 @@ const panels = (
         },
   );
   while (plans.length < count) {
-    const system = systems.shift() ?? random.pick(context.recipe.systems);
+    const system = systems.shift() ?? leastShown(context, random);
     plans.push({ system });
   }
   const made = plans.flatMap((plan, index): { node: Node; rank: number }[] => {
@@ -189,7 +228,9 @@ const panels = (
       }) ?? context.pack.blocks.find((each) => blockFits(each, system, slot));
     if (!block) return [];
     used.add(block.id);
-    const node = buildBlock(block, system, toneAt(context.tones.panels, toneOffset + index), toneOffset + index, context, panelRandom);
+    const turn = context.shown.get(system.id) ?? 0;
+    context.shown.set(system.id, turn + 1);
+    const node = buildBlock(block, system, toneAt(context.tones.panels, toneOffset + index), toneOffset + index, context, panelRandom, undefined, turn);
     return node ? [{ node, rank: BLOCK_SIZES.indexOf(block.size) }] : [];
   });
   // The first cell of the main grid is the biggest, so the biggest panel goes there, unless kept parts hold their places.
@@ -309,9 +350,11 @@ const buildRoot = (options: GenerateOptions, random: Random, archetype: Archetyp
             }),
           });
         }
-        const count = Math.max(counts.panels - (archetype === "dashboard" ? 1 : 0), keptIn("main").length);
+        const count = Math.max(Math.max(counts.panels - (FEWER_PANELS[archetype] ?? 0), 1), keptIn("main").length);
         const made = panels("main", count, keptIn("main"), supply(count), context, random.fork("main"), used, toneOffset);
-        const plan = gridPlan(made.length, PORTRAIT.has(profile.aspect));
+        const grid = gridPlan(made.length, PORTRAIT.has(profile.aspect));
+        const plan: DividedPlan = context.density === "sparse" ? grid : dividedPlan(grid);
+        const separator = random.fork("divider");
         children.push({
           slot,
           weight: 8,
@@ -319,7 +362,10 @@ const buildRoot = (options: GenerateOptions, random: Random, archetype: Archetyp
             id: freshId(context, "main-grid"),
             type: "container",
             layout: { kind: "grid", columns: plan.columns, rows: plan.rows, gap: "medium" },
-            children: made.map((node, index) => ({ node, ...(plan.areas[index] ? { area: plan.areas[index] } : {}) })),
+            children: [
+              ...made.map((node, index) => ({ node, ...(plan.areas[index] ? { area: plan.areas[index] } : {}) })),
+              ...(plan.divider ? [{ node: dividerWidget(context, "main-divider", separator.pick(MAIN_DIVIDERS), toneOffset, separator), area: plan.divider }] : []),
+            ],
           },
         });
         break;
@@ -327,6 +373,19 @@ const buildRoot = (options: GenerateOptions, random: Random, archetype: Archetyp
       case "aside": {
         const count = Math.max(counts.aside, keptIn("aside").length);
         const made = panels("aside", count, keptIn("aside"), supply(count), context, random.fork("aside"), used, toneOffset + 3);
+        if (BANDED.has(archetype) && made.length > 1) {
+          // Side by side in a grid of one row; a grid is an arrangement, so its cells are still panels of their own.
+          children.push({
+            slot,
+            node: {
+              id: freshId(context, "aside-grid"),
+              type: "container",
+              layout: { kind: "grid", columns: made.map(() => "1fr"), rows: ["1fr"], gap: "medium" },
+              children: made.map((node, index) => ({ node, area: { col: index + 1, row: 1 } })),
+            },
+          });
+          break;
+        }
         for (const node of made) children.push({ slot, node });
         break;
       }
@@ -363,7 +422,7 @@ export const generateScreen = (options: GenerateOptions): Screen => {
     const seed = attempt === 0 ? options.seed : subSeed(options.seed, `attempt-${attempt}`);
     const random = createRandom(seed);
     const keptIds = new Set(lockedParts(fromRoot ?? { id: "root", type: "container", layout: { kind: "canvas" }, children: [] }).flatMap((node) => [...collectIds(node)]));
-    const context: Context = { pack: options.pack, recipe: options.recipe, show: options.show, tones: options.theme.tones, taken: new Set([...keptIds, fromRoot?.id ?? "root"]) };
+    const context: Context = { pack: options.pack, recipe: options.recipe, show: options.show, tones: options.theme.tones, density: options.density ?? "normal", shown: new Map(), taken: new Set([...keptIds, fromRoot?.id ?? "root"]) };
     const archetype = pickArchetype(options, random.fork("archetype"));
     const root = buildRoot(options, random, archetype, context);
     const focus = options.suite?.system ? options.recipe.systems.find((system) => system.id === options.suite?.system) : undefined;
@@ -455,9 +514,11 @@ export const regenerateOps = (screen: Screen, options: Omit<GenerateOptions, "fr
 export const rerollable = (screen: Screen, nodeId: string): boolean => {
   const location = findNode(screen.root, nodeId);
   if (!location?.parent || location.node.type !== "container" || lockedParts(location.node).length > 0) return false;
-  // A panel is an aside child of the frame, or a child of the container in main.
+  // A panel is an aside child of the frame, or a cell of the grid that arranges main (or an aside laid out as a band).
+  if (location.node.layout.kind === "grid") return false;
   const slot = slotOf(screen, nodeId);
-  return (slot === "aside" && location.ancestors.length === 1) || (slot === "main" && location.ancestors.length === 2);
+  const inGrid = location.parent.layout.kind === "grid";
+  return (slot === "aside" && (location.ancestors.length === 1 || (inGrid && location.ancestors.length === 2))) || (slot === "main" && location.ancestors.length === 2);
 };
 
 const slotOf = (screen: Screen, nodeId: string): "main" | "aside" | undefined => {
@@ -478,7 +539,7 @@ export const rerollOps = (screen: Screen, nodeId: string, options: Omit<Generate
   const location = findNode(screen.root, nodeId);
   if (location) for (const id of collectIds(location.node)) taken.delete(id);
   taken.add(nodeId);
-  const context: Context = { pack: options.pack, recipe: options.recipe, show: options.show, tones: options.theme.tones, taken };
+  const context: Context = { pack: options.pack, recipe: options.recipe, show: options.show, tones: options.theme.tones, density: options.density ?? "normal", shown: new Map(), taken };
   const focus = options.suite?.system ?? screen.generator?.system;
   const system = options.recipe.systems.find((each) => each.id === focus) ?? random.pick(options.recipe.systems);
   const block = chooseBlock(context, system, slot, random);

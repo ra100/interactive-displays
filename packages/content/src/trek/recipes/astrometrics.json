@@ -1,0 +1,558 @@
+{
+  "id": "astrometrics",
+  "label": "Astrometrics",
+  "description": "Stellar cartography: star systems, gravity, long range scans and the course through them.",
+  "code": "AST",
+  "archetypes": {
+    "s-curve": 4,
+    "split": 2,
+    "console": 2,
+    "dashboard": 1,
+    "header-main": 1
+  },
+  "titles": [
+    "STELLAR CARTOGRAPHY",
+    "ASTROMETRICS",
+    "SYSTEM SURVEY"
+  ],
+  "nav": [
+    "STAR SYSTEMS",
+    "GRAVITY MAP",
+    "LONG RANGE",
+    "NEBULAE",
+    "PULSARS",
+    "COURSES",
+    "ARCHIVE",
+    "PROBES"
+  ],
+  "status": [
+    "MAPPING SECTOR 21503",
+    "SURVEY PROBE TRANSMITTING",
+    "PARALLAX GRID ALIGNED"
+  ],
+  "systems": [
+    {
+      "id": "system",
+      "label": "SYSTEM SURVEY",
+      "short": "STAR SYSTEM",
+      "metrics": [
+        {
+          "id": "bodies",
+          "label": "BODIES FOUND",
+          "range": [
+            41,
+            44
+          ],
+          "prefer": [
+            "readout"
+          ],
+          "precision": 0
+        },
+        {
+          "id": "mass",
+          "label": "STELLAR MASS",
+          "range": [
+            0.9,
+            1.1
+          ],
+          "unit": "sol",
+          "prefer": [
+            "readout"
+          ],
+          "precision": 2
+        },
+        {
+          "id": "luminosity",
+          "label": "LUMINOSITY",
+          "range": [
+            94,
+            106
+          ],
+          "unit": "%",
+          "alertRange": [
+            140,
+            190
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        }
+      ],
+      "actions": [
+        {
+          "label": "SCAN PLANETS"
+        },
+        {
+          "label": "NEXT SYSTEM"
+        }
+      ],
+      "instruments": [
+        "star-system",
+        "globe"
+      ],
+      "notes": [
+        "Third planet shows signs of liquid water"
+      ]
+    },
+    {
+      "id": "gravity",
+      "label": "GRAVITY MAP",
+      "short": "GRAVITY",
+      "metrics": [
+        {
+          "id": "shear",
+          "label": "GRAVITIC SHEAR",
+          "range": [
+            12,
+            30
+          ],
+          "unit": "mG",
+          "alertRange": [
+            70,
+            95
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "lensing",
+          "label": "LENSING",
+          "range": [
+            0.2,
+            1.4
+          ],
+          "unit": "deg",
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        },
+        {
+          "id": "curvature",
+          "label": "CURVATURE",
+          "range": [
+            2,
+            9
+          ],
+          "unit": "%",
+          "alertRange": [
+            30,
+            60
+          ],
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "RECALCULATE"
+        },
+        {
+          "label": "MARK ANOMALY"
+        }
+      ],
+      "instruments": [
+        "field-map"
+      ],
+      "notes": [
+        "Curvature consistent with a dark companion"
+      ]
+    },
+    {
+      "id": "contacts",
+      "label": "LONG RANGE SCAN",
+      "short": "LONG RANGE",
+      "metrics": [
+        {
+          "id": "objects",
+          "label": "OBJECTS",
+          "range": [
+            12,
+            19
+          ],
+          "prefer": [
+            "readout"
+          ],
+          "precision": 0
+        },
+        {
+          "id": "reach",
+          "label": "SCAN REACH",
+          "range": [
+            9,
+            14
+          ],
+          "unit": "ly",
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "clutter",
+          "label": "CLUTTER",
+          "range": [
+            8,
+            22
+          ],
+          "unit": "%",
+          "alertRange": [
+            50,
+            80
+          ],
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "FULL SWEEP"
+        },
+        {
+          "label": "RAISE ALERT",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "sensor-sweep",
+        "scan-progress"
+      ],
+      "notes": [
+        "Two contacts match no known registry"
+      ]
+    },
+    {
+      "id": "emissions",
+      "label": "STELLAR EMISSIONS",
+      "short": "EMISSIONS",
+      "metrics": [
+        {
+          "id": "xray",
+          "label": "X-RAY FLUX",
+          "range": [
+            100,
+            260
+          ],
+          "unit": "kW",
+          "alertRange": [
+            600,
+            900
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        },
+        {
+          "id": "period",
+          "label": "PULSE PERIOD",
+          "range": [
+            31,
+            35
+          ],
+          "unit": "ms",
+          "prefer": [
+            "readout"
+          ],
+          "precision": 1
+        },
+        {
+          "id": "match",
+          "label": "LIBRARY MATCH",
+          "range": [
+            64,
+            92
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "RECORD"
+        },
+        {
+          "label": "FILTER NOISE"
+        }
+      ],
+      "instruments": [
+        "spectrogram",
+        "spectrum"
+      ],
+      "notes": [
+        "Pulse interval drifting by 0.2 milliseconds"
+      ]
+    },
+    {
+      "id": "course",
+      "label": "PLOTTED COURSE",
+      "short": "COURSE",
+      "metrics": [
+        {
+          "id": "progress",
+          "label": "LEG PROGRESS",
+          "range": [
+            30,
+            70
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "eta",
+          "label": "ETA",
+          "range": [
+            3,
+            5
+          ],
+          "unit": "h",
+          "prefer": [
+            "readout"
+          ],
+          "precision": 1
+        }
+      ],
+      "actions": [
+        {
+          "label": "REPLOT"
+        },
+        {
+          "label": "SEND TO HELM"
+        }
+      ],
+      "instruments": [
+        "star-chart",
+        "heading"
+      ],
+      "notes": [
+        "Course skirts the edge of the nebula"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "instrument-panel",
+      "scan-analysis",
+      "instrument-wide",
+      "instrument-pair",
+      "data-wall"
+    ],
+    "avoid": [
+      "button-column"
+    ]
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "shear",
+      "xray"
+    ],
+    "status": [
+      "GRAVIMETRIC WAVEFRONT APPROACHING",
+      "SENSOR GRID OVERLOADED"
+    ]
+  },
+  "tags": [
+    "stars",
+    "space",
+    "planets",
+    "map",
+    "gravity"
+  ],
+  "readings": [
+    {
+      "label": "NEUTRINO FLUX",
+      "unit": "/s",
+      "range": [
+        400,
+        900
+      ]
+    },
+    {
+      "label": "GRAVITON COUNT",
+      "unit": "",
+      "range": [
+        20,
+        88
+      ]
+    },
+    {
+      "label": "TACHYON DENSITY",
+      "unit": "/cc",
+      "range": [
+        0.2,
+        3.8
+      ],
+      "precision": 2
+    },
+    {
+      "label": "EM FIELD",
+      "unit": "mT",
+      "range": [
+        14,
+        62
+      ],
+      "precision": 1
+    },
+    {
+      "label": "SPIN VARIANCE",
+      "unit": "deg",
+      "range": [
+        0.1,
+        2.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BARYON SWEEP",
+      "unit": "%",
+      "range": [
+        40,
+        96
+      ]
+    },
+    {
+      "label": "SPECTRAL INDEX",
+      "unit": "",
+      "range": [
+        2.1,
+        7.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "REDSHIFT",
+      "unit": "z",
+      "range": [
+        0.01,
+        0.4
+      ],
+      "precision": 3
+    },
+    {
+      "label": "SUBSPACE SHEAR",
+      "unit": "mC",
+      "range": [
+        0.4,
+        2.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PHASE ANGLE",
+      "unit": "deg",
+      "range": [
+        12,
+        340
+      ]
+    },
+    {
+      "label": "ION DENSITY",
+      "unit": "/cc",
+      "range": [
+        110,
+        760
+      ]
+    },
+    {
+      "label": "DUST FRACTION",
+      "unit": "%",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "MAGNETOSPHERE",
+      "unit": "uT",
+      "range": [
+        22,
+        68
+      ]
+    },
+    {
+      "label": "QUANTUM NOISE",
+      "unit": "dB",
+      "range": [
+        -42,
+        -18
+      ]
+    },
+    {
+      "label": "SAMPLE RATE",
+      "unit": "kHz",
+      "range": [
+        44,
+        196
+      ]
+    },
+    {
+      "label": "CONFIDENCE",
+      "unit": "%",
+      "range": [
+        71,
+        99
+      ]
+    },
+    {
+      "label": "BACKGROUND TEMP",
+      "unit": "K",
+      "range": [
+        2.7,
+        2.8
+      ],
+      "precision": 3
+    },
+    {
+      "label": "POLARISATION",
+      "unit": "%",
+      "range": [
+        8,
+        64
+      ]
+    },
+    {
+      "label": "RCS STARBOARD",
+      "unit": "%",
+      "range": [
+        10,
+        60
+      ]
+    },
+    {
+      "label": "DRIFT",
+      "unit": "m/s",
+      "range": [
+        0,
+        4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PARALLAX",
+      "unit": "mas",
+      "range": [
+        1,
+        40
+      ],
+      "precision": 2
+    },
+    {
+      "label": "FIELD SYMMETRY",
+      "unit": "%",
+      "range": [
+        96,
+        100
+      ],
+      "precision": 1
+    }
+  ]
+}

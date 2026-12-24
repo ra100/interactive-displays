@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIVIDER_SHAPES } from "../catalog/divider.ts";
 import { ActionsSchema } from "./action.ts";
 import { ARCHETYPE_IDS, type ArchetypeId, PANEL_SHAPES } from "./archetypes.ts";
 import { IdSchema } from "./ids.ts";
@@ -52,6 +53,14 @@ export const INSTRUMENT_WIDGETS = [
   "globe",
   "scan-progress",
   "ship-schematic",
+  "vital-signs",
+  "body-scan",
+  "dna-helix",
+  "molecule",
+  "field-map",
+  "spectrogram",
+  "star-system",
+  "sensor-sweep",
 ] as const;
 
 export const InstrumentWidgetSchema = z.enum(INSTRUMENT_WIDGETS);
@@ -71,9 +80,17 @@ export const SystemSchema = z.object({
   metrics: z.array(MetricSchema).min(1).max(8),
   actions: z.array(RecipeActionSchema).max(6).default([]),
   // The instruments this system is shown with, in order of preference.
-  instruments: z.array(InstrumentWidgetSchema).max(4).default([]),
+  instruments: z.array(InstrumentWidgetSchema).max(8).default([]),
   // Lines of technobabble about this system.
   notes: z.array(z.string().min(1).max(200)).max(6).default([]),
+});
+
+// A small reading for the lists that fill a panel: it belongs to the section, not to one system, and only drifts.
+export const FillerReadingSchema = z.object({
+  label: LabelSchema,
+  unit: z.string().max(8).default(""),
+  range: RangeSchema,
+  precision: z.number().int().min(0).max(4).default(0),
 });
 
 const weights = Object.fromEntries(ARCHETYPE_IDS.map((id) => [id, z.number().min(0).max(10).optional()])) as Record<
@@ -96,6 +113,8 @@ export const RecipeSchema = z
     systems: z.array(SystemSchema).min(2).max(10),
     nav: z.array(NavLabelSchema).min(3).max(10),
     status: z.array(z.string().min(1).max(80)).min(1).max(8),
+    // Small readings that fill the lists beside the systems' own ones.
+    readings: z.array(FillerReadingSchema).max(40).default([]),
     blocks: z
       .object({ prefer: z.array(IdSchema).max(10).default([]), avoid: z.array(IdSchema).max(10).default([]) })
       .default({ prefer: [], avoid: [] }),
@@ -123,14 +142,17 @@ export const RecipeSchema = z
     }
   });
 
+// Parts marked `from` only appear on screens at least that dense.
+const from = z.enum(["normal", "dense"]).optional();
+
 // A block's layout: a small language of parts the generator turns into widgets for one system.
 const weight = z.number().positive().max(10).optional();
 
 // The system's name and a code.
-const HeadingPartSchema = z.object({ part: z.literal("heading"), weight });
+const HeadingPartSchema = z.object({ part: z.literal("heading"), weight, from });
 
 // The system's next reading, shown as one of `show`.
-const MetricPartSchema = z.object({ part: z.literal("metric"), show: z.array(MetricWidgetSchema).min(1), weight });
+const MetricPartSchema = z.object({ part: z.literal("metric"), show: z.array(MetricWidgetSchema).min(1), weight, from });
 
 // Up to `max` of the system's next readings, side by side or stacked.
 const MetricsPartSchema = z.object({
@@ -139,10 +161,11 @@ const MetricsPartSchema = z.object({
   max: z.number().int().min(1).max(6),
   direction: z.enum(["row", "column"]).default("column"),
   weight,
+  from,
 });
 
 // A status light per reading; emphasised ones flash in an alert.
-const LightsPartSchema = z.object({ part: z.literal("lights"), max: z.number().int().min(1).max(8), weight });
+const LightsPartSchema = z.object({ part: z.literal("lights"), max: z.number().int().min(1).max(8), weight, from });
 
 // The system's buttons.
 const ActionsPartSchema = z.object({
@@ -150,29 +173,44 @@ const ActionsPartSchema = z.object({
   max: z.number().int().min(1).max(6),
   direction: z.enum(["row", "column"]).default("column"),
   weight,
+  from,
 });
+
+// A dense list of small readings: the system's own, topped up with the section's, in up to three columns.
+const ReadoutsPartSchema = z.object({
+  part: z.literal("readouts"),
+  rows: z.number().int().min(2).max(36),
+  columns: z.number().int().min(1).max(4).default(1),
+  weight,
+  from,
+});
+
+// A line between the parts around it; a random shape when none is given.
+const DividerPartSchema = z.object({ part: z.literal("divider"), shape: z.enum(DIVIDER_SHAPES).optional(), weight, from });
 
 // Something that looks busy without meaning anything.
 const AmbientPartSchema = z.object({
   part: z.literal("ambient"),
-  show: z.array(z.enum(["data-cascade", "status-matrix", "bar-graph", "waveform", "spectrum"])).min(1),
+  show: z.array(z.enum(["data-cascade", "status-matrix", "bar-graph", "waveform", "spectrum", "spectrogram", "field-map"])).min(1),
   weight,
+  from,
 });
 
 // The system's next instrument (its shields, heading, core…); left out when it has none left.
-const InstrumentPartSchema = z.object({ part: z.literal("instrument"), weight });
+const InstrumentPartSchema = z.object({ part: z.literal("instrument"), weight, from });
 
-const NotesPartSchema = z.object({ part: z.literal("notes"), weight });
+const NotesPartSchema = z.object({ part: z.literal("notes"), weight, from });
 
-const LogPartSchema = z.object({ part: z.literal("log"), rows: z.number().int().min(2).max(10), weight });
+const LogPartSchema = z.object({ part: z.literal("log"), rows: z.number().int().min(2).max(10), weight, from });
 
-const ClockPartSchema = z.object({ part: z.literal("clock"), weight });
+const ClockPartSchema = z.object({ part: z.literal("clock"), weight, from });
 
 const StackPartSchema = z.object({
   part: z.literal("stack"),
   direction: z.enum(["row", "column"]),
   gap: SpaceSchema.optional(),
   weight,
+  from,
   get children(): z.ZodArray<typeof PartSchema> {
     return z.array(PartSchema).min(1).max(8);
   },
@@ -183,6 +221,7 @@ const PanelPartSchema = z.object({
   part: z.literal("panel"),
   shape: z.enum(PANEL_SHAPES).optional(),
   weight,
+  from,
   get children(): z.ZodArray<typeof PartSchema> {
     return z.array(PartSchema).min(1).max(8);
   },
@@ -195,6 +234,8 @@ export const PartSchema: z.ZodDiscriminatedUnion<
     typeof MetricsPartSchema,
     typeof LightsPartSchema,
     typeof ActionsPartSchema,
+    typeof ReadoutsPartSchema,
+    typeof DividerPartSchema,
     typeof AmbientPartSchema,
     typeof NotesPartSchema,
     typeof LogPartSchema,
@@ -209,6 +250,8 @@ export const PartSchema: z.ZodDiscriminatedUnion<
   MetricsPartSchema,
   LightsPartSchema,
   ActionsPartSchema,
+  ReadoutsPartSchema,
+  DividerPartSchema,
   AmbientPartSchema,
   NotesPartSchema,
   LogPartSchema,

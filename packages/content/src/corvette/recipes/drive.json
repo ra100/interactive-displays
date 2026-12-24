@@ -6,7 +6,8 @@
   "archetypes": {
     "sidebar": 2,
     "dashboard": 2,
-    "header-main": 1
+    "header-main": 1,
+    "s-curve": 2
   },
   "titles": [
     "DRIVE ROOM",
@@ -206,6 +207,7 @@
   ],
   "blocks": {
     "prefer": [
+      "data-wall",
       "instrument-panel",
       "panel-gauges",
       "hero-gauge",
@@ -234,5 +236,159 @@
     "power",
     "engine",
     "fusion"
+  ],
+  "readings": [
+    {
+      "label": "INJECTOR 1",
+      "unit": "%",
+      "range": [
+        88,
+        99
+      ]
+    },
+    {
+      "label": "INJECTOR 2",
+      "unit": "%",
+      "range": [
+        86,
+        99
+      ]
+    },
+    {
+      "label": "PLASMA TEMP",
+      "unit": "MK",
+      "range": [
+        1.8,
+        2.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "COIL PHASE A",
+      "unit": "deg",
+      "range": [
+        0,
+        12
+      ],
+      "precision": 1
+    },
+    {
+      "label": "COIL PHASE B",
+      "unit": "deg",
+      "range": [
+        0,
+        12
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DEUTERIUM",
+      "unit": "%",
+      "range": [
+        61,
+        92
+      ]
+    },
+    {
+      "label": "ANTIDEUTERIUM",
+      "unit": "%",
+      "range": [
+        58,
+        90
+      ]
+    },
+    {
+      "label": "MAG CONSTRICTOR",
+      "unit": "T",
+      "range": [
+        40,
+        62
+      ],
+      "precision": 1
+    },
+    {
+      "label": "EPS TAP 04",
+      "unit": "MW",
+      "range": [
+        210,
+        390
+      ]
+    },
+    {
+      "label": "EPS TAP 07",
+      "unit": "MW",
+      "range": [
+        180,
+        360
+      ]
+    },
+    {
+      "label": "EPS TAP 12",
+      "unit": "MW",
+      "range": [
+        205,
+        410
+      ]
+    },
+    {
+      "label": "FIELD STRESS",
+      "unit": "%",
+      "range": [
+        6,
+        24
+      ]
+    },
+    {
+      "label": "SIF HARMONIC",
+      "unit": "kHz",
+      "range": [
+        44,
+        88
+      ],
+      "precision": 1
+    },
+    {
+      "label": "HEAT SINK",
+      "unit": "K",
+      "range": [
+        410,
+        530
+      ]
+    },
+    {
+      "label": "WASTE HEAT",
+      "unit": "MW",
+      "range": [
+        12,
+        40
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RELAY LATENCY",
+      "unit": "ms",
+      "range": [
+        0.2,
+        1.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "FLOW BALANCE",
+      "unit": "%",
+      "range": [
+        96,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "VALVE CYCLE",
+      "unit": "/min",
+      "range": [
+        30,
+        90
+      ]
+    }
   ]
 }

@@ -7,7 +7,8 @@
     "header-main": 2,
     "sidebar": 2,
     "dashboard": 2,
-    "console": 2
+    "console": 2,
+    "s-curve": 2
   },
   "titles": [
     "TACTICAL",
@@ -167,7 +168,8 @@
         }
       ],
       "instruments": [
-        "weapons"
+        "weapons",
+        "waveform"
       ]
     },
     {
@@ -207,7 +209,8 @@
         }
       ],
       "instruments": [
-        "target-lock"
+        "target-lock",
+        "sensor-sweep"
       ]
     },
     {
@@ -268,12 +271,14 @@
         }
       ],
       "instruments": [
+        "sensor-sweep",
         "ship-schematic"
       ]
     }
   ],
   "blocks": {
     "prefer": [
+      "scan-analysis",
       "instrument-pair",
       "instrument-panel",
       "control-panel",
@@ -301,5 +306,139 @@
     "shields",
     "defence",
     "combat"
+  ],
+  "readings": [
+    {
+      "label": "PHASER COIL 1",
+      "unit": "%",
+      "range": [
+        92,
+        100
+      ]
+    },
+    {
+      "label": "PHASER COIL 2",
+      "unit": "%",
+      "range": [
+        90,
+        100
+      ]
+    },
+    {
+      "label": "EMITTER TEMP",
+      "unit": "K",
+      "range": [
+        310,
+        480
+      ]
+    },
+    {
+      "label": "FREQ ROTATION",
+      "unit": "GHz",
+      "range": [
+        12,
+        88
+      ],
+      "precision": 1
+    },
+    {
+      "label": "TARGET SPEED",
+      "unit": "c",
+      "range": [
+        0.1,
+        0.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CLOSURE RATE",
+      "unit": "km/s",
+      "range": [
+        40,
+        900
+      ]
+    },
+    {
+      "label": "SOLUTION",
+      "unit": "%",
+      "range": [
+        70,
+        99
+      ]
+    },
+    {
+      "label": "JAMMING",
+      "unit": "dB",
+      "range": [
+        2,
+        18
+      ]
+    },
+    {
+      "label": "SHIELD PHASE",
+      "unit": "deg",
+      "range": [
+        10,
+        340
+      ]
+    },
+    {
+      "label": "SHIELD LOAD",
+      "unit": "MW",
+      "range": [
+        120,
+        480
+      ]
+    },
+    {
+      "label": "HULL STRESS",
+      "unit": "%",
+      "range": [
+        1,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECOY COUNT",
+      "unit": "",
+      "range": [
+        8,
+        24
+      ]
+    },
+    {
+      "label": "TORPEDO TEMP",
+      "unit": "K",
+      "range": [
+        280,
+        300
+      ]
+    },
+    {
+      "label": "YIELD",
+      "unit": "iso",
+      "range": [
+        18,
+        25
+      ],
+      "precision": 1
+    },
+    {
+      "label": "SENSOR LOCK",
+      "unit": "%",
+      "range": [
+        80,
+        99
+      ]
+    },
+    {
+      "label": "EVASION",
+      "unit": "%",
+      "range": [
+        11,
+        64
+      ]
+    }
   ]
 }

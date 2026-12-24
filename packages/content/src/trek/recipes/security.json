@@ -7,7 +7,8 @@
     "sidebar": 2,
     "dashboard": 2,
     "header-main": 1,
-    "split": 2
+    "split": 2,
+    "s-curve": 2
   },
   "titles": [
     "SECURITY",
@@ -96,6 +97,10 @@
       ],
       "notes": [
         "Internal scan cycle every 30 seconds"
+      ],
+      "instruments": [
+        "ship-schematic",
+        "sensor-sweep"
       ]
     },
     {
@@ -140,6 +145,10 @@
           "label": "DECK LOCKDOWN",
           "danger": true
         }
+      ],
+      "instruments": [
+        "field-map",
+        "waveform"
       ]
     },
     {
@@ -185,6 +194,10 @@
         {
           "label": "AUDIT"
         }
+      ],
+      "instruments": [
+        "scan-progress",
+        "spectrogram"
       ]
     }
   ],
@@ -213,5 +226,120 @@
     "intruder",
     "fields",
     "access"
+  ],
+  "readings": [
+    {
+      "label": "DOORS SEALED",
+      "unit": "",
+      "range": [
+        12,
+        48
+      ]
+    },
+    {
+      "label": "MOTION EVENTS",
+      "unit": "/h",
+      "range": [
+        2,
+        30
+      ]
+    },
+    {
+      "label": "BADGE SCANS",
+      "unit": "/h",
+      "range": [
+        40,
+        210
+      ]
+    },
+    {
+      "label": "FIELD 1 POWER",
+      "unit": "kW",
+      "range": [
+        40,
+        88
+      ]
+    },
+    {
+      "label": "FIELD 2 POWER",
+      "unit": "kW",
+      "range": [
+        40,
+        88
+      ]
+    },
+    {
+      "label": "BRIG OCCUPANCY",
+      "unit": "",
+      "range": [
+        0,
+        4
+      ]
+    },
+    {
+      "label": "PATROLS",
+      "unit": "",
+      "range": [
+        4,
+        9
+      ]
+    },
+    {
+      "label": "CAMERAS ONLINE",
+      "unit": "",
+      "range": [
+        210,
+        256
+      ]
+    },
+    {
+      "label": "ALERT DELAY",
+      "unit": "s",
+      "range": [
+        0.2,
+        1.9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "ACCESS DENIED",
+      "unit": "",
+      "range": [
+        0,
+        12
+      ]
+    },
+    {
+      "label": "WEAPONS LOCKER",
+      "unit": "%",
+      "range": [
+        96,
+        100
+      ]
+    },
+    {
+      "label": "SCAN COVERAGE",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "VISITORS",
+      "unit": "",
+      "range": [
+        0,
+        22
+      ]
+    },
+    {
+      "label": "THREAT INDEX",
+      "unit": "",
+      "range": [
+        1,
+        9
+      ]
+    }
   ]
 }

@@ -6,7 +6,8 @@
   "archetypes": {
     "header-main": 2,
     "dashboard": 2,
-    "sidebar": 1
+    "sidebar": 1,
+    "s-curve": 2
   },
   "titles": [
     "OPS",
@@ -194,6 +195,7 @@
   ],
   "blocks": {
     "prefer": [
+      "data-wall",
       "control-panel",
       "status-board",
       "trend-panel"
@@ -218,5 +220,140 @@
     "systems",
     "crew",
     "overview"
+  ],
+  "readings": [
+    {
+      "label": "DECK 1 POWER",
+      "unit": "MW",
+      "range": [
+        4,
+        12
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECK 4 POWER",
+      "unit": "MW",
+      "range": [
+        8,
+        22
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECK 7 POWER",
+      "unit": "MW",
+      "range": [
+        6,
+        19
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DECK 10 POWER",
+      "unit": "MW",
+      "range": [
+        9,
+        28
+      ],
+      "precision": 1
+    },
+    {
+      "label": "COMPUTER LOAD",
+      "unit": "%",
+      "range": [
+        31,
+        72
+      ]
+    },
+    {
+      "label": "MEMORY CORE A",
+      "unit": "%",
+      "range": [
+        40,
+        81
+      ]
+    },
+    {
+      "label": "MEMORY CORE B",
+      "unit": "%",
+      "range": [
+        36,
+        77
+      ]
+    },
+    {
+      "label": "LIFT TRAFFIC",
+      "unit": "/min",
+      "range": [
+        4,
+        19
+      ]
+    },
+    {
+      "label": "CREW ON DUTY",
+      "unit": "",
+      "range": [
+        110,
+        240
+      ]
+    },
+    {
+      "label": "SHUTTLES READY",
+      "unit": "",
+      "range": [
+        3,
+        6
+      ]
+    },
+    {
+      "label": "TRANSPORTS",
+      "unit": "",
+      "range": [
+        0,
+        9
+      ]
+    },
+    {
+      "label": "WATER RESERVE",
+      "unit": "kL",
+      "range": [
+        210,
+        380
+      ]
+    },
+    {
+      "label": "REPLICATOR",
+      "unit": "%",
+      "range": [
+        20,
+        66
+      ]
+    },
+    {
+      "label": "WORK ORDERS",
+      "unit": "",
+      "range": [
+        4,
+        31
+      ]
+    },
+    {
+      "label": "NETWORK DELAY",
+      "unit": "ms",
+      "range": [
+        1,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CARGO MASS",
+      "unit": "t",
+      "range": [
+        410,
+        690
+      ]
+    }
   ]
 }

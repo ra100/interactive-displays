@@ -8,7 +8,8 @@
     "header-main": 2,
     "sidebar": 1,
     "console": 2,
-    "split": 1
+    "split": 1,
+    "s-curve": 3
   },
   "titles": [
     "SCIENCE STATION",
@@ -93,6 +94,7 @@
         "Lateral array compensating for nebula interference"
       ],
       "instruments": [
+        "sensor-sweep",
         "globe",
         "scan-progress"
       ]
@@ -153,6 +155,7 @@
         }
       ],
       "instruments": [
+        "field-map",
         "waveform"
       ]
     },
@@ -192,6 +195,8 @@
         }
       ],
       "instruments": [
+        "dna-helix",
+        "body-scan",
         "scan-progress"
       ]
     },
@@ -227,12 +232,16 @@
       ],
       "actions": [],
       "instruments": [
+        "spectrogram",
         "spectrum"
       ]
     }
   ],
   "blocks": {
     "prefer": [
+      "scan-analysis",
+      "data-wall",
+      "instrument-wide",
       "instrument-panel",
       "scope-strip",
       "telemetry",
@@ -257,5 +266,159 @@
     "sensors",
     "analysis",
     "anomaly"
+  ],
+  "readings": [
+    {
+      "label": "NEUTRINO FLUX",
+      "unit": "/s",
+      "range": [
+        400,
+        900
+      ]
+    },
+    {
+      "label": "GRAVITON COUNT",
+      "unit": "",
+      "range": [
+        20,
+        88
+      ]
+    },
+    {
+      "label": "TACHYON DENSITY",
+      "unit": "/cc",
+      "range": [
+        0.2,
+        3.8
+      ],
+      "precision": 2
+    },
+    {
+      "label": "EM FIELD",
+      "unit": "mT",
+      "range": [
+        14,
+        62
+      ],
+      "precision": 1
+    },
+    {
+      "label": "SPIN VARIANCE",
+      "unit": "deg",
+      "range": [
+        0.1,
+        2.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BARYON SWEEP",
+      "unit": "%",
+      "range": [
+        40,
+        96
+      ]
+    },
+    {
+      "label": "SPECTRAL INDEX",
+      "unit": "",
+      "range": [
+        2.1,
+        7.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "REDSHIFT",
+      "unit": "z",
+      "range": [
+        0.01,
+        0.4
+      ],
+      "precision": 3
+    },
+    {
+      "label": "SUBSPACE SHEAR",
+      "unit": "mC",
+      "range": [
+        0.4,
+        2.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PHASE ANGLE",
+      "unit": "deg",
+      "range": [
+        12,
+        340
+      ]
+    },
+    {
+      "label": "ION DENSITY",
+      "unit": "/cc",
+      "range": [
+        110,
+        760
+      ]
+    },
+    {
+      "label": "DUST FRACTION",
+      "unit": "%",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "MAGNETOSPHERE",
+      "unit": "uT",
+      "range": [
+        22,
+        68
+      ]
+    },
+    {
+      "label": "QUANTUM NOISE",
+      "unit": "dB",
+      "range": [
+        -42,
+        -18
+      ]
+    },
+    {
+      "label": "SAMPLE RATE",
+      "unit": "kHz",
+      "range": [
+        44,
+        196
+      ]
+    },
+    {
+      "label": "CONFIDENCE",
+      "unit": "%",
+      "range": [
+        71,
+        99
+      ]
+    },
+    {
+      "label": "BACKGROUND TEMP",
+      "unit": "K",
+      "range": [
+        2.7,
+        2.8
+      ],
+      "precision": 3
+    },
+    {
+      "label": "POLARISATION",
+      "unit": "%",
+      "range": [
+        8,
+        64
+      ]
+    }
   ]
 }

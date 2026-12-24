@@ -1,0 +1,524 @@
+{
+  "id": "laboratory",
+  "label": "Laboratory",
+  "description": "The science lab: compounds, samples, genetics and containment.",
+  "code": "LAB",
+  "archetypes": {
+    "console": 3,
+    "s-curve": 3,
+    "sidebar": 2,
+    "header-main": 1,
+    "dashboard": 1
+  },
+  "titles": [
+    "SCIENCE LAB 2",
+    "SAMPLE ANALYSIS",
+    "XENOBIOLOGY"
+  ],
+  "nav": [
+    "COMPOUNDS",
+    "GENOME",
+    "SAMPLES",
+    "CONTAINMENT",
+    "IMAGING",
+    "CULTURES",
+    "LIBRARY",
+    "LOGS"
+  ],
+  "status": [
+    "SAMPLE 47 UNDER ANALYSIS",
+    "CONTAINMENT FIELD STABLE",
+    "LAB RECORDER RUNNING"
+  ],
+  "systems": [
+    {
+      "id": "compound",
+      "label": "COMPOUND ANALYSIS",
+      "short": "COMPOUND",
+      "metrics": [
+        {
+          "id": "purity",
+          "label": "PURITY",
+          "range": [
+            91,
+            99
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "binding",
+          "label": "BINDING ENERGY",
+          "range": [
+            3.1,
+            4.6
+          ],
+          "unit": "eV",
+          "prefer": [
+            "readout"
+          ],
+          "precision": 2
+        },
+        {
+          "id": "reaction",
+          "label": "REACTION RATE",
+          "range": [
+            12,
+            34
+          ],
+          "unit": "%",
+          "alertRange": [
+            70,
+            95
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        }
+      ],
+      "actions": [
+        {
+          "label": "SYNTHESISE"
+        },
+        {
+          "label": "TITRATE"
+        }
+      ],
+      "instruments": [
+        "molecule",
+        "spectrum"
+      ],
+      "notes": [
+        "Unknown isotope in the third ring"
+      ]
+    },
+    {
+      "id": "genome",
+      "label": "GENOME SEQUENCE",
+      "short": "GENOME",
+      "metrics": [
+        {
+          "id": "coverage",
+          "label": "COVERAGE",
+          "range": [
+            80,
+            99
+          ],
+          "unit": "%",
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "match",
+          "label": "SPECIES MATCH",
+          "range": [
+            12,
+            44
+          ],
+          "unit": "%",
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "drift",
+          "label": "GENETIC DRIFT",
+          "range": [
+            1,
+            4
+          ],
+          "unit": "%",
+          "alertRange": [
+            14,
+            30
+          ],
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "SEQUENCE"
+        },
+        {
+          "label": "COMPARE"
+        }
+      ],
+      "instruments": [
+        "dna-helix",
+        "spectrogram"
+      ],
+      "notes": [
+        "No match in the xenobiology library"
+      ]
+    },
+    {
+      "id": "specimen",
+      "label": "SPECIMEN",
+      "metrics": [
+        {
+          "id": "activity",
+          "label": "CELL ACTIVITY",
+          "range": [
+            40,
+            66
+          ],
+          "unit": "%",
+          "alertRange": [
+            85,
+            99
+          ],
+          "prefer": [
+            "sparkline"
+          ],
+          "motion": "wave"
+        },
+        {
+          "id": "temp",
+          "label": "CHAMBER TEMP",
+          "range": [
+            3,
+            5
+          ],
+          "unit": "C",
+          "alertRange": [
+            18,
+            30
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "growth",
+          "label": "GROWTH RATE",
+          "range": [
+            1,
+            3
+          ],
+          "unit": "%/h",
+          "alertRange": [
+            9,
+            16
+          ],
+          "prefer": [
+            "readout"
+          ],
+          "precision": 1
+        }
+      ],
+      "actions": [
+        {
+          "label": "SCAN AGAIN"
+        },
+        {
+          "label": "FLASH FREEZE",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "body-scan",
+        "field-map",
+        "vital-signs"
+      ],
+      "notes": [
+        "Specimen responds to low frequencies"
+      ]
+    },
+    {
+      "id": "containment",
+      "label": "CONTAINMENT",
+      "metrics": [
+        {
+          "id": "field",
+          "label": "FIELD STRENGTH",
+          "range": [
+            96,
+            100
+          ],
+          "unit": "%",
+          "alertRange": [
+            40,
+            70
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "leak",
+          "label": "LEAK RATE",
+          "range": [
+            0,
+            2
+          ],
+          "unit": "ppm",
+          "alertRange": [
+            20,
+            60
+          ],
+          "prefer": [
+            "readout"
+          ],
+          "precision": 1
+        }
+      ],
+      "actions": [
+        {
+          "label": "REINFORCE"
+        },
+        {
+          "label": "VENT TO SPACE",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "scan-progress",
+        "field-map"
+      ],
+      "notes": [
+        "Level 4 protocol in effect"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "instrument-panel",
+      "scan-analysis",
+      "instrument-pair",
+      "data-wall",
+      "scope-strip"
+    ],
+    "avoid": []
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "field",
+      "leak",
+      "activity"
+    ],
+    "status": [
+      "CONTAINMENT FAILURE",
+      "SPECIMEN ACTIVITY RISING"
+    ]
+  },
+  "tags": [
+    "lab",
+    "chemistry",
+    "sample",
+    "genetics",
+    "biology"
+  ],
+  "readings": [
+    {
+      "label": "NEUTRINO FLUX",
+      "unit": "/s",
+      "range": [
+        400,
+        900
+      ]
+    },
+    {
+      "label": "SPECTRAL INDEX",
+      "unit": "",
+      "range": [
+        2.1,
+        7.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "REDSHIFT",
+      "unit": "z",
+      "range": [
+        0.01,
+        0.4
+      ],
+      "precision": 3
+    },
+    {
+      "label": "SUBSPACE SHEAR",
+      "unit": "mC",
+      "range": [
+        0.4,
+        2.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "PHASE ANGLE",
+      "unit": "deg",
+      "range": [
+        12,
+        340
+      ]
+    },
+    {
+      "label": "ION DENSITY",
+      "unit": "/cc",
+      "range": [
+        110,
+        760
+      ]
+    },
+    {
+      "label": "DUST FRACTION",
+      "unit": "%",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "MAGNETOSPHERE",
+      "unit": "uT",
+      "range": [
+        22,
+        68
+      ]
+    },
+    {
+      "label": "QUANTUM NOISE",
+      "unit": "dB",
+      "range": [
+        -42,
+        -18
+      ]
+    },
+    {
+      "label": "SAMPLE RATE",
+      "unit": "kHz",
+      "range": [
+        44,
+        196
+      ]
+    },
+    {
+      "label": "CONFIDENCE",
+      "unit": "%",
+      "range": [
+        71,
+        99
+      ]
+    },
+    {
+      "label": "BACKGROUND TEMP",
+      "unit": "K",
+      "range": [
+        2.7,
+        2.8
+      ],
+      "precision": 3
+    },
+    {
+      "label": "POLARISATION",
+      "unit": "%",
+      "range": [
+        8,
+        64
+      ]
+    },
+    {
+      "label": "CREATININE",
+      "unit": "mg/dL",
+      "range": [
+        0.7,
+        1.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BLOOD PH",
+      "unit": "",
+      "range": [
+        7.36,
+        7.44
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CO2 PRESSURE",
+      "unit": "mmHg",
+      "range": [
+        36,
+        44
+      ]
+    },
+    {
+      "label": "BILIRUBIN",
+      "unit": "mg/dL",
+      "range": [
+        0.2,
+        1.1
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DOPAMINE",
+      "unit": "pg/mL",
+      "range": [
+        12,
+        28
+      ]
+    },
+    {
+      "label": "SEROTONIN",
+      "unit": "ng/mL",
+      "range": [
+        110,
+        210
+      ]
+    },
+    {
+      "label": "SYNAPTIC DELAY",
+      "unit": "ms",
+      "range": [
+        11,
+        19
+      ],
+      "precision": 1
+    },
+    {
+      "label": "BONE DENSITY",
+      "unit": "g/cc",
+      "range": [
+        1.1,
+        1.4
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CELL REGEN",
+      "unit": "%",
+      "range": [
+        82,
+        97
+      ]
+    },
+    {
+      "label": "TOXIN LEVEL",
+      "unit": "ppm",
+      "range": [
+        0,
+        4
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RADIATION DOSE",
+      "unit": "mSv",
+      "range": [
+        1,
+        9
+      ],
+      "precision": 1
+    }
+  ]
+}

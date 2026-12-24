@@ -143,6 +143,16 @@ describe("turnTree", () => {
     ]);
   });
 
+  it("does not count a divider's row as a row of panels", () => {
+    const parted = node({
+      id: "parted",
+      type: "container",
+      layout: { kind: "grid", columns: ["1fr"], rows: ["1fr", "auto", "1fr"] },
+      children: [{ node: gauge("a") }, { node: gauge("line") }, { node: gauge("b") }],
+    });
+    expect(container(turnTree(parted, "landscape", "portrait"), "parted").layout).toEqual(container(parted, "parted").layout);
+  });
+
   it("leaves a single-column grid standing on a portrait display", () => {
     const tall = node({
       id: "tall",

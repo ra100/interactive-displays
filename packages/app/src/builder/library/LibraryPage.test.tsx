@@ -154,7 +154,7 @@ describe("screen library", () => {
         }),
       }),
     ]);
-  });
+  }, 15_000);
 
   it("lists sections by content pack", async () => {
     await open();
@@ -172,10 +172,10 @@ describe("screen library", () => {
     const dialog = within(screen.getByRole("dialog", { name: "Generate a screen" }));
     await userEvent.selectOptions(dialog.getByLabelText("Section"), "Medical");
     await userEvent.click(dialog.getByRole("checkbox", { name: /screen for each system/ }));
-    await userEvent.click(dialog.getByRole("button", { name: "Create 4 screens" }));
+    await userEvent.click(dialog.getByRole("button", { name: "Create 6 screens" }));
 
     expect(await screen.findByText("Editing")).toBeInTheDocument();
-    expect(writes().map((call) => (call.body as { id: string }).id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine"]);
+    expect(writes().map((call) => (call.body as { id: string }).id)).toEqual(["medical", "medical-vitals", "medical-biobed", "medical-quarantine", "medical-genetics", "medical-pharmacy"]);
   });
 
   it("will not reuse an existing screen id", async () => {

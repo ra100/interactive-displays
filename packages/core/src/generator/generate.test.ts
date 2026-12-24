@@ -417,3 +417,79 @@ describe("instruments and panels", () => {
     expect(panels.some((panel) => panel.type === "container" && panel.layout.kind === "frame" && panel.layout.variant === "sweep-right")).toBe(true);
   });
 });
+
+describe("dense readouts and dividers", () => {
+  const densePack = ContentPackSchema.parse({
+    ...pack,
+    id: "lists",
+    blocks: [
+      {
+        id: "lists",
+        label: "Lists",
+        fits: ["main", "aside"],
+        size: "medium",
+        layout: {
+          part: "panel",
+          children: [
+            { part: "heading" },
+            { part: "metrics", show: ["readout"], max: 1 },
+            { part: "divider", shape: "ticks", from: "normal" },
+            { part: "readouts", rows: 8, columns: 2, from: "dense" },
+          ],
+        },
+      },
+    ],
+    recipes: [
+      {
+        id: "lab",
+        label: "Laboratory",
+        code: "LAB",
+        archetypes: { "s-curve": 1 },
+        titles: ["LABORATORY"],
+        nav: ["SAMPLES", "GENOME", "ISOTOPES"],
+        status: ["SAMPLE UNDER ANALYSIS"],
+        readings: [
+          { label: "BLOOD PH", range: [7.3, 7.5], precision: 2 },
+          { label: "GLUCOSE", unit: "mg/dL", range: [80, 110] },
+        ],
+        systems: [
+          { id: "samples", label: "Samples", metrics: [{ id: "purity", label: "PURITY", unit: "%", range: [90, 99] }, { id: "mass", label: "MASS", unit: "g", range: [10, 20] }] },
+          { id: "genome", label: "Genome", metrics: [{ id: "coverage", label: "COVERAGE", unit: "%", range: [50, 60] }] },
+        ],
+      },
+    ],
+  });
+  const recipe = densePack.recipes[0];
+  if (!recipe) throw new Error("fixture");
+  const make = (density: "sparse" | "normal" | "dense") => generateScreen({ ...base, theme: { ...base.theme, archetypes: ["s-curve"] }, pack: densePack, recipe, seed: 3, density });
+  const kinds = (screen: Screen, kind: string) => nodes(screen.root).filter((node) => node.type === "widget" && node.kind === kind);
+
+  it("adds the small print only on screens dense enough for it", () => {
+    expect(kinds(make("sparse"), "divider")).toEqual([]);
+    expect(kinds(make("normal"), "divider").length).toBeGreaterThan(0);
+    expect(kinds(make("normal"), "readout-list")).toEqual([]);
+    expect(kinds(make("dense"), "readout-list").length).toBeGreaterThan(0);
+  });
+
+  it("fills lists with the system's own readings, then the section's, and flags some in an alert", () => {
+    const [list] = kinds(make("dense"), "readout-list");
+    if (list?.type !== "widget") throw new Error("no list");
+    const names = (list.props["rows"] as string[][]).map(([name]) => name);
+    expect(names).toHaveLength(8);
+    expect(names).toEqual(expect.arrayContaining(["BLOOD PH", "GLUCOSE"]));
+    expect(list.when?.find((entry) => entry.state === "red-alert")?.props).toMatchObject({ activity: "busy", flagged: 2 });
+  });
+
+  it("parts the main area with a divider between its rows, and stays valid and lint-clean", () => {
+    const screen = make("dense");
+    const parted = nodes(screen.root).some((node) => node.type === "container" && node.layout.kind === "grid" && node.layout.rows.includes("auto"));
+    expect(parted).toBe(true);
+    expect(validateScreen(screen, catalog).ok).toBe(true);
+    expect(lintScreen(screen).filter((issue) => issue.level !== "info")).toEqual([]);
+  });
+
+  it("names another panel for the same system after the reading it leads with", () => {
+    const titles = kinds(make("dense"), "title").map((node) => (node.type === "widget" ? node.props["text"] : ""));
+    expect(titles).toEqual(expect.arrayContaining(["Samples", "MASS"]));
+  });
+});

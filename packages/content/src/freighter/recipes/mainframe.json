@@ -6,7 +6,8 @@
   "archetypes": {
     "header-main": 2,
     "sidebar": 2,
-    "dashboard": 1
+    "dashboard": 1,
+    "s-curve": 2
   },
   "titles": [
     "MAINFRAME",
@@ -81,7 +82,8 @@
         "Heuristic routines loaded"
       ],
       "instruments": [
-        "spectrum"
+        "spectrum",
+        "spectrogram"
       ]
     },
     {
@@ -123,7 +125,10 @@
           "danger": true
         }
       ],
-      "short": "MEMORY"
+      "short": "MEMORY",
+      "instruments": [
+        "spectrogram"
+      ]
     },
     {
       "id": "uplink",
@@ -179,6 +184,7 @@
   ],
   "blocks": {
     "prefer": [
+      "data-wall",
       "control-panel",
       "trend-panel",
       "readout-column"
@@ -205,5 +211,139 @@
     "query",
     "comms",
     "uplink"
+  ],
+  "readings": [
+    {
+      "label": "CARRIER",
+      "unit": "GHz",
+      "range": [
+        4,
+        92
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BANDWIDTH",
+      "unit": "kq/s",
+      "range": [
+        120,
+        840
+      ]
+    },
+    {
+      "label": "SIGNAL LOSS",
+      "unit": "dB",
+      "range": [
+        1,
+        14
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PACKET ERROR",
+      "unit": "%",
+      "range": [
+        0.1,
+        2.2
+      ],
+      "precision": 2
+    },
+    {
+      "label": "RELAY 04",
+      "unit": "%",
+      "range": [
+        80,
+        99
+      ]
+    },
+    {
+      "label": "RELAY 11",
+      "unit": "%",
+      "range": [
+        78,
+        99
+      ]
+    },
+    {
+      "label": "ENCRYPTION",
+      "unit": "bit",
+      "range": [
+        512,
+        4096
+      ]
+    },
+    {
+      "label": "QUEUE",
+      "unit": "",
+      "range": [
+        0,
+        28
+      ]
+    },
+    {
+      "label": "UPLINK POWER",
+      "unit": "kW",
+      "range": [
+        14,
+        88
+      ]
+    },
+    {
+      "label": "DOWNLINK POWER",
+      "unit": "kW",
+      "range": [
+        9,
+        64
+      ]
+    },
+    {
+      "label": "NOISE FLOOR",
+      "unit": "dB",
+      "range": [
+        -90,
+        -60
+      ]
+    },
+    {
+      "label": "TRANSLATION",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "LATENCY",
+      "unit": "s",
+      "range": [
+        0.1,
+        4.2
+      ],
+      "precision": 1
+    },
+    {
+      "label": "HAILS LOGGED",
+      "unit": "",
+      "range": [
+        2,
+        44
+      ]
+    },
+    {
+      "label": "ANTENNA AZ",
+      "unit": "deg",
+      "range": [
+        0,
+        359
+      ]
+    },
+    {
+      "label": "ANTENNA EL",
+      "unit": "deg",
+      "range": [
+        0,
+        89
+      ]
+    }
   ]
 }
