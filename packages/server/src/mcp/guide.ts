@@ -27,10 +27,12 @@ decor is theme-only ornament. Documents store meaning; the theme decides the loo
 - Bind a widget prop to a signal: "bind": {"value": {"signal": "warp-output"}} for a show signal, or an ambient one
   that each display works out locally: {"ambient": {"kind": "walk", "min": 40, "max": 60, "volatility": 0.3}}.
   Per-state ranges go in "byState".
+- Time running out: a countdown widget with "seconds" bound to a shared countdown signal. The action
+  {"do": "countdown", "signal": id, "command": "start" | "hold" | "reset" | "restart"} runs it.
 
 ## Controls
-- Buttons, toggles, sliders and button groups carry "actions": navigate/back, setState, setSignal and cue
-  (show-wide), video, sound, and trigger {target, on} (uses a control on other displays, which runs its own
+- Buttons, toggles, sliders and button groups carry "actions": navigate/back, setState, setSignal, countdown and
+  cue (show-wide), video, sound, and trigger {target, on} (uses a control on other displays, which runs its own
   actions there). navigate, back, video, sound and trigger take "on": "self" (default), "others", "all", or
   {"displays": [...], "screens": [...]} (displays showing those screens). Any action takes "after" in seconds,
   for a scripted beat: tap here, the other screen reacts a moment later. Only point at states, signals, cues,

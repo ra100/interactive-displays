@@ -7,6 +7,7 @@ import { ToolGate, type Tools } from "../tools/ToolGate.tsx";
 import { type ScreenRef, useScreenDocs } from "../tools/useScreenDocs.ts";
 import { publicOrigin } from "../tools/useSession.ts";
 import { useToast } from "../tools/useToast.tsx";
+import { ActivityPanel } from "./ActivityPanel.tsx";
 import { CuePanel } from "./CuePanel.tsx";
 import { DisplayCard } from "./DisplayCard.tsx";
 import { LookPicker } from "./LookPicker.tsx";
@@ -104,6 +105,8 @@ const OperatorConsole = ({ overview, connection, session }: Tools) => {
             <SignalControls
               signals={overview.show.signals}
               store={connection.signals}
+              countdowns={overview.countdowns}
+              onCountdown={(id, command) => void run(api("POST", `/api/signals/${id}/countdown`, { command }))}
               onSet={(id, change) => void run(api("PUT", `/api/signals/${id}/value`, change))}
             />
           </section>
@@ -161,6 +164,8 @@ const OperatorConsole = ({ overview, connection, session }: Tools) => {
             </p>
             <QrCode value={`${origin}/d`} label="a new display" />
           </details>
+
+          <ActivityPanel overview={overview} />
         </section>
       </div>
       {toast.element}

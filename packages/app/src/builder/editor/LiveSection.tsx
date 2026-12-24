@@ -8,6 +8,8 @@ import {
   describeFields,
   type Field,
   humanize,
+  COUNTDOWN_COMMANDS,
+  isCountdown,
   isSettable,
   VIDEO_COMMANDS,
   type WidgetNode,
@@ -153,6 +155,7 @@ const ACTION_LABELS: Record<Action["do"], string> = {
   back: "Go back",
   setState: "Change show state",
   setSignal: "Set a shared value",
+  countdown: "Run a countdown",
   cue: "Run a cue",
   video: "Control a video",
   sound: "Play a sound",
@@ -260,6 +263,23 @@ const ActionDetails = ({
           onChange={(value) => onChange({ ...action, cue: value })}
         />
       );
+    case "countdown":
+      return (
+        <>
+          <Select
+            label="Countdown"
+            value={action.signal}
+            options={show.signals.filter(isCountdown).map((signal) => ({ value: signal.id, label: signal.label }))}
+            onChange={(value) => onChange({ ...action, signal: value })}
+          />
+          <Select
+            label="Command"
+            value={action.command}
+            options={COUNTDOWN_COMMANDS.map((command) => ({ value: command, label: humanize(command) }))}
+            onChange={(value) => onChange({ ...action, command: value as (typeof COUNTDOWN_COMMANDS)[number] })}
+          />
+        </>
+      );
     case "setSignal": {
       const mode = signalMode(action);
       const { value: _value, delta: _delta, ...rest } = action;
@@ -356,6 +376,10 @@ export const ActionsEditor = ({ node }: { node: WidgetNode }) => {
       }
       case "setSignal":
         return settable ? { do: "setSignal", signal: settable.id, ...(HAS_VALUE.has(node.kind) ? {} : { value: 0 }) } : undefined;
+      case "countdown": {
+        const timer = show.signals.find(isCountdown);
+        return timer ? { do: "countdown", signal: timer.id, command: "start" } : undefined;
+      }
       case "cue":
         return show.cues[0] ? { do: "cue", cue: show.cues[0].id } : undefined;
       case "video":
@@ -421,7 +445,7 @@ export const ActionsEditor = ({ node }: { node: WidgetNode }) => {
           </button>
         </div>
       ) : null}
-      {actions.some((action) => action.do === "setState" || action.do === "setSignal" || action.do === "cue" || actionTarget(action) !== "self") &&
+      {actions.some((action) => action.do === "setState" || action.do === "setSignal" || action.do === "cue" || action.do === "countdown" || actionTarget(action) !== "self") &&
       !show.settings.displayGlobalActions ? (
         <p className="panel-note">The operator has display buttons switched off, so show-wide actions and actions on other displays do nothing for now.</p>
       ) : null}

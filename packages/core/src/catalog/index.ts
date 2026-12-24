@@ -5,6 +5,7 @@ import { buttonGroup } from "./buttonGroup.ts";
 import { clock } from "./clock.ts";
 import { dataCascade } from "./dataCascade.ts";
 import { dataGrid } from "./dataGrid.ts";
+import { countdown } from "./countdown.ts";
 import { createCatalog, type WidgetProps } from "./defineWidget.ts";
 import { gauge } from "./gauge.ts";
 import { globe } from "./globe.ts";
@@ -60,6 +61,7 @@ export const widgets = {
   "speed-ladder": speedLadder,
   "star-chart": starChart,
   clock,
+  countdown,
   "alert-banner": alertBanner,
   image,
   video,

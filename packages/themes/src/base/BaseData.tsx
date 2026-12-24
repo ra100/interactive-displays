@@ -1,4 +1,4 @@
-import { formatClock, type WidgetPropsOf } from "@interactive-displays/core";
+import { formatClock, formatDuration, type WidgetPropsOf } from "@interactive-displays/core";
 import type { WidgetRendererProps } from "../contract.ts";
 import { formatValue, fractionOf, STATUS_TONE } from "../format.ts";
 import { useNow } from "../runtime.ts";
@@ -100,6 +100,23 @@ export const BaseDataGrid = ({ props }: WidgetRendererProps<WidgetPropsOf<"data-
       ))}
     </tbody>
   </table>
+);
+
+// The last seconds pulse, once a second in step with the count.
+const FINAL_SECONDS = 10;
+
+export const BaseCountdown = ({ props }: WidgetRendererProps<WidgetPropsOf<"countdown">>) => (
+  <div
+    className="base-clock base-countdown"
+    data-tone={props.tone}
+    data-final={(props.seconds > 0 && props.seconds <= FINAL_SECONDS) || undefined}
+    data-zero={props.seconds <= 0 || undefined}
+  >
+    {props.label ? <span className="base-clock__label">{props.label}</span> : null}
+    <span className="base-clock__value" key={props.seconds <= FINAL_SECONDS ? props.seconds : "running"}>
+      {formatDuration(props.seconds)}
+    </span>
+  </div>
 );
 
 export const BaseClock = ({ props }: WidgetRendererProps<WidgetPropsOf<"clock">>) => {

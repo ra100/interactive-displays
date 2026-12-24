@@ -3,7 +3,7 @@ import { actionTarget } from "../schema/action.ts";
 import type { ContainerNode, Node, WidgetNode } from "../schema/node.ts";
 import type { Screen } from "../schema/screen.ts";
 import type { Show } from "../schema/show.ts";
-import { isSettable } from "../signals/sample.ts";
+import { isCountdown, isSettable } from "../signals/sample.ts";
 import { walkNodes, widgetIds } from "../tree/tree.ts";
 
 // Lint finds things that are valid but probably wrong or ugly. Validation (validateScreen) finds things
@@ -134,6 +134,11 @@ const lintLiveParts = (
       for (const id of target.screens ?? []) {
         if (!screens.has(id)) warn("unknown-screen", `There is no screen "${id}" for it to run on`);
       }
+    }
+    if (action.do === "countdown" && show) {
+      const signal = show.signals.find((each) => each.id === action.signal);
+      if (!signal) warn("unknown-signal", `The show has no signal "${action.signal}"`);
+      else if (!isCountdown(signal)) warn("signal-not-countdown", `"${action.signal}" is not a shared countdown`);
     }
     if (action.do === "setSignal" && show) {
       const signal = show.signals.find((each) => each.id === action.signal);

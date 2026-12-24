@@ -232,6 +232,21 @@ describe("signals", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("adds a countdown, always shared, with whole seconds", async () => {
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "Signals" }));
+    await userEvent.click(dialog().getByRole("button", { name: "Add signal" }));
+    await userEvent.selectOptions(dialog().getByLabelText("Value"), "Counts down");
+    expect(dialog().getByRole("radio", { name: /Its own value/ })).toBeDisabled();
+    await userEvent.clear(dialog().getByLabelText("Seconds"));
+    await userEvent.type(dialog().getByLabelText("Seconds"), "89.6{Enter}");
+    expect(dialog().getByLabelText("At zero")).toHaveValue("");
+    await userEvent.click(dialog().getByRole("button", { name: "Save signals" }));
+    expect(writes()).toMatchObject([
+      { body: { signals: [{ id: "signal", scope: "shared", source: { kind: "countdown", seconds: 90 } }] } },
+    ]);
+  });
+
   it("will not save signals that do not make sense", async () => {
     await open();
     await userEvent.click(screen.getByRole("button", { name: "Signals" }));

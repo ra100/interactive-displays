@@ -1,3 +1,4 @@
+export * from "./schema/activity.ts";
 export * from "./schema/ids.ts";
 export * from "./schema/tone.ts";
 export * from "./schema/asset.ts";

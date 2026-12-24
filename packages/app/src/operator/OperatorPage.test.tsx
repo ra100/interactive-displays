@@ -27,6 +27,17 @@ beforeEach(() => {
       const id = path.split("/")[3] ?? "";
       return { body: { screen: sampleScreen(id, id) } };
     }
+    if (path === "/api/activity") {
+      const at = new Date().toISOString();
+      return {
+        body: {
+          entries: [
+            { at, by: { kind: "display", display: "eng-1" }, text: "Used “Core eject”: ran a cue", count: 1 },
+            { at, by: { kind: "editor" }, text: "Edited screen “Bridge”", count: 4 },
+          ],
+        },
+      };
+    }
     if (method !== "GET") return { body: {} };
     return undefined;
   });
@@ -342,6 +353,32 @@ describe("live values and display controls", () => {
       expect(screen.getByRole("button", { name: "GO" })).toBeDisabled();
       expect(screen.getByText("End of the running order")).toBeInTheDocument();
     });
+  });
+
+  it("runs a countdown and shows the time left", async () => {
+    const show = ShowSchema.parse({
+      ...sampleOverview().show,
+      signals: [{ id: "destruct", label: "Auto-destruct", scope: "shared", source: { kind: "countdown", seconds: 300 } }],
+    });
+    await open(sampleOverview({ show, signals: { destruct: 272 } }));
+    const timer = within(screen.getByRole("listitem", { name: "Auto-destruct" }));
+    expect(timer.getByText("04:32")).toBeInTheDocument();
+    await userEvent.click(timer.getByRole("button", { name: "Start" }));
+    fakeServer.send("overview", sampleOverview({ show, signals: { destruct: 272 }, countdowns: ["destruct"] }));
+    fakeServer.send("signals", { values: { destruct: 59 } });
+    expect(timer.getByText("00:59")).toBeInTheDocument();
+    await userEvent.click(timer.getByRole("button", { name: "Hold" }));
+    await userEvent.click(timer.getByRole("button", { name: "Reset" }));
+    expect(writes()).toMatchObject(["start", "hold", "reset"].map((command) => ({ path: "/api/signals/destruct/countdown", body: { command } })));
+  });
+
+  it("shows what changed and from where, only when asked", async () => {
+    await open();
+    expect(calls.some((call) => call.path === "/api/activity")).toBe(false);
+    await userEvent.click(screen.getByRole("button", { name: "What changed" }));
+    const rows = within(await screen.findByRole("list", { name: "Changes, newest first" })).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent(/Engineering 1.*Used “Core eject”/);
+    expect(rows[1]).toHaveTextContent(/Editor.*Edited screen “Bridge” ×4/);
   });
 
   it("keeps AI off the air until the crew lets it on", async () => {

@@ -1,6 +1,6 @@
-import { type Cue, isSettable, type ShowOverview, type SignalValues, slugify, uniqueId } from "@interactive-displays/core";
+import { type Cue, isCountdown, isSettable, type ShowOverview, type SignalValues, slugify, uniqueId } from "@interactive-displays/core";
 
-// A cue that puts the show back the way it is now: the state, every shared manual value and every display's
+// A cue that puts the show back the way it is now: the state, every shared manual value, the countdowns running and every display's
 // assigned screen. Rehearse a beat by hand, then record it.
 export const cueFromNow = (overview: ShowOverview, values: SignalValues, label: string): Cue => {
   const signals: Record<string, number> = {};
@@ -8,6 +8,9 @@ export const cueFromNow = (overview: ShowOverview, values: SignalValues, label: 
     const value = values[signal.id];
     if (isSettable(signal) && typeof value === "number") signals[signal.id] = value;
   }
+  const countdowns = Object.fromEntries(
+    overview.show.signals.filter((signal) => isCountdown(signal) && overview.countdowns.includes(signal.id)).map((signal) => [signal.id, "restart" as const]),
+  );
   const screens = Object.fromEntries(overview.show.displays.map((display) => [display.id, display.screen ?? null]));
   const id = uniqueId(slugify(label) || "cue", new Set(overview.show.cues.map((cue) => cue.id)));
   return {
@@ -15,6 +18,7 @@ export const cueFromNow = (overview: ShowOverview, values: SignalValues, label: 
     label,
     state: overview.state,
     ...(Object.keys(signals).length > 0 ? { signals } : {}),
+    ...(Object.keys(countdowns).length > 0 ? { countdowns } : {}),
     ...(Object.keys(screens).length > 0 ? { screens } : {}),
   };
 };
@@ -44,6 +48,8 @@ export const cueSummary = (cue: Cue, overview: ShowOverview): string => {
   if (cue.state) parts.push(overview.show.states.find((state) => state.id === cue.state)?.label ?? cue.state);
   const signals = Object.keys(cue.signals ?? {}).length;
   if (signals > 0) parts.push(`${signals} value${signals === 1 ? "" : "s"}`);
+  const countdowns = Object.keys(cue.countdowns ?? {}).length;
+  if (countdowns > 0) parts.push(`${countdowns} countdown${countdowns === 1 ? "" : "s"}`);
   const screens = Object.keys(cue.screens ?? {}).length;
   if (screens > 0) parts.push(`${screens} screen${screens === 1 ? "" : "s"}`);
   const videos = cue.videos?.length ?? 0;

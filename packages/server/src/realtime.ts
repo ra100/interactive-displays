@@ -248,6 +248,7 @@ export const attachRealtime = (
         queueSignals(event.values);
         return;
       case "cue":
+      case "countdown":
         queueOverview();
         return;
       case "video":

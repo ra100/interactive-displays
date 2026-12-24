@@ -9,6 +9,7 @@ import {
   nextManualValue,
   roundValue,
   sampleAmbient,
+  formatDuration,
   sampleSource,
   seedOf,
   sourceInState,
@@ -57,6 +58,12 @@ describe("sampleAmbient", () => {
     expect(sampleAmbient(wave as never, 0, 0)).toBeCloseTo(0);
     expect(sampleAmbient(wave as never, 0, 500)).toBeCloseTo(10);
     expect(sampleAmbient(wave as never, 0, 1000)).toBeCloseTo(0);
+  });
+});
+
+describe("formatDuration", () => {
+  it("rounds a part second up, so 00:00 means it is over", () => {
+    expect([0, 0.2, 59, 60, 272, 3600, 3872].map(formatDuration)).toEqual(["00:00", "00:01", "00:59", "01:00", "04:32", "1:00:00", "1:04:32"]);
   });
 });
 

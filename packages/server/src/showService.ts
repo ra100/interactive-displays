@@ -6,7 +6,9 @@ import {
   catalog,
   type DecorCatalog,
   type DisplayDef,
+  type CountdownCommand,
   findSignal,
+  isCountdown,
   findState,
   isSettable,
   lintScreen,
@@ -88,7 +90,10 @@ export type ShowEvent =
   // Another show took over; everything about the old one is gone.
   | { type: "switched"; showId: string }
   // A cue ran, or the running order went back to the top.
-  | { type: "cue"; cueId: string | null }
+  // `timed` when it ran by itself, after the cue before it or at the end of a countdown.
+  | { type: "cue"; cueId: string | null; timed?: true }
+  // A countdown was started, held or reset.
+  | { type: "countdown"; signalId: string }
   // Shared signal values changed; only the changed ones.
   | { type: "signals"; values: SignalValues }
   | { type: "video"; displayId: string; target: string; command: VideoCommand }
@@ -187,7 +192,7 @@ export const createShowService = ({
 
   const persistRuntime = async (current: LoadedShow) => {
     const { cue: _cue, ...rest } = current.runtime;
-    current.runtime = { ...rest, state, signals: signals.saved(current.show), ...(lastCue ? { cue: lastCue } : {}) };
+    current.runtime = { ...rest, state, signals: signals.saved(current.show, Date.now()), ...(lastCue ? { cue: lastCue } : {}) };
     await saveRuntime(dataDir, current.show.id, current.runtime);
   };
 
@@ -289,7 +294,27 @@ export const createShowService = ({
     return { ok: true, value: next ?? signals.current(signal) };
   };
 
-  const runCue = async (cueId: string): Promise<CommandResult<{ cue: string; skipped: string[] }>> => {
+  const commandCountdown = (signalId: string, command: CountdownCommand): CommandResult<number> => {
+    if (!loaded) return NO_SHOW;
+    const signal = findSignal(loaded.show, signalId);
+    if (!signal) return { ok: false, status: 404, message: `The show has no signal "${signalId}"` };
+    if (!isCountdown(signal)) return { ok: false, status: 409, message: `Signal "${signalId}" is not a shared countdown` };
+    const left = signals.command(signal, command, Date.now());
+    emit({ type: "signals", values: { [signal.id]: left } });
+    emit({ type: "countdown", signalId });
+    persistRuntimeSoon(loaded);
+    return { ok: true, value: left };
+  };
+
+  // A countdown reached zero: its cue runs, unless the crew has blacked the displays out in the meantime.
+  const finishCountdown = async (current: LoadedShow, signal: SignalDef): Promise<void> => {
+    const cueId = signal.source.kind === "countdown" ? signal.source.atZero : undefined;
+    if (!cueId || current !== loaded || findState(current.show, state)?.effect === "blackout") return;
+    const ran = await runCue(cueId, true);
+    if (!ran.ok) log.warn({ signal: signal.id, cue: cueId }, ran.message);
+  };
+
+  const runCue = async (cueId: string, timed = false): Promise<CommandResult<{ cue: string; skipped: string[] }>> => {
     if (!loaded) return NO_SHOW;
     const current = loaded;
     const cue = current.show.cues.find((each) => each.id === cueId);
@@ -318,6 +343,9 @@ export const createShowService = ({
     for (const [signalId, value] of Object.entries(cue.signals ?? {})) {
       if (!setSignal(signalId, { value }).ok) skipped.push(`signal "${signalId}"`);
     }
+    for (const [signalId, command] of Object.entries(cue.countdowns ?? {})) {
+      if (!commandCountdown(signalId, command).ok) skipped.push(`countdown "${signalId}"`);
+    }
     if (cue.state && !(await setState(cue.state)).ok) skipped.push(`state "${cue.state}"`);
     for (const { display, target, command } of cue.videos ?? []) {
       if (!videoIds(screenFor(current, display).screen).includes(target)) {
@@ -330,7 +358,7 @@ export const createShowService = ({
     lastCue = cue.id;
     await persistRuntime(current);
     if (cue.follow !== undefined && nextCue(current.show, cue.id)) followAfter(cue.follow);
-    emit({ type: "cue", cueId: cue.id });
+    emit({ type: "cue", cueId: cue.id, ...(timed ? { timed } : {}) });
     return { ok: true, value: { cue: cue.id, skipped } };
   };
 
@@ -343,7 +371,7 @@ export const createShowService = ({
         if (!loaded || following?.timer !== timer) return;
         following = undefined;
         const next = nextCue(loaded.show, lastCue);
-        if (next) await runCue(next.id);
+        if (next) await runCue(next.id, true);
         else emit({ type: "cue", cueId: lastCue });
       }).catch((error: unknown) => log.warn({ err: error }, "A timed cue failed"));
     }, delay);
@@ -397,6 +425,8 @@ export const createShowService = ({
         return global && (await stateFromDisplay(action.state)).ok;
       case "cue":
         return global && (await serialize(() => runCue(action.cue))).ok;
+      case "countdown":
+        return global && commandCountdown(action.signal, action.command).ok;
       case "setSignal": {
         if (!global) return false;
         // A fixed value or delta from the action, or else the control's own value.
@@ -850,6 +880,10 @@ export const createShowService = ({
             const signal = findSignal(show, id);
             return signal && isSettable(signal) ? [] : [{ path: `${index}.signals.${id}`, message: `"${id}" is not a shared manual signal` }];
           }),
+          ...Object.keys(cue.countdowns ?? {}).flatMap((id) => {
+            const signal = findSignal(show, id);
+            return signal && isCountdown(signal) ? [] : [{ path: `${index}.countdowns.${id}`, message: `"${id}" is not a shared countdown` }];
+          }),
           ...Object.entries(cue.screens ?? {}).flatMap(([display, screen]) =>
             screen && !loaded?.screens.has(screen) ? [{ path: `${index}.screens.${display}`, message: `Screen "${screen}" does not exist` }] : [],
           ),
@@ -896,12 +930,15 @@ export const createShowService = ({
         return runCue(cue.id);
       }),
 
-    // Back to the top of the running order; nothing on the displays changes, and delayed actions are dropped.
+    // Back to the top of the running order; nothing on the displays changes, and delayed actions are dropped, and
+    // running countdowns go back to their top.
     resetCues: (): Promise<CommandResult<null>> =>
       serialize(async () => {
         if (!loaded) return NO_SHOW;
         cancelScheduled();
         cancelFollow();
+        // A countdown left running could still run its cue in the middle of the next take.
+        for (const id of signals.running()) commandCountdown(id, "reset");
         lastCue = null;
         await persistRuntime(loaded);
         emit({ type: "cue", cueId: null });
@@ -932,6 +969,12 @@ export const createShowService = ({
     // Sets a shared manual signal to a value or moves it by a delta, within its range and step.
     setSignal,
 
+    // Starts, holds, resets or restarts a countdown; answers the seconds it shows.
+    commandCountdown,
+
+    // Ids of the countdowns that are running.
+    countdowns: (): string[] => signals.running(),
+
     // Current values of every server-owned signal.
     signalValues: (now: number = Date.now()): SignalValues => (loaded ? signals.values(loaded.show, state, now) : {}),
 
@@ -939,7 +982,15 @@ export const createShowService = ({
     tickSignals: (now: number = Date.now()): void => {
       if (!loaded) return;
       const changed = signals.tick(loaded.show, state, now);
-      if (Object.keys(changed).length > 0) emit({ type: "signals", values: changed });
+      const counted = signals.count(loaded.show, now);
+      const values = { ...changed, ...counted.changed };
+      if (Object.keys(values).length > 0) emit({ type: "signals", values });
+      const current = loaded;
+      for (const signal of counted.finished) {
+        emit({ type: "countdown", signalId: signal.id });
+        persistRuntimeSoon(current);
+        serialize(() => finishCountdown(current, signal)).catch((error: unknown) => log.warn({ err: error }, "A countdown's cue failed"));
+      }
     },
 
     // An actor used a control on a display. Runs the actions that are the server's: navigation for that display

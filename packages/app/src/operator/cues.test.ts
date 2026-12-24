@@ -27,6 +27,17 @@ describe("cues", () => {
     });
   });
 
+  it("starts the countdowns that are running again from the top", () => {
+    const show = ShowSchema.parse({
+      ...sampleOverview().show,
+      signals: ["destruct", "docking"].map((id) => ({ id, label: id, scope: "shared", source: { kind: "countdown", seconds: 60 } })),
+    });
+    const cue = cueFromNow(sampleOverview({ show, countdowns: ["destruct"] }), { destruct: 42, docking: 60 }, "Armed");
+    expect(cue).toMatchObject({ countdowns: { destruct: "restart" } });
+    expect(cue.signals).toBeUndefined();
+    expect(cueSummary(cue, sampleOverview())).toContain("1 countdown");
+  });
+
   it("moves a cue up or down and leaves the ends alone", () => {
     const cues = CueListSchema.parse(["a", "b", "c"].map((id) => ({ id, label: id, state: "normal" })));
     expect(moveCue(cues, "b", -1).map((cue) => cue.id)).toEqual(["b", "a", "c"]);

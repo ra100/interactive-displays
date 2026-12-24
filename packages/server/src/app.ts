@@ -1,12 +1,13 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import fastifyStatic from "@fastify/static";
-import { AssetNameSchema, PROTOCOL_VERSION } from "@interactive-displays/core";
+import { type Actor, AssetNameSchema, PROTOCOL_VERSION } from "@interactive-displays/core";
 import { decorCatalog } from "@interactive-displays/themes/manifest";
 import Fastify, { type FastifyInstance } from "fastify";
 import { Server } from "socket.io";
 import { z } from "zod";
 import type { Config } from "./config.ts";
+import { asActor, withActivity } from "./activity.ts";
 import { createAssistant } from "./assistant.ts";
 import { createGeneration } from "./generation.ts";
 import { registerApi } from "./http/api.ts";
@@ -20,6 +21,12 @@ const SIGNAL_TICK_MS = 250;
 
 const MediaParams = z.object({ name: AssetNameSchema });
 
+// The tools name themselves in a header; it only labels the change log, so nothing depends on it being true.
+const actorOf = (url: string, client: unknown): Actor => {
+  if (url.startsWith("/mcp")) return { kind: "ai" };
+  return { kind: client === "operator" || client === "editor" ? client : "api" };
+};
+
 const hasFileExtension = (url: string): boolean => path.extname(url.split("?")[0] ?? "") !== "";
 
 // One process, one port: health check, REST API, Socket.io and the built app.
@@ -28,7 +35,13 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
 
   await ensureSeeded(config.dataDir, SEED_DIR, app.log);
   const loaded = await loadActiveShow(config.dataDir, decorCatalog, app.log);
-  const service = createShowService({ dataDir: config.dataDir, decor: decorCatalog, log: app.log, loaded });
+  const service = withActivity(createShowService({ dataDir: config.dataDir, decor: decorCatalog, log: app.log, loaded }), {
+    dataDir: config.dataDir,
+    log: app.log,
+  });
+
+  // Whoever sent a request is who its changes are logged as. After parsing: reading a body can lose the context.
+  app.addHook("preHandler", (request, _reply, done) => asActor(actorOf(request.url, request.headers["x-client"]), done));
 
   const io: RealtimeServer = new Server(app.server, { serveClient: false });
   attachRealtime(io, service, { editorToken: config.editorToken });

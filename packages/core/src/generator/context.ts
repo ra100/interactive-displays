@@ -76,6 +76,7 @@ export const usableActions = (actions: readonly Action[] | undefined, show: Show
         return (show.screens ?? []).includes(action.screen);
       case "video":
       case "cue":
+      case "countdown":
         return false;
       default:
         return true;

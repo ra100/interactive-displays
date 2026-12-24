@@ -1,4 +1,4 @@
-import { isSettable, isTicking, type SignalDef, type SignalValue } from "@interactive-displays/core";
+import { type CountdownCommand, formatDuration, isCountdown, isSettable, isTicking, type SignalDef, type SignalValue } from "@interactive-displays/core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type SignalStore, useSignalValues } from "../runtime/live.ts";
 
@@ -118,27 +118,70 @@ const ManualSignal = ({
   );
 };
 
+// A countdown the crew runs: the time left, start or hold, and back to the top.
+const CountdownControl = ({
+  signal,
+  value,
+  running,
+  onCommand,
+}: {
+  signal: SignalDef;
+  value: SignalValue | undefined;
+  running: boolean;
+  onCommand: (command: CountdownCommand) => void;
+}) => (
+  <li className="signal-control" aria-label={signal.label}>
+    <div className="signal-control__head">
+      <span className="signal-control__label">{signal.label}</span>
+      <output className="signal-control__value">{typeof value === "number" ? formatDuration(value) : "—"}</output>
+    </div>
+    <div className="signal-control__countdown">
+      <button type="button" className={running ? "tool-button" : "tool-button tool-button--primary"} onClick={() => onCommand(running ? "hold" : "start")}>
+        {running ? "Hold" : "Start"}
+      </button>
+      <button type="button" className="tool-button" onClick={() => onCommand("reset")}>
+        Reset
+      </button>
+    </div>
+  </li>
+);
+
 // The show's shared signals: sliders for the ones the crew sets, live readings for the ones that move by
 // themselves. Ambient signals are left out: every display works those out alone.
 export const SignalControls = ({
   signals,
   store,
+  countdowns,
   onSet,
+  onCountdown,
 }: {
   signals: readonly SignalDef[];
   store: SignalStore;
+  // Ids of the countdowns that are running.
+  countdowns: readonly string[];
+  onCountdown: (signalId: string, command: CountdownCommand) => void;
   onSet: (signalId: string, change: { value: number } | { delta: number }) => void;
 }) => {
   const values = useSignalValues(store);
   const settable = signals.filter(isSettable);
   const ticking = signals.filter(isTicking);
+  const timers = signals.filter(isCountdown);
 
-  if (settable.length === 0 && ticking.length === 0) {
+  if (settable.length === 0 && timers.length === 0 && ticking.length === 0) {
     return <p className="operator__hint">This show has no shared values. Add them in the editor's signals list.</p>;
   }
 
   return (
     <ul className="signal-list">
+      {timers.map((signal) => (
+        <CountdownControl
+          key={signal.id}
+          signal={signal}
+          value={values[signal.id]}
+          running={countdowns.includes(signal.id)}
+          onCommand={(command) => onCountdown(signal.id, command)}
+        />
+      ))}
       {settable.map((signal) => (
         <ManualSignal
           key={signal.id}

@@ -113,6 +113,8 @@ export interface ShowOverview {
   cue: string | null;
   // The next cue runs by itself at `at` (server clock, ms), `inMs` from when this was sent; null while GO decides.
   follow: { at: number; inMs: number } | null;
+  // Ids of the countdown signals running now.
+  countdowns: string[];
   signals: SignalValues;
   screens: ScreenSummary[];
   displays: DisplayStatus[];

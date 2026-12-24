@@ -3,6 +3,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import {
   ARCHETYPES,
   catalog,
+  CountdownCommandSchema,
   IdSchema,
   OpListSchema,
   outlineScreen,
@@ -374,7 +375,7 @@ export const createMcpServer = ({ service, generation, connected }: McpDeps): Mc
     {
       title: "Write the running order",
       description:
-        "Replaces the show's cues, first to last. Each cue has an id and label and changes at least one of: state, signals (shared manual ones, id -> value), screens (displayId -> screen id, or null for the default) and videos ({display, target, command}). A cue with follow (seconds) runs the next one by itself after that long. Nothing goes on air until a cue runs.",
+        "Replaces the show's cues, first to last. Each cue has an id and label and changes at least one of: state, signals (shared manual ones, id -> value), countdowns (id -> start, hold, reset or restart), screens (displayId -> screen id, or null for the default) and videos ({display, target, command}). A cue with follow (seconds) runs the next one by itself after that long. Nothing goes on air until a cue runs.",
       inputSchema: { cues: CueListSchema },
       annotations: WRITE,
     },
@@ -431,6 +432,19 @@ export const createMcpServer = ({ service, generation, connected }: McpDeps): Mc
         const change = value === undefined ? { delta: delta ?? 0 } : { value };
         return result(service.setSignal(signal, change), (current) => ({ signal, value: current }));
       }),
+  );
+
+  server.registerTool(
+    "countdown_command",
+    {
+      title: "Run a countdown",
+      description:
+        'Starts (or resumes), holds, resets or restarts a shared countdown signal. At zero it runs the cue its atZero names. Needs "AI may run the show".',
+      inputSchema: { signal: SignalIdSchema, command: CountdownCommandSchema },
+      annotations: LIVE,
+    },
+    ({ signal, command }) =>
+      gated("aiLiveControl", () => result(service.commandCountdown(signal, command), (seconds) => ({ signal, seconds }))),
   );
 
   server.registerTool(

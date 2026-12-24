@@ -211,6 +211,7 @@ const Library = ({ overview, connection }: Tools) => {
       {editingSignals ? (
         <SignalsDialog
           signals={overview.show.signals}
+          cues={overview.show.cues}
           onSave={async (signals) => {
             const result = await api("PUT", "/api/show/signals", { signals });
             if (result.ok) toast.show("Saved signals");

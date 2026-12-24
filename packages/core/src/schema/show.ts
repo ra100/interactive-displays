@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { VideoCommandSchema } from "./action.ts";
 import { IdSchema } from "./ids.ts";
-import { type SignalDef, SignalDefSchema, SignalIdSchema } from "./signal.ts";
+import { CountdownCommandSchema, type SignalDef, SignalDefSchema, SignalIdSchema } from "./signal.ts";
 
 // What a state looks like is up to the theme; the show only names the effect.
 export const EFFECTS = ["none", "warning", "alert", "damaged", "blackout"] as const;
@@ -90,6 +90,8 @@ export const CueSchema = z
     state: IdSchema.optional(),
     // Shared manual signals set to these values.
     signals: z.record(SignalIdSchema, z.number().finite()).optional(),
+    // Countdown signals told to start, hold, reset or restart.
+    countdowns: z.record(SignalIdSchema, CountdownCommandSchema).optional(),
     // displayId -> the screen it shows from now on; null goes back to the show's default screen.
     screens: z.record(IdSchema, IdSchema.nullable()).optional(),
     // Video commands for a video widget on a display.
@@ -104,9 +106,10 @@ export const CueSchema = z
     (cue) =>
       cue.state !== undefined ||
       Object.keys(cue.signals ?? {}).length > 0 ||
+      Object.keys(cue.countdowns ?? {}).length > 0 ||
       Object.keys(cue.screens ?? {}).length > 0 ||
       (cue.videos?.length ?? 0) > 0,
-    "A cue must change something: a state, signals, screens or videos",
+    "A cue must change something: a state, signals, countdowns, screens or videos",
   );
 
 export const CueListSchema = z.array(CueSchema).max(200).refine(uniqueIds, "Cue ids must be unique");

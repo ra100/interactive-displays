@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IdSchema } from "./ids.ts";
 
 // Signals are the live values on a screen: a warp core output that wanders, a shield level the operator sets,
 // the ship's clock. Ids may be dotted to group them ("warp.output").
@@ -50,12 +51,27 @@ export const ManualSourceSchema = z
   })
   .refine(ordered, BELOW);
 
+// What can be told to a countdown. start carries on from where it was held (or from the top once it has run out),
+// restart always runs from the top, reset goes back to the top and waits.
+export const COUNTDOWN_COMMANDS = ["start", "hold", "reset", "restart"] as const;
+
+export const CountdownCommandSchema = z.enum(COUNTDOWN_COMMANDS);
+
+// Seconds left, counting down to zero on the server's clock; it waits at the top until someone starts it.
+export const CountdownSourceSchema = z.object({
+  kind: z.literal("countdown"),
+  seconds: z.number().int().min(1).max(86_400).default(60),
+  // The cue that runs when it reaches zero.
+  atZero: IdSchema.optional(),
+});
+
 export const SourceSchema = z.discriminatedUnion("kind", [
   StaticSourceSchema,
   WalkSourceSchema,
   WaveSourceSchema,
   ClockSourceSchema,
   ManualSourceSchema,
+  CountdownSourceSchema,
 ]);
 
 // Sources that animate by themselves and can run anywhere from a seed: inline "ambient" bindings use these.
@@ -96,6 +112,7 @@ export const BindingSchema = z.union([
 
 export const BindingsSchema = z.record(z.string().min(1).max(64), BindingSchema);
 
+export type CountdownCommand = z.infer<typeof CountdownCommandSchema>;
 export type SignalValue = z.infer<typeof SignalValueSchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type SourceInput = z.input<typeof SourceSchema>;

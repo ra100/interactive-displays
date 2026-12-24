@@ -197,6 +197,7 @@ describe("lintScreen", () => {
 
     it("flags controls that try to set a signal nobody can set", () => {
       expect(rules(control(undefined, [{ do: "setSignal", signal: "warp" }]), { show })).toEqual(["signal-not-settable"]);
+      expect(rules(control(undefined, [{ do: "countdown", signal: "warp", command: "start" }]), { show })).toEqual(["signal-not-countdown"]);
     });
   });
 });

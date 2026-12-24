@@ -1,5 +1,6 @@
 import {
   CLOCK_FORMATS,
+  type Cue,
   type SignalDef,
   SignalListSchema,
   type Source,
@@ -17,6 +18,7 @@ const SOURCE_LABELS: Record<Source["kind"], string> = {
   wave: "Swings back and forth",
   static: "Fixed",
   clock: "Clock",
+  countdown: "Counts down",
 };
 
 // A new source of another kind keeps the range of the old one where both have one.
@@ -33,6 +35,8 @@ const sourceOfKind = (kind: Source["kind"], from: Source): Source => {
       return { kind, value: 0 };
     case "clock":
       return { kind, format: "time" };
+    case "countdown":
+      return { kind, seconds: 60 };
   }
 };
 
@@ -104,7 +108,10 @@ const StaticValue = ({ value, onCommit }: { value: number | string; onCommit: (v
 
 const between = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 
-const SourceFields = ({ source, onChange }: { source: Source; onChange: (source: Source) => void }) => {
+// Only the server can hold a value the crew runs.
+const serverOnly = (kind: Source["kind"]): boolean => kind === "manual" || kind === "countdown";
+
+const SourceFields = ({ source, cues, onChange }: { source: Source; cues: readonly Cue[]; onChange: (source: Source) => void }) => {
   switch (source.kind) {
     case "manual":
       return (
@@ -145,6 +152,36 @@ const SourceFields = ({ source, onChange }: { source: Source; onChange: (source:
       );
     case "static":
       return <StaticValue value={source.value} onCommit={(value) => onChange({ ...source, value })} />;
+    case "countdown":
+      return (
+        <>
+          <NumberField
+            label="Seconds"
+            value={source.seconds}
+            step={1}
+            onCommit={(seconds) => onChange({ ...source, seconds: between(Math.round(seconds), 1, 86_400) })}
+          />
+          <label className="tool-field">
+            <span className="tool-label">At zero</span>
+            <select
+              className="tool-select"
+              value={source.atZero ?? ""}
+              onChange={(event) => {
+                const { atZero: _atZero, ...rest } = source;
+                onChange(event.target.value ? { ...rest, atZero: event.target.value } : rest);
+              }}
+            >
+              <option value="">Just stop</option>
+              {source.atZero && !cues.some((cue) => cue.id === source.atZero) ? <option value={source.atZero}>{source.atZero} (missing)</option> : null}
+              {cues.map((cue) => (
+                <option key={cue.id} value={cue.id}>
+                  Run cue: {cue.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      );
     case "clock":
       return (
         <label className="tool-field">
@@ -165,7 +202,7 @@ const SourceFields = ({ source, onChange }: { source: Source; onChange: (source:
   }
 };
 
-const SignalForm = ({ signal, onChange }: { signal: SignalDef; onChange: (signal: SignalDef) => void }) => {
+const SignalForm = ({ signal, cues, onChange }: { signal: SignalDef; cues: readonly Cue[]; onChange: (signal: SignalDef) => void }) => {
   const overridden = Object.keys(signal.byState ?? {});
   return (
     <div className="signal-form">
@@ -217,12 +254,12 @@ const SignalForm = ({ signal, onChange }: { signal: SignalDef; onChange: (signal
             type="radio"
             name={`scope-${signal.id}`}
             checked={signal.scope === "ambient"}
-            disabled={signal.source.kind === "manual"}
+            disabled={serverOnly(signal.source.kind)}
             onChange={() => onChange({ ...signal, scope: "ambient" })}
           />
           Its own value (no network)
         </label>
-        {signal.source.kind === "manual" ? <p className="tool-field__hint">A value the operator sets is always shared.</p> : null}
+        {serverOnly(signal.source.kind) ? <p className="tool-field__hint">A value the operator runs is always shared.</p> : null}
       </fieldset>
       <div className="signal-form__row">
         <label className="tool-field">
@@ -232,8 +269,7 @@ const SignalForm = ({ signal, onChange }: { signal: SignalDef; onChange: (signal
             value={signal.source.kind}
             onChange={(event) => {
               const kind = event.target.value as Source["kind"];
-              // Only the server can hold a value the operator sets.
-              onChange({ ...signal, source: sourceOfKind(kind, signal.source), ...(kind === "manual" ? { scope: "shared" } : {}) });
+              onChange({ ...signal, source: sourceOfKind(kind, signal.source), ...(serverOnly(kind) ? { scope: "shared" } : {}) });
             }}
           >
             {(Object.keys(SOURCE_LABELS) as Source["kind"][]).map((kind) => (
@@ -243,7 +279,7 @@ const SignalForm = ({ signal, onChange }: { signal: SignalDef; onChange: (signal
             ))}
           </select>
         </label>
-        <SourceFields source={signal.source} onChange={(source) => onChange({ ...signal, source })} />
+        <SourceFields cues={cues} source={signal.source} onChange={(source) => onChange({ ...signal, source })} />
       </div>
       {overridden.length > 0 ? (
         <p className="tool-field__hint">Changes per state ({overridden.join(", ")}) are kept as they are.</p>
@@ -268,10 +304,13 @@ const problemOf = (signals: SignalDef[]): string | undefined => {
 // The show's live values: what each one is, where it comes from, and whether every display shares it.
 export const SignalsDialog = ({
   signals: initial,
+  cues,
   onSave,
   onClose,
 }: {
   signals: SignalDef[];
+  // For what a countdown does at zero.
+  cues: readonly Cue[];
   onSave: (signals: SignalDef[]) => Promise<ApiResult<unknown>>;
   onClose: () => void;
 }) => {
@@ -328,7 +367,7 @@ export const SignalsDialog = ({
         </div>
         {current ? (
           <div className="signals__edit">
-            <SignalForm signal={current} onChange={(next) => setSignals(signals.map((each, index) => (index === selected ? next : each)))} />
+            <SignalForm cues={cues} signal={current} onChange={(next) => setSignals(signals.map((each, index) => (index === selected ? next : each)))} />
             <button
               type="button"
               className="tool-button tool-button--small tool-button--quiet"

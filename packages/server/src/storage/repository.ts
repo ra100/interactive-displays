@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import { cp, mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import {
+  type ActivityEntry,
+  ActivitySchema,
   type AssetInfo,
   type ContentOverlay,
   ContentOverlaySchema,
@@ -30,6 +32,7 @@ type Log = Pick<FastifyBaseLogger, "info" | "warn" | "error">;
  *   settings.json                                { schemaVersion, activeShow }
  *   shows/<showId>/show.json                     theme, states, displays, settings
  *   shows/<showId>/runtime.json                  current state, displays seen, manual signal values
+ *   shows/<showId>/activity.json                 what changed, when and from where; the last 500
  *   shows/<showId>/screens/<screenId>.json       the draft
  *   shows/<showId>/screens/.history/<screenId>/<revision>.json
  *   shows/<showId>/screens/.trash/<screenId>-<time>.json
@@ -59,10 +62,15 @@ export type Runtime = z.infer<typeof RuntimeSchema>;
 
 export const HISTORY_LIMIT = 50;
 
+// Entries the change log keeps.
+export const ACTIVITY_LIMIT = 500;
+
 export interface LoadedShow {
   show: Show;
   // The show's additions to content packs, by pack id.
   content: Map<string, ContentOverlay>;
+  // The change log, oldest first.
+  activity: ActivityEntry[];
   // Drafts, which the editor changes.
   screens: Map<string, Screen>;
   // Published copies, which displays show.
@@ -176,6 +184,19 @@ const loadRuntime = async (file: string, log: Log): Promise<Runtime> => {
   }
 };
 
+const loadActivity = async (file: string, log: Log): Promise<ActivityEntry[]> => {
+  if (!(await exists(file))) return [];
+  try {
+    return ActivitySchema.parse(await readJson(file)).entries.slice(-ACTIVITY_LIMIT);
+  } catch (error) {
+    log.warn({ file, err: error }, "Starting a new change log; the old one cannot be read");
+    return [];
+  }
+};
+
+export const saveActivity = (dataDir: string, showId: string, entries: readonly ActivityEntry[]): Promise<void> =>
+  writeJsonAtomic(path.join(showDir(dataDir, showId), "activity.json"), { schemaVersion: 1, entries });
+
 // Reads a whole show. Returns null, with the reason logged, when its show.json is missing or not usable.
 export const loadShow = async (dataDir: string, showId: string, decor: DecorCatalog, log: Log): Promise<LoadedShow | null> => {
   try {
@@ -187,7 +208,8 @@ export const loadShow = async (dataDir: string, showId: string, decor: DecorCata
     const published = await loadPublished(dataDir, showId, screens, decor, log);
     const runtime = await loadRuntime(path.join(dir, "runtime.json"), log);
     const content = await loadContent(dataDir, showId, log);
-    return { show, screens, published, runtime, content };
+    const activity = await loadActivity(path.join(dir, "activity.json"), log);
+    return { show, screens, published, runtime, content, activity };
   } catch (error) {
     log.error({ err: error, show: showId }, "Could not load the show");
     return null;
@@ -256,12 +278,12 @@ export const addShow = async <T>(dataDir: string, build: (dir: string, place: (s
   }
 };
 
-// Everything a show is, without its runtime state and trash.
+// Everything a show is, without its runtime state, change log and trash.
 export const copyShowFiles = async (dataDir: string, showId: string, dir: string): Promise<void> => {
   const from = showDir(dataDir, showId);
   await cp(from, dir, {
     recursive: true,
-    filter: (source) => !["runtime.json", path.join("screens", ".trash")].includes(path.relative(from, source)) && !source.endsWith(".tmp"),
+    filter: (source) => !["runtime.json", "activity.json", path.join("screens", ".trash")].includes(path.relative(from, source)) && !source.endsWith(".tmp"),
   });
 };
 
