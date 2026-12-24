@@ -12,6 +12,7 @@ import { createAssistant } from "./assistant.ts";
 import { createGeneration } from "./generation.ts";
 import { registerApi } from "./http/api.ts";
 import { registerMcp } from "./mcp/route.ts";
+import { createPictures } from "./pictures.ts";
 import { SEED_DIR } from "./paths.ts";
 import { attachRealtime, connectedDisplayIds, countDisplays, type RealtimeServer } from "./realtime.ts";
 import { createShowService } from "./showService.ts";
@@ -50,11 +51,14 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
   const signalClock = setInterval(() => service.tickSignals(), SIGNAL_TICK_MS);
   signalClock.unref();
 
+  const pictures = createPictures({ service, address: () => app.server.address(), executable: config.chromium, log: app.log });
+
   // Long-lived sockets would otherwise keep the HTTP server from closing. Closing the transports
   // (rather than disconnecting sockets) tells displays to reconnect on their own once we are back.
   app.addHook("preClose", async () => {
     clearInterval(signalClock);
     io.engine.close();
+    await pictures.close();
     await service.flush();
   });
 
@@ -67,9 +71,9 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
   }));
 
   const generation = createGeneration({ service, dataDir: config.dataDir, log: app.log });
-  const assistant = config.ai ? createAssistant({ service, ...config.ai, log: app.log }) : undefined;
+  const assistant = config.ai ? createAssistant({ service, pictures, ...config.ai, log: app.log }) : undefined;
   registerApi(app, service, generation, io, { editorToken: config.editorToken, publicUrl: config.publicUrl, assistant });
-  registerMcp(app, { service, generation, connected: () => connectedDisplayIds(io) }, { editorToken: config.editorToken });
+  registerMcp(app, { service, generation, pictures, connected: () => connectedDisplayIds(io) }, { editorToken: config.editorToken });
 
   // Show assets. Uploads can be SVG, so the files are sandboxed: opened directly they cannot run scripts.
   // The folder is looked up per request because the active show can change.

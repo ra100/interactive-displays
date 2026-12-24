@@ -292,6 +292,9 @@ importers:
       fastify:
         specifier: ^5.12.7
         version: 5.12.7
+      playwright-core:
+        specifier: ^1.64.1
+        version: 1.64.1
       socket.io:
         specifier: ^4.8.4
         version: 4.8.4

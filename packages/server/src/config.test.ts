@@ -29,6 +29,11 @@ describe("loadConfig", () => {
     expect(config.publicUrl).toBeUndefined();
   });
 
+  it("reads where the browser is", () => {
+    expect(loadConfig({ CHROMIUM_PATH: "/opt/chrome" }).chromium).toBe("/opt/chrome");
+    expect(loadConfig({ CHROMIUM_PATH: "" }).chromium).toBeUndefined();
+  });
+
   it("rejects a short editor token and a malformed public URL", () => {
     expect(() => loadConfig({ EDITOR_TOKEN: "short" })).toThrow(/EDITOR_TOKEN/);
     expect(() => loadConfig({ PUBLIC_URL: "not a url" })).toThrow(/PUBLIC_URL/);

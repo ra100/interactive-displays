@@ -1,5 +1,6 @@
-import type { Screen } from "@interactive-displays/core";
+import { type Screen, ScreenSchema } from "@interactive-displays/core";
 import { afterEach, describe, expect, it } from "vitest";
+import { workingCopyTools } from "./assistant.ts";
 import { createTestServer } from "./testing/testServer.ts";
 
 const server = createTestServer();
@@ -34,6 +35,28 @@ interface Proposal {
 }
 
 describe("Fill with AI", () => {
+  it("lets the model see its unsaved changes, when the server can draw them", async () => {
+    const start = ScreenSchema.parse({
+      schemaVersion: 2,
+      id: "bay",
+      name: "Bay",
+      root: { id: "root", type: "container", layout: { kind: "stack", direction: "column" }, children: [{ node: { id: "title", type: "widget", kind: "title", props: { text: "BAY" } } }] },
+    });
+    const drawn: string[] = [];
+    const { tools } = workingCopyTools(start, () => [], async (screen) => {
+      drawn.push(JSON.stringify(screen.root));
+      return { ok: true, value: { png: Buffer.from("png"), state: "normal" } };
+    });
+    const run = (name: string, input: unknown) => {
+      const tool = tools.find((each) => each.name === name) as { run: (input: unknown) => unknown } | undefined;
+      return tool?.run(input);
+    };
+    await run("apply_ops", { ops: [{ op: "update", id: "title", props: { text: "TORPEDO BAY" } }] });
+    expect(await run("see", {})).toEqual([{ type: "image", source: { type: "base64", media_type: "image/png", data: Buffer.from("png").toString("base64") } }]);
+    expect(drawn[0]).toContain("TORPEDO BAY");
+    expect(workingCopyTools(start, () => []).tools.map((tool) => tool.name)).not.toContain("see");
+  });
+
   it("is off without an API key", async () => {
     await server.setup();
     await server.start();

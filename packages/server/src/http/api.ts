@@ -61,7 +61,7 @@ const SignalValueBody = z
   .refine((body) => (body.value === undefined) !== (body.delta === undefined), "Send either value or delta");
 const CountdownBody = z.object({ command: CountdownCommandSchema }).strict();
 const VideoBody = z.object({ target: IdSchema, command: VideoCommandSchema }).strict();
-const NewShowBody = z.object({ name: z.string().trim().min(1).max(120), copyOf: IdSchema.optional() }).strict();
+export const NewShowBody = z.object({ name: z.string().trim().min(1).max(120), copyOf: IdSchema.optional() }).strict();
 const PreviewBody = z.object({ screen: IdSchema }).strict();
 const DisplayBody = z
   .object({
