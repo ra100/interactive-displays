@@ -63,3 +63,18 @@ jobs:
           docker restart displays
           wait_healthy
           test "$(docker logs displays 2>&1 | grep -c 'Seeded data directory')" = "1"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: full
+          load: true
+          tags: interactive-displays:ci-full
+          cache-from: type=gha
+      - name: Smoke test (the image with a browser draws a screen)
+        run: |
+          docker run -d --name displays-full -p 3020:3010 interactive-displays:ci-full
+          for _ in $(seq 1 30); do curl -fs localhost:3020/health && break; sleep 1; done
+          curl -fs localhost:3020/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"render_preview","arguments":{"id":"bridge"}}}' > drawn.json
+          jq -e '.result.content[0].mimeType == "image/png" and (.result.content[0].data | length > 20000)' drawn.json \
+            || { head -c 600 drawn.json; docker logs displays-full; exit 1; }

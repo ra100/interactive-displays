@@ -38,7 +38,7 @@ COPY packages/server/src packages/server/src
 COPY packages/server/seed packages/server/seed
 COPY --from=build /repo/packages/app/dist packages/app/dist
 
-FROM ${NODE_IMAGE}
+FROM ${NODE_IMAGE} AS server
 ENV NODE_ENV=production \
     PORT=3010 \
     HOST=0.0.0.0 \
@@ -54,3 +54,15 @@ EXPOSE 3010
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3010) + '/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 CMD ["node", "packages/server/src/index.ts"]
+
+# With a browser, so AI can look at the screens it edits (docker build --target full). Several times the size.
+FROM server AS full
+USER root
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends chromium fonts-liberation \
+  && rm -rf /var/lib/apt/lists/*
+ENV CHROMIUM_PATH=/usr/bin/chromium
+USER node
+
+# The last stage is what a plain `docker build .` gives.
+FROM server AS standard

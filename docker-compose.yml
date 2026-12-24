@@ -3,7 +3,10 @@
 services:
   displays:
     image: ghcr.io/ra100/interactive-displays:latest
-    build: .
+    build:
+      context: .
+      target: ${DISPLAYS_TARGET:-standard}  # full adds a browser, so AI can look at the screens it edits
+    init: true
     ports:
       - "3010:3010"
     volumes:
