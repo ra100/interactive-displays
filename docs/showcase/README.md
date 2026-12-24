@@ -38,6 +38,23 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## Countdowns and the change log
+
+A show can now hold **countdowns**: an auto-destruct, a docking window, a launch. Every display shows the same
+second, the last ten pulse, and zero can run a cue by itself. The operator, a button on a panel, a cue or AI can
+start, hold and reset one. `SHOWCASE=countdown pnpm test:e2e countdown` captures these.
+
+| On a panel, armed from its own button | On the operator console |
+|---|---|
+| ![Main engineering with nine seconds on the auto-destruct](countdown/2-display.png) | ![The operator console with Hold and Reset for the countdown](countdown/3-operator.png) |
+
+![Setting up a countdown that runs the Hull breach cue at zero](countdown/1-signal.png)
+
+**What changed** on the operator console lists every change to the show, newest first, and whether it came from the
+operator, the editor, AI, a script, a timer or a display.
+
+![The change log after the auto-destruct ran out](countdown/4-changes.png)
+
 ## Several shows, show files and timed cues
 
 One server now holds several shows. **Shows** in the screen library lists them, starts a new one, copies one, and

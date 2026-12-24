@@ -81,6 +81,9 @@ pnpm start            # http://localhost:3010/d
   revision; Live edit (for rehearsals) puts every edit on air at once.
 - **Timed cues:** give a cue a **Next cue after** time and the next one follows by itself, so a timed beat takes one
   GO. Hold stops the countdown; blackout does too.
+- **Countdowns:** a signal that **Counts down** drives an auto-destruct or a docking clock on every display. Start,
+  hold and reset it from the console, a button on a panel or a cue; at zero it can run a cue by itself.
+- **What changed** on the console lists the show's latest changes and the tool or display each one came from.
 - **Several shows:** **Shows** in `/builder` switches every display to another show, starts or copies one, and
   downloads a show as one `.zip` to keep as a backup or import on another machine.
 - Set `EDITOR_TOKEN` to protect both; displays never need it. Open `/operator?token=<token>` once on a device (or
