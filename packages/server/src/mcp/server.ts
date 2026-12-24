@@ -5,6 +5,7 @@ import {
   catalog,
   CountdownCommandSchema,
   IdSchema,
+  ProfileSchema,
   OpListSchema,
   outlineScreen,
   RecipeSchema,
@@ -21,14 +22,16 @@ import { getThemeManifest } from "@interactive-displays/themes/manifest";
 import { z } from "zod";
 import { catalogInfo, jsonSchema } from "../catalogInfo.ts";
 import type { Generation } from "../generation.ts";
-import { GenerateBody, RegenerateBody, toGenerateRequest, toRegenerateRequest } from "../http/api.ts";
+import { GenerateBody, NewShowBody, RegenerateBody, toGenerateRequest, toRegenerateRequest } from "../http/api.ts";
 import { buildOverview } from "../overview.ts";
+import type { Pictures } from "../pictures.ts";
 import type { CommandResult, ShowService } from "../showService.ts";
 import { DESIGN_GUIDE } from "./guide.ts";
 
 export interface McpDeps {
   service: ShowService;
   generation: Generation;
+  pictures: Pictures;
   // Displays connected right now, for list_displays.
   connected: () => ReadonlySet<string>;
 }
@@ -61,13 +64,13 @@ const GENERATE_SHAPE = (({ suite: _suite, ...shape }) => shape)(GenerateBody.sha
 // The MCP face of the command layer. Every tool goes through the same service and generation the REST API uses,
 // so validation, revisions, locks and broadcasts are identical; MCP edits always respect locks. Publishing and
 // running the show (assigning screens, changing state or signals) are off until the operator allows them.
-export const createMcpServer = ({ service, generation, connected }: McpDeps): McpServer => {
+export const createMcpServer = ({ service, generation, pictures, connected }: McpDeps): McpServer => {
   const server = new McpServer(
     { name: "interactive-displays", version: "2.0.0" },
     {
       instructions:
         "Interactive Displays drives sci-fi screens on a film set. Read the design guide resource first, generate screens " +
-        "from a section with generate_screen, then refine them with apply_ops. Displays show published copies; edits change drafts.",
+        "from a section with generate_screen, then refine them with apply_ops and look at them with render_preview. Displays show published copies; edits change drafts.",
     },
   );
 
@@ -296,6 +299,92 @@ export const createMcpServer = ({ service, generation, connected }: McpDeps): Mc
     },
   );
 
+  server.registerTool(
+    "render_preview",
+    {
+      title: "See a screen",
+      description:
+        "A picture of a screen's draft as a display draws it, to check for cut-off text, crowding and empty areas. The show's current state, look and values are used unless you name others; nothing on the displays changes. With node: a close-up of that part, sharp enough for small print.",
+      inputSchema: {
+        id: IdSchema,
+        published: z.boolean().default(false).describe("The copy displays show, rather than the draft"),
+        node: IdSchema.optional().describe("Only this node, close up"),
+        state: IdSchema.optional().describe("A show state such as red-alert"),
+        aspect: ProfileSchema.shape.aspect.unwrap().optional().describe("The display's shape, such as 9:16 to see it on a portrait panel"),
+        display: IdSchema.optional().describe("Draw it at the size this display uses"),
+        theme: IdSchema.optional().describe("Another theme; see get_theme"),
+        variant: IdSchema.optional().describe("A variant of that theme, or of the show's"),
+      },
+      annotations: READ,
+    },
+    async ({ id, published, theme, variant, ...options }) => {
+      const draft = screenOf(id);
+      if (!draft) return failure(`Screen "${id}" does not exist`, { status: 404 });
+      const screen = published ? service.loaded()?.published.get(id) : draft;
+      if (!screen) return failure(`Screen "${id}" has never been published`, { status: 404 });
+      const inUse = service.loaded()?.show.theme;
+      const look = theme !== undefined ? { id: theme, variant } : variant !== undefined && inUse ? { id: inUse.id, variant } : undefined;
+      const taken = await pictures.take(screen, { ...options, theme: look });
+      if (!taken.ok) return result(taken, () => undefined);
+      return {
+        content: [
+          { type: "image", data: taken.value.png.toString("base64"), mimeType: "image/png" },
+          { type: "text", text: JSON.stringify({ id, revision: screen.revision, state: taken.value.state }) },
+        ],
+      };
+    },
+  );
+
+  // Shows
+
+  server.registerTool(
+    "list_shows",
+    {
+      title: "Shows",
+      description:
+        "Every show on this server, which one is running, and where to download each as a .zip. All the other tools work on the running show.",
+      annotations: READ,
+    },
+    async () => json((await service.shows()).map((show) => ({ ...show, download: `/api/shows/${show.id}/export` }))),
+  );
+
+  server.registerTool(
+    "create_show",
+    {
+      title: "Start a show",
+      description:
+        "Adds a show beside the others; the displays do not change. With copyOf it is a full copy of that show. Without, it has the running show's look, states, signals and displays but no screens or cues. To work on it, switch_show to it first.",
+      inputSchema: NewShowBody.shape,
+      annotations: WRITE,
+    },
+    async ({ name, copyOf }) => result(await service.createShow({ name, copyOf }), (show) => show),
+  );
+
+  server.registerTool(
+    "switch_show",
+    {
+      title: "Switch to a show",
+      description:
+        'Puts another show on every display at once and makes it the one these tools work on. Its own AI switches apply from then on, so if they are off only the operator can switch back. Needs "AI may run the show".',
+      inputSchema: { id: IdSchema },
+      annotations: LIVE,
+    },
+    ({ id }) =>
+      gated("aiLiveControl", async () => result(await service.activateShow(id), (active) => ({ active, settings: settings() }))),
+  );
+
+  server.registerTool(
+    "delete_show",
+    {
+      title: "Delete a show",
+      description:
+        'Moves a show that is not running to the server\'s trash folder, where only someone with access to the server can get it back. Only when the person asked for it. Needs "AI may run the show".',
+      inputSchema: { id: IdSchema },
+      annotations: LIVE,
+    },
+    ({ id }) => gated("aiLiveControl", async () => result(await service.deleteShow(id), (deleted) => ({ deleted }))),
+  );
+
   // Library
 
   server.registerTool(
@@ -519,7 +608,7 @@ export const createMcpServer = ({ service, generation, connected }: McpDeps): Mc
           "2. generate_screen for the section; try a couple of seeds or layouts if the first is a poor fit.\n" +
           "3. Read it with get_screen (outline). Lock what works, regenerate or reroll what does not.\n" +
           "4. Make the remaining changes with apply_ops, using tone roles, never colours.\n" +
-          "5. lint_screen until it is clean, then summarise what you made. Do not publish unless asked.",
+          "5. lint_screen until it is clean, and look at it with render_preview for cut-off text, crowding and empty areas. Then summarise what you made. Do not publish unless asked.",
       ),
   );
 

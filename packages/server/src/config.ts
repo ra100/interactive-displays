@@ -20,6 +20,8 @@ const EnvSchema = z.object({
   // Turns on the editor's built-in "Fill with AI". MCP clients bring their own model and need no key.
   ANTHROPIC_API_KEY: optional(z.string().min(1)),
   AI_MODEL: optional(z.string().min(1)),
+  // The Chrome or Chromium that draws screens for AI to look at. Unset: an installed one is looked for.
+  CHROMIUM_PATH: optional(z.string().min(1)),
 });
 
 export interface Config {
@@ -30,6 +32,7 @@ export interface Config {
   logLevel: z.infer<typeof EnvSchema>["LOG_LEVEL"];
   editorToken?: string;
   publicUrl?: string;
+  chromium?: string;
   ai?: { apiKey: string; model?: string; fetch?: typeof fetch };
 }
 
@@ -40,7 +43,7 @@ export const loadConfig = (env: NodeJS.ProcessEnv = process.env): Config => {
     const problems = parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
     throw new Error(`Invalid configuration\n${problems.join("\n")}`);
   }
-  const { PORT, HOST, DATA_DIR, APP_DIST, LOG_LEVEL, EDITOR_TOKEN, PUBLIC_URL, ANTHROPIC_API_KEY, AI_MODEL } = parsed.data;
+  const { PORT, HOST, DATA_DIR, APP_DIST, LOG_LEVEL, EDITOR_TOKEN, PUBLIC_URL, ANTHROPIC_API_KEY, AI_MODEL, CHROMIUM_PATH } = parsed.data;
   return {
     port: PORT,
     host: HOST,
@@ -49,6 +52,7 @@ export const loadConfig = (env: NodeJS.ProcessEnv = process.env): Config => {
     logLevel: LOG_LEVEL,
     ...(EDITOR_TOKEN ? { editorToken: EDITOR_TOKEN } : {}),
     ...(PUBLIC_URL ? { publicUrl: PUBLIC_URL.replace(/\/+$/, "") } : {}),
+    ...(CHROMIUM_PATH ? { chromium: CHROMIUM_PATH } : {}),
     ...(ANTHROPIC_API_KEY ? { ai: { apiKey: ANTHROPIC_API_KEY, ...(AI_MODEL ? { model: AI_MODEL } : {}) } } : {}),
   };
 };

@@ -7,6 +7,7 @@ import { StatusMessage } from "./display/StatusMessage.tsx";
 const GalleryPage = lazy(async () => ({ default: (await import("./gallery/GalleryPage.tsx")).GalleryPage }));
 const OperatorPage = lazy(async () => ({ default: (await import("./operator/OperatorPage.tsx")).OperatorPage }));
 const LibraryPage = lazy(async () => ({ default: (await import("./builder/library/LibraryPage.tsx")).LibraryPage }));
+const PreviewPage = lazy(async () => ({ default: (await import("./preview/PreviewPage.tsx")).PreviewPage }));
 const EditorPage = lazy(async () => ({ default: (await import("./builder/editor/EditorPage.tsx")).EditorPage }));
 
 const loading = <StatusMessage title="LOADING" />;
@@ -21,6 +22,14 @@ export const App = () => (
       element={
         <Suspense fallback={loading}>
           <GalleryPage />
+        </Suspense>
+      }
+    />
+    <Route
+      path="/preview"
+      element={
+        <Suspense fallback={loading}>
+          <PreviewPage />
         </Suspense>
       }
     />

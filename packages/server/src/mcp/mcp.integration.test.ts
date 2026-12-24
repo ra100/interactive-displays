@@ -13,7 +13,7 @@ afterEach(async () => {
   await server.teardown();
 });
 
-const start = async (options: { editorToken?: string } = {}) => {
+const start = async (options: { editorToken?: string; chromium?: string } = {}) => {
   await server.setup(options);
   await server.start();
 };
@@ -53,6 +53,49 @@ const settings = (patch: Record<string, boolean>, token?: string) =>
   server.api("PUT", "/api/show/settings", patch, token ? { token } : {});
 
 describe("MCP endpoint", () => {
+  it("manages shows, and puts one on the displays only when allowed", async () => {
+    await start();
+    const client = await connect();
+    expect((await call(client, "create_show", { name: "Night shoot" })).data).toMatchObject({ id: "night-shoot", screens: 0, active: false });
+    expect((await call(client, "create_show", { name: "Copy", copyOf: "demo" })).data).toMatchObject({ id: "copy", screens: 11 });
+    expect((await call(client, "create_show", { name: "X", copyOf: "nope" })).isError).toBe(true);
+    expect((await call(client, "list_shows")).data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: "demo", active: true, download: "/api/shows/demo/export" }),
+        expect.objectContaining({ id: "night-shoot", active: false }),
+      ]),
+    );
+    for (const tool of ["switch_show", "delete_show"]) {
+      expect((await call(client, tool, { id: "night-shoot" })).text).toContain("AI may run the show");
+    }
+
+    await settings({ aiLiveControl: true });
+    expect((await call(client, "delete_show", { id: "demo" })).text).toContain("running");
+    expect((await call(client, "delete_show", { id: "copy" })).data).toEqual({ deleted: "copy" });
+    // The new show was made while the switch was off, and its own switches count once it runs.
+    expect((await call(client, "switch_show", { id: "night-shoot" })).data).toMatchObject({ active: "night-shoot", settings: { aiLiveControl: false } });
+    expect((await call(client, "list_screens")).data).toEqual([]);
+    expect((await call(client, "switch_show", { id: "demo" })).isError).toBe(true);
+    const { entries } = (await server.api<{ entries: Array<{ by: unknown }> }>("GET", "/api/activity")).body;
+    expect(entries[0]).toMatchObject({ by: { kind: "ai" } });
+  });
+
+  it("explains why it cannot draw a screen", async () => {
+    await start({ chromium: "/nowhere/chrome" });
+    const client = await connect();
+    const refused = async (args: Record<string, unknown>) => {
+      const outcome = await call(client, "render_preview", args);
+      expect(outcome.isError).toBe(true);
+      return outcome.text;
+    };
+    expect(await refused({ id: "bridge" })).toContain("CHROMIUM_PATH");
+    expect(await refused({ id: "nope" })).toContain("does not exist");
+    expect(await refused({ id: "bridge", state: "nope" })).toContain('no state \\"nope\\"');
+    expect(await refused({ id: "bridge", variant: "nope" })).toContain("no variant");
+    expect(await refused({ id: "bridge", display: "nope" })).toContain("no display");
+    expect(await refused({ id: "bridge", node: "nope" })).toContain("no node");
+  });
+
   it("lists its tools, resources and prompts", async () => {
     await start();
     const client = await connect();
@@ -85,6 +128,11 @@ describe("MCP endpoint", () => {
         "set_signal",
         "video_command",
         "countdown_command",
+        "render_preview",
+        "list_shows",
+        "create_show",
+        "switch_show",
+        "delete_show",
       ]),
     );
     const applyOps = (await client.listTools()).tools.find((tool) => tool.name === "apply_ops");

@@ -57,6 +57,7 @@ decor is theme-only ornament. Documents store meaning; the theme decides the loo
 - Ops: insert {parent, index?, child: {node, slot?, weight?, area?, rect?}}, remove {id}, move {id, parent, index?},
   update {id, props} (shallow merge), set {id, locked?, hidden?, when?, scale?, turned?, bind?, actions?} (null removes),
   place {id, slot?, weight?, area?, rect?}, layout {id, layout}, replace {id, node}, meta {name?, section?, tags?, profile?}.
+- See what you made with render_preview: the whole screen, a close-up of one node, or another state or display shape.
 - Check your work with lint_screen and get_screen (format "outline" is compact). Displays show the published copy:
   edits land in the draft until someone publishes.
 `;

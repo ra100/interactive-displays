@@ -17,6 +17,7 @@ import type { FastifyBaseLogger } from "fastify";
 import { z } from "zod";
 import { jsonSchema } from "./catalogInfo.ts";
 import { DESIGN_GUIDE } from "./mcp/guide.ts";
+import type { Pictures } from "./pictures.ts";
 import type { CommandResult, ShowService } from "./showService.ts";
 
 export const DEFAULT_AI_MODEL = "claude-opus-5-5";
@@ -42,7 +43,8 @@ export interface FillProposal {
 type Log = Pick<FastifyBaseLogger, "info" | "warn" | "error">;
 
 // Tools that work on a copy of one screen: the model can look, edit and check, but never reach the show.
-export const workingCopyTools = (start: Screen, lint: (screen: Screen) => LintIssue[]) => {
+// `picture` is left out when the server has no browser to draw with.
+export const workingCopyTools = (start: Screen, lint: (screen: Screen) => LintIssue[], picture?: Pictures["take"]) => {
   let screen = start;
   const ops: Op[] = [];
 
@@ -90,12 +92,26 @@ export const workingCopyTools = (start: Screen, lint: (screen: Screen) => LintIs
         return look();
       },
     }),
+    ...(picture
+      ? [
+          betaZodTool({
+            name: "see",
+            description: "A picture of the screen with your changes so far, as a display draws it. With node: a close-up of that part. With state: how it looks in that show state.",
+            inputSchema: z.object({ node: IdSchema.optional(), state: IdSchema.optional() }),
+            run: async (options) => {
+              const taken = await picture(screen, options);
+              if (!taken.ok) return taken.message;
+              return [{ type: "image" as const, source: { type: "base64" as const, media_type: "image/png" as const, data: taken.value.png.toString("base64") } }];
+            },
+          }),
+        ]
+      : []),
   ];
 
   return { tools, result: () => ({ ops: [...ops], screen }) };
 };
 
-const systemPrompt = (service: ShowService, screen: Screen): string => {
+const systemPrompt = (service: ShowService, screen: Screen, canSee: boolean): string => {
   const show = service.loaded()?.show;
   const theme = getThemeManifest(show?.theme.id ?? "base");
   const context = {
@@ -111,7 +127,9 @@ const systemPrompt = (service: ShowService, screen: Screen): string => {
     `You edit one screen of a sci-fi film set display system, the way a careful set designer would.\n\n${DESIGN_GUIDE}\n` +
     `## This show\n${JSON.stringify(context, null, 1)}\n\n` +
     `## The screen\nYou are editing "${screen.id}". Start with look, read nodes you change with get_node and widget props ` +
-    "with get_widget, then apply_ops. Keep the result lint-clean. When you are done, say in one or two plain sentences what " +
+    "with get_widget, then apply_ops. Keep the result lint-clean. " +
+    (canSee ? "After editing, use see to check the picture for cut-off text, crowding and empty areas, and fix what you find. " : "") +
+    "When you are done, say in one or two plain sentences what " +
     "you changed; the person reviews it before anything is saved."
   );
 };
@@ -119,12 +137,14 @@ const systemPrompt = (service: ShowService, screen: Screen): string => {
 // The built-in "Fill with AI": a tool loop on a working copy of one screen, when the server has an API key.
 export const createAssistant = ({
   service,
+  pictures,
   apiKey,
   model = DEFAULT_AI_MODEL,
   fetch: customFetch,
   log,
 }: {
   service: ShowService;
+  pictures: Pictures;
   apiKey: string;
   model?: string;
   // Tests answer for the API.
@@ -139,13 +159,14 @@ export const createAssistant = ({
     if (screen.revision !== request.baseRevision) {
       return { ok: false, status: 409, message: "The screen changed; reload it", revision: screen.revision };
     }
-    const working = workingCopyTools(screen, service.lint);
+    const canSee = await pictures.available();
+    const working = workingCopyTools(screen, service.lint, canSee ? pictures.take : undefined);
     const runner = client.beta.messages.toolRunner({
       model,
       max_tokens: 16000,
       thinking: { type: "adaptive" },
       max_iterations: MAX_TURNS,
-      system: systemPrompt(service, screen),
+      system: systemPrompt(service, screen, canSee),
       tools: working.tools,
       messages: [{ role: "user", content: request.brief }],
     });

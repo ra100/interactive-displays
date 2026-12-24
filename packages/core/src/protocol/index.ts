@@ -73,6 +73,9 @@ export interface DisplaySnapshot {
   navigated: boolean;
 }
 
+// Where the server leaves the snapshot for the app's /preview page to draw.
+export const PREVIEW_KEY = "__DISPLAY_PREVIEW__";
+
 export interface ScreenSummary {
   id: string;
   name: string;
