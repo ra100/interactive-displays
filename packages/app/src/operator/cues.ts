@@ -30,6 +30,14 @@ export const moveCue = (cues: readonly Cue[], id: string, by: -1 | 1): Cue[] => 
   return next;
 };
 
+// The cues with one set to run the next after `seconds`, or to wait for GO again.
+export const withFollow = (cues: readonly Cue[], id: string, seconds: number | undefined): Cue[] =>
+  cues.map((cue) => {
+    if (cue.id !== id) return cue;
+    const { follow: _follow, ...rest } = cue;
+    return seconds === undefined ? rest : { ...rest, follow: seconds };
+  });
+
 // What a cue changes, in a few words for the operator.
 export const cueSummary = (cue: Cue, overview: ShowOverview): string => {
   const parts: string[] = [];

@@ -85,6 +85,7 @@ const OperatorConsole = ({ overview, connection, session }: Tools) => {
               onGo={() => void run(api("POST", "/api/cues/go"))}
               onRun={(cue) => void run(api("POST", `/api/cues/${cue}/run`))}
               onReset={() => void run(api("POST", "/api/cues/reset"))}
+              onHold={() => void run(api("POST", "/api/cues/hold"))}
               onSave={(cues) => void run(api("PUT", "/api/show/cues", { cues }))}
             />
           </section>

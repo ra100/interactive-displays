@@ -164,6 +164,25 @@
   min-width: 0;
 }
 
+.cue-panel__countdown {
+  color: var(--tool-warning);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-row__follow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tool-muted);
+  font-size: 14px;
+}
+
+.cue-row__follow .tool-input {
+  width: 5.5rem;
+  min-height: 36px;
+  padding: 2px 8px;
+}
+
 .cue-row__actions {
   display: flex;
   gap: 4px;
