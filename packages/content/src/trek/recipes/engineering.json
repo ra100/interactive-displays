@@ -181,6 +181,7 @@
         "Secondary conduits on standby"
       ],
       "instruments": [
+        "power-flow",
         "waveform",
         "ship-schematic"
       ]

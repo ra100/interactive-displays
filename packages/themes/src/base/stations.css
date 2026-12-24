@@ -1,0 +1,355 @@
+/*
+ * Ship stations: transporter pad, power flow, deck plan and message log. They share a label, a drawing with a list
+ * beside it (under it in a tall box, gone in a small one) and thin level bars.
+ */
+
+.base-station {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: calc(0.6 * var(--u));
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--tone);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.base-station__label {
+  flex: none;
+  overflow: hidden;
+  font-size: min(14cqh, 7cqw, calc(2.2 * var(--u)));
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.base-station__body {
+  display: flex;
+  flex: 1;
+  gap: calc(1.4 * var(--u));
+  min-height: 0;
+}
+
+.base-station__drawing {
+  flex: 2.2;
+  min-width: 0;
+  height: 100%;
+}
+
+.base-station__drawing path,
+.base-station__drawing ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.base-station__list {
+  display: grid;
+  flex: 1;
+  align-content: space-evenly;
+  min-width: 0;
+  overflow: hidden;
+  font-size: min(calc(80cqh / var(--rows) * 0.62), 3cqw, calc(2 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.base-station__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: 0.6em;
+  align-items: center;
+  color: var(--tone);
+  white-space: nowrap;
+}
+
+.base-station__row > :last-child {
+  text-align: right;
+}
+
+.base-station__bar {
+  display: block;
+  height: 0.42em;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.base-station__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  transform-origin: left;
+  transition: transform 400ms linear;
+}
+
+@container (max-aspect-ratio: 19 / 10) {
+  .base-station__list {
+    display: none;
+  }
+}
+
+/* Tall boxes put the list under the drawing. */
+@container (max-aspect-ratio: 5 / 4) {
+  .base-station__body {
+    flex-direction: column;
+  }
+
+  .base-station__drawing {
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: 68%;
+  }
+
+  .base-station__list {
+    display: grid;
+    font-size: min(calc(34cqh / var(--rows) * 0.7), 6cqw, calc(2 * var(--u)));
+  }
+}
+
+/* ── Transporter pad ────────────────────────────────────────────────────── */
+
+.base-pads__deck {
+  fill: color-mix(in srgb, var(--tone) 30%, var(--theme-bg));
+}
+
+.base-pads__edge {
+  fill: color-mix(in srgb, var(--tone) 10%, var(--theme-bg));
+  stroke: var(--tone);
+  stroke-width: max(1.2px, calc(0.2 * var(--u)));
+}
+
+.base-pads__pad {
+  fill: color-mix(in srgb, var(--tone) 24%, var(--theme-bg));
+  stroke: var(--tone);
+}
+
+.base-pads__pad[data-used="true"] {
+  fill: var(--tone);
+}
+
+.base-pads__figure {
+  fill: var(--tone);
+}
+
+.base-pads__figure[data-failing="true"] {
+  animation: base-pads-break 0.9s steps(4) infinite;
+}
+
+@keyframes base-pads-break {
+  50% {
+    transform: translateX(1.5px) scaleX(0.9);
+  }
+}
+
+.base-pads__column {
+  fill: var(--tone);
+  opacity: 0.16;
+}
+
+.base-pads__speck {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 45%, var(--theme-text));
+  stroke-linecap: round;
+  stroke-width: max(1.6px, calc(0.28 * var(--u)));
+  animation: base-pads-shimmer 1.6s linear infinite;
+}
+
+@keyframes base-pads-shimmer {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ── Power flow ─────────────────────────────────────────────────────────── */
+
+.base-flow__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.7fr);
+  min-height: 0;
+  font-size: min(calc(84cqh / (var(--rows) + 0.5) * 0.6), 3.4cqw, calc(2.1 * var(--u)));
+  font-variant-numeric: tabular-nums;
+}
+
+.base-flow__nodes {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.base-flow [data-feed="1"]:not([data-tone]) {
+  --tone: var(--tone-info);
+}
+
+.base-flow [data-feed="2"]:not([data-tone]) {
+  --tone: var(--tone-accent);
+}
+
+.base-flow [data-feed="3"]:not([data-tone]) {
+  --tone: var(--tone-secondary);
+}
+
+:is(.base-flow__source, .base-flow__load) {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0.18em 0.6em;
+  border: max(1px, calc(0.14 * var(--u))) solid var(--tone);
+  color: var(--tone);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.base-flow__name {
+  flex: 1 1 5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.base-flow__load .base-station__bar {
+  flex: 1 1 3em;
+}
+
+.base-flow__figure {
+  flex: none;
+  min-width: 2.6em;
+  text-align: right;
+}
+
+.base-flow__lines {
+  width: 100%;
+  height: 100%;
+}
+
+.base-flow__lines path {
+  fill: none;
+  stroke: var(--tone);
+  vector-effect: non-scaling-stroke;
+}
+
+.base-flow__line {
+  stroke-width: max(1.5px, calc(0.5 * var(--u)));
+  opacity: 0.32;
+}
+
+.base-flow__energy {
+  stroke-width: max(1.5px, calc(0.5 * var(--u)));
+  stroke-dasharray: calc(1.6 * var(--u)) calc(2.4 * var(--u));
+  animation: base-flow-run linear infinite;
+}
+
+@keyframes base-flow-run {
+  to {
+    stroke-dashoffset: calc(-4 * var(--u));
+  }
+}
+
+@container (max-aspect-ratio: 5 / 4) {
+  .base-flow__source .base-flow__figure,
+  .base-flow__load .base-station__bar {
+    display: none;
+  }
+
+  .base-flow__body {
+    font-size: min(calc(84cqh / (var(--rows) + 0.5) * 0.6), 4.4cqw, calc(2.1 * var(--u)));
+  }
+}
+
+/* ── Deck plan ──────────────────────────────────────────────────────────── */
+
+.base-deck__room {
+  fill: color-mix(in srgb, var(--tone) calc(var(--use) * 100%), transparent);
+  stroke: var(--tone);
+  stroke-width: max(1px, calc(0.14 * var(--u)));
+}
+
+.base-deck__room[data-sealed="true"] {
+  --use: 0.7;
+}
+
+.base-deck__number {
+  fill: var(--tone);
+  font-size: 11px;
+}
+
+.base-deck__contact path {
+  fill: var(--tone);
+  stroke: var(--theme-bg);
+  stroke-width: max(1px, calc(0.2 * var(--u)));
+}
+
+/* ── Message log ────────────────────────────────────────────────────────── */
+
+.base-log__rows {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  min-height: 0;
+  font-size: min(calc(86cqh / (var(--rows) + 1) * 0.72), 3.6cqw, calc(2.2 * var(--u)));
+  font-variant-numeric: tabular-nums;
+}
+
+.base-log__row {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tone);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.base-log__row[data-fresh="true"] {
+  animation: base-log-in 500ms ease-out;
+}
+
+@keyframes base-log-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5em);
+  }
+}
+
+.base-log__time {
+  flex: none;
+  opacity: 0.75;
+}
+
+.base-log__from {
+  flex: none;
+  min-width: 3.4em;
+}
+
+.base-log__text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container (max-aspect-ratio: 1 / 1) {
+  .base-log__time {
+    display: none;
+  }
+
+  .base-log__rows {
+    font-size: min(calc(86cqh / (var(--rows) + 1) * 0.72), 5.4cqw, calc(2.2 * var(--u)));
+  }
+}

@@ -212,6 +212,7 @@
         }
       ],
       "instruments": [
+        "message-log",
         "waveform",
         "ship-schematic"
       ]

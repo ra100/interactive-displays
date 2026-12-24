@@ -178,6 +178,7 @@
         "Distress beacon on standby"
       ],
       "instruments": [
+        "message-log",
         "waveform"
       ]
     }

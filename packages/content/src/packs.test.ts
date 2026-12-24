@@ -100,6 +100,21 @@ describe.each(packs)("the $id pack", (pack) => {
     );
   });
 
+  it("shows a reading the same wherever it stands, in gauges and in lists", () => {
+    for (const recipe of pack.recipes) {
+      const screen = generateScreen(options(recipe.id, { seed: 3, density: "dense" }));
+      const bySeed = new Map<string, Set<string>>();
+      for (const node of widgets(screen.root)) {
+        for (const binding of Object.values(node.type === "widget" ? (node.bind ?? {}) : {})) {
+          if ("signal" in binding || !binding.seed) continue;
+          bySeed.set(binding.seed, (bySeed.get(binding.seed) ?? new Set()).add(JSON.stringify(binding)));
+        }
+      }
+      expect(bySeed.size, recipe.id).toBeGreaterThan(0);
+      expect([...bySeed.values()].every((sources) => sources.size === 1), recipe.id).toBe(true);
+    }
+  });
+
   it("keeps panels small enough to touch", () => {
     fc.assert(
       fc.property(arbitrary, ({ recipe, seed, density, aspect }) => {

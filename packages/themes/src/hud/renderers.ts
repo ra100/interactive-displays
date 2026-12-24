@@ -10,6 +10,7 @@ import "./hud.css";
 import "./instruments.css";
 import "./s-curve.css";
 import "./science.css";
+import "./stations.css";
 
 export const hudRenderers: ThemeRenderers = defineRenderers({
   id: "hud",

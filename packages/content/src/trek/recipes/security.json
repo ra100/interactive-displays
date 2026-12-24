@@ -99,6 +99,7 @@
         "Internal scan cycle every 30 seconds"
       ],
       "instruments": [
+        "deck-plan",
         "ship-schematic",
         "sensor-sweep"
       ]
@@ -196,6 +197,7 @@
         }
       ],
       "instruments": [
+        "message-log",
         "scan-progress",
         "spectrogram"
       ]

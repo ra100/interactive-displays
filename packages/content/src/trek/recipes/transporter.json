@@ -1,0 +1,495 @@
+{
+  "id": "transporter",
+  "label": "Transporter room",
+  "description": "Transporter pads, pattern buffer, targeting scanners and confinement beam.",
+  "code": "TRN",
+  "archetypes": {
+    "console": 3,
+    "split": 2,
+    "s-curve": 2,
+    "sidebar": 1
+  },
+  "titles": [
+    "TRANSPORTER ROOM 3",
+    "TRANSPORTER CONTROL",
+    "MATTER STREAM CONTROL"
+  ],
+  "nav": [
+    "PADS",
+    "BUFFER",
+    "TARGETING",
+    "COORDINATES",
+    "BIOFILTER",
+    "EMERGENCY",
+    "LOGS"
+  ],
+  "status": [
+    "PADS CLEAR · READY TO ENERGIZE",
+    "PATTERN BUFFER SYNCED",
+    "ANNULAR CONFINEMENT STABLE"
+  ],
+  "systems": [
+    {
+      "id": "pads",
+      "label": "TRANSPORTER PADS",
+      "short": "PADS",
+      "metrics": [
+        {
+          "id": "integrity",
+          "label": "PATTERN INTEGRITY",
+          "unit": "%",
+          "range": [
+            96,
+            100
+          ],
+          "alertRange": [
+            20,
+            55
+          ],
+          "precision": 1,
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "stream",
+          "label": "MATTER STREAM",
+          "unit": "%",
+          "range": [
+            60,
+            90
+          ],
+          "alertRange": [
+            10,
+            40
+          ],
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        },
+        {
+          "id": "mass",
+          "label": "MASS ON PADS",
+          "unit": "kg",
+          "range": [
+            180,
+            420
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "ENERGIZE",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "ABORT TRANSPORT",
+          "danger": true
+        }
+      ],
+      "notes": [
+        "Three to beam up",
+        "Site to site transport standing by"
+      ],
+      "instruments": [
+        "transporter",
+        "body-scan"
+      ]
+    },
+    {
+      "id": "buffer",
+      "label": "PATTERN BUFFER",
+      "short": "BUFFER",
+      "metrics": [
+        {
+          "id": "load",
+          "label": "BUFFER LOAD",
+          "unit": "%",
+          "range": [
+            30,
+            55
+          ],
+          "alertRange": [
+            88,
+            100
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "decay",
+          "label": "PATTERN DECAY",
+          "unit": "%",
+          "range": [
+            0,
+            0.4
+          ],
+          "alertRange": [
+            8,
+            24
+          ],
+          "precision": 2,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "phase",
+          "label": "PHASE COILS",
+          "unit": "%",
+          "range": [
+            92,
+            99
+          ],
+          "alertRange": [
+            40,
+            60
+          ],
+          "prefer": [
+            "gauge",
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "PURGE BUFFER",
+          "danger": true
+        },
+        {
+          "label": "CYCLE COILS"
+        }
+      ],
+      "notes": [
+        "Patterns hold for eight minutes before they degrade"
+      ],
+      "instruments": [
+        "spectrogram",
+        "dna-helix"
+      ]
+    },
+    {
+      "id": "targeting",
+      "label": "TARGETING SCANNERS",
+      "short": "TARGETING",
+      "metrics": [
+        {
+          "id": "lock",
+          "label": "TARGET LOCK",
+          "unit": "%",
+          "range": [
+            94,
+            100
+          ],
+          "alertRange": [
+            15,
+            45
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "range",
+          "label": "RANGE",
+          "unit": "km",
+          "range": [
+            12000,
+            38000
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "interference",
+          "label": "INTERFERENCE",
+          "unit": "%",
+          "range": [
+            1,
+            8
+          ],
+          "alertRange": [
+            50,
+            90
+          ],
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "LOCK ON"
+        },
+        {
+          "label": "WIDEN SCAN"
+        }
+      ],
+      "notes": [
+        "Pattern enhancers in place at the surface"
+      ],
+      "instruments": [
+        "sensor-sweep",
+        "globe",
+        "scan-progress"
+      ]
+    },
+    {
+      "id": "confinement",
+      "label": "CONFINEMENT BEAM",
+      "short": "BEAM",
+      "metrics": [
+        {
+          "id": "field",
+          "label": "FIELD STRENGTH",
+          "unit": "%",
+          "range": [
+            88,
+            99
+          ],
+          "alertRange": [
+            30,
+            60
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "carrier",
+          "label": "CARRIER WAVE",
+          "unit": "MHz",
+          "range": [
+            40,
+            70
+          ],
+          "precision": 1,
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "BOOST GAIN"
+        },
+        {
+          "label": "SHUT DOWN",
+          "danger": true
+        }
+      ],
+      "instruments": [
+        "waveform",
+        "power-flow"
+      ]
+    },
+    {
+      "id": "biofilter",
+      "label": "BIOFILTER",
+      "metrics": [
+        {
+          "id": "clean",
+          "label": "FILTER STATUS",
+          "unit": "%",
+          "range": [
+            98,
+            100
+          ],
+          "alertRange": [
+            60,
+            80
+          ],
+          "prefer": [
+            "gauge",
+            "readout"
+          ]
+        },
+        {
+          "id": "found",
+          "label": "PATHOGENS",
+          "range": [
+            0,
+            2
+          ],
+          "alertRange": [
+            5,
+            14
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "FULL SWEEP"
+        }
+      ],
+      "instruments": [
+        "molecule",
+        "scan-progress"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "status-board",
+      "control-panel",
+      "data-log"
+    ],
+    "avoid": []
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "integrity",
+      "lock",
+      "decay"
+    ],
+    "status": [
+      "PATTERN DEGRADING · BOOST THE GAIN",
+      "TARGET LOCK LOST"
+    ]
+  },
+  "tags": [
+    "transporter",
+    "beam",
+    "pads",
+    "pattern",
+    "buffer"
+  ],
+  "readings": [
+    {
+      "label": "HEISENBERG COMP",
+      "unit": "%",
+      "range": [
+        98,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "BUFFER TEMP",
+      "unit": "K",
+      "range": [
+        88,
+        112
+      ]
+    },
+    {
+      "label": "SCAN RESOLUTION",
+      "unit": "nm",
+      "range": [
+        0.1,
+        0.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "MOLECULAR CONV",
+      "unit": "GQ",
+      "range": [
+        640,
+        810
+      ]
+    },
+    {
+      "label": "EMITTER ARRAY",
+      "unit": "%",
+      "range": [
+        91,
+        100
+      ]
+    },
+    {
+      "label": "PAD 1 CHARGE",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "PAD 2 CHARGE",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "PAD 3 CHARGE",
+      "unit": "%",
+      "range": [
+        88,
+        100
+      ]
+    },
+    {
+      "label": "DOPPLER SHIFT",
+      "unit": "Hz",
+      "range": [
+        2,
+        40
+      ]
+    },
+    {
+      "label": "ORBITAL SPEED",
+      "unit": "km/s",
+      "range": [
+        6.8,
+        7.9
+      ],
+      "precision": 2
+    },
+    {
+      "label": "BEAM WIDTH",
+      "unit": "m",
+      "range": [
+        1.2,
+        3.8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DUTY CYCLE",
+      "unit": "%",
+      "range": [
+        20,
+        60
+      ]
+    },
+    {
+      "label": "CYCLES TODAY",
+      "unit": "",
+      "range": [
+        3,
+        41
+      ]
+    },
+    {
+      "label": "COOLDOWN",
+      "unit": "s",
+      "range": [
+        4,
+        18
+      ]
+    }
+  ]
+}

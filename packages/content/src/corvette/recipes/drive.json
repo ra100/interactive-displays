@@ -160,6 +160,9 @@
         {
           "label": "BALANCE GRID"
         }
+      ],
+      "instruments": [
+        "power-flow"
       ]
     },
     {

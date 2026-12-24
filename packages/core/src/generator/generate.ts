@@ -202,6 +202,7 @@ const panels = (
   random: Random,
   used: Set<string>,
   toneOffset: number,
+  signature?: System,
 ): Node[] => {
   const plans: PanelPlan[] = kept.map((item) =>
     item.kind === "locked"
@@ -212,6 +213,7 @@ const panels = (
           ...(item.size === "large" ? { size: "large" as const } : {}),
         },
   );
+  if (slot === "main" && signature && plans.length === 0) plans.push({ system: signature });
   while (plans.length < count) {
     const system = systems.shift() ?? leastShown(context, random);
     plans.push({ system });
@@ -223,7 +225,7 @@ const panels = (
     const block =
       chooseBlock(context, system, slot, panelRandom, {
         used,
-        ...(plan.size ? { size: plan.size } : index === 0 && slot === "main" ? { size: "large" } : {}),
+        ...(plan.size ? { size: plan.size } : index === 0 && slot === "main" ? { size: "large" as const, lead: true } : {}),
         ...(plan.tags ? { tags: plan.tags } : {}),
       }) ?? context.pack.blocks.find((each) => blockFits(each, system, slot));
     if (!block) return [];
@@ -294,7 +296,9 @@ const buildRoot = (options: GenerateOptions, random: Random, archetype: Archetyp
     if (!slots.includes(slot)) kept.set("main", [...keptIn("main"), ...items]);
   }
 
-  const systems = focus ? [] : random.shuffle(recipe.systems);
+  // Most screens lead with what their section is known for: the recipe's first system waits for the main panel.
+  const signature = !focus && random.next() < 0.7 ? recipe.systems[0] : undefined;
+  const systems = focus ? [] : random.shuffle(recipe.systems.filter((system) => system !== signature));
   // A system screen fills every panel from its own system.
   const supply = (count: number) => (focus ? Array(count).fill(focus) : systems);
 
@@ -351,7 +355,7 @@ const buildRoot = (options: GenerateOptions, random: Random, archetype: Archetyp
           });
         }
         const count = Math.max(Math.max(counts.panels - (FEWER_PANELS[archetype] ?? 0), 1), keptIn("main").length);
-        const made = panels("main", count, keptIn("main"), supply(count), context, random.fork("main"), used, toneOffset);
+        const made = panels("main", count, keptIn("main"), supply(count), context, random.fork("main"), used, toneOffset, signature);
         const grid = gridPlan(made.length, PORTRAIT.has(profile.aspect));
         const plan: DividedPlan = context.density === "sparse" ? grid : dividedPlan(grid);
         const separator = random.fork("divider");

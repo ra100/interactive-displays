@@ -34,7 +34,7 @@ export const BaseReadoutList = ({ props, nodeId }: WidgetRendererProps<WidgetPro
                     <span className="base-list__fill" style={{ transform: `scaleX(${(flagged.has(index) && !level ? 1 : fill).toFixed(3)})` }} />
                   </span>
                 ) : null}
-                <span className="base-list__value">{driftText(value, key, now, own)}</span>
+                <span className="base-list__value">{driftText(value, key, now, own, unit === "%" ? 100 : undefined)}</span>
                 <span className="base-list__unit">{unit}</span>
               </span>
             </div>

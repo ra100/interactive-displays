@@ -50,6 +50,10 @@ describe("catalog", () => {
       "heading",
       "speed-ladder",
       "star-chart",
+      "transporter",
+      "power-flow",
+      "deck-plan",
+      "message-log",
       "clock",
       "countdown",
       "alert-banner",
@@ -286,6 +290,22 @@ describe("dense readouts and separators", () => {
     const { props } = widgets.divider;
     expect(props.parse({})).toEqual({ shape: "bar", flip: false, at: 50, tone: "primary", toneEnd: "secondary" });
     expect(props.safeParse({ shape: "zigzag" }).success).toBe(false);
+  });
+
+  it("beams people onto the pads as far as progress says", () => {
+    const { props, bindable } = widgets.transporter;
+    expect(props.parse({})).toEqual({ pads: 6, occupied: 3, progress: 60, beam: true, failing: 0, tone: "info" });
+    expect(props.safeParse({ progress: 101 }).success).toBe(false);
+    expect(bindable).toEqual(["progress"]);
+  });
+
+  it("needs a source and two loads for a power flow, and a message for a log", () => {
+    const flow = widgets["power-flow"].props;
+    expect(flow.safeParse({ sources: [], loads: ["A", "B"] }).success).toBe(false);
+    expect(flow.safeParse({ sources: ["CORE"], loads: ["A"] }).success).toBe(false);
+    expect(flow.parse({ sources: ["CORE"], loads: ["A", "B"] })).toMatchObject({ level: 70, failed: 0 });
+    expect(widgets["message-log"].props.safeParse({ messages: [] }).success).toBe(false);
+    expect(widgets["deck-plan"].props.parse({})).toEqual({ deck: 8, contacts: 7, intruders: 0, sealed: 0, tone: "primary" });
   });
 
   it("only takes known body sites and vital signs", () => {
