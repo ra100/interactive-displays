@@ -461,18 +461,57 @@
                     }
                   },
                   {
-                    "weight": 1,
+                    "weight": 2,
                     "node": {
-                      "id": "ops-matrix",
-                      "type": "widget",
-                      "kind": "status-matrix",
-                      "props": {
-                        "label": "Deck relays",
-                        "columns": 10,
-                        "rows": 6,
-                        "activity": "busy",
-                        "tone": "secondary"
-                      }
+                      "id": "ops-x-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "ops-x-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Internal sensors",
+                              "code": "OPS 12-8",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "ops-x-deck-plan",
+                            "type": "widget",
+                            "kind": "deck-plan",
+                            "props": {
+                              "deck": 12,
+                              "contacts": 8,
+                              "tone": "primary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "sealed": 5
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "sealed": 5
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
                     }
                   }
                 ]
@@ -496,6 +535,116 @@
               }
             },
             {
+              "weight": 1.5,
+              "node": {
+                "id": "ops-x-row",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 1.3,
+                    "node": {
+                      "id": "ops-x-message-log",
+                      "type": "widget",
+                      "kind": "message-log",
+                      "props": {
+                        "rows": 5,
+                        "every": 6,
+                        "messages": [
+                          "DECK 8: Replicator 14 back in service",
+                          "DECK 31: Shuttlebay doors cycling",
+                          "DECK 5: Sickbay requests power priority",
+                          "DECK 12: Turbolift 7 held",
+                          "DECK 36: EPS tap 04 at 80 percent",
+                          "DECK 10: Holodeck 2 program ended",
+                          "DECK 4: Transporter room 3 ready",
+                          "DECK 21: Cargo bay 1 sealed"
+                        ],
+                        "tone": "secondary"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "urgent": 3,
+                            "every": 2
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "urgent": 3,
+                            "every": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "ops-x-waveform",
+                      "type": "widget",
+                      "kind": "waveform",
+                      "props": {
+                        "label": "Main bus",
+                        "shape": "sine",
+                        "traces": 3,
+                        "tone": "info"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "shape": "noise",
+                            "speed": "fast"
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "shape": "noise",
+                            "speed": "fast"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "ops-x-spectrum",
+                      "type": "widget",
+                      "kind": "spectrum",
+                      "props": {
+                        "label": "Computer load",
+                        "bands": 24,
+                        "tone": "accent"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy"
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
               "weight": 2,
               "node": {
                 "id": "ops-lower",
@@ -507,7 +656,7 @@
                 },
                 "children": [
                   {
-                    "weight": 1.4,
+                    "weight": 1.2,
                     "node": {
                       "id": "ops-bars",
                       "type": "widget",
@@ -521,20 +670,7 @@
                     }
                   },
                   {
-                    "weight": 1.4,
-                    "node": {
-                      "id": "ops-cascade",
-                      "type": "widget",
-                      "kind": "data-cascade",
-                      "props": {
-                        "columns": 8,
-                        "speed": "normal",
-                        "tone": "secondary"
-                      }
-                    }
-                  },
-                  {
-                    "weight": 1,
+                    "weight": 1.2,
                     "node": {
                       "id": "ops-trace",
                       "type": "widget",
@@ -547,6 +683,110 @@
                         "value": {
                           "signal": "warp.output"
                         }
+                      }
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "ops-x-readout-list",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "label": "Allocation",
+                        "rows": [
+                          [
+                            "LIFE SUPPORT",
+                            "100",
+                            "%"
+                          ],
+                          [
+                            "COMPUTER CORE",
+                            "64",
+                            "%"
+                          ],
+                          [
+                            "TURBOLIFT GRID",
+                            "38",
+                            "%"
+                          ],
+                          [
+                            "REPLICATORS",
+                            "71",
+                            "%"
+                          ],
+                          [
+                            "HOLODECKS",
+                            "22",
+                            "%"
+                          ],
+                          [
+                            "SENSOR POWER",
+                            "86",
+                            "%"
+                          ],
+                          [
+                            "LIGHTING",
+                            "41",
+                            "%"
+                          ],
+                          [
+                            "WATER RECYCLING",
+                            "97",
+                            "%"
+                          ],
+                          [
+                            "AIR FLOW",
+                            "12.8",
+                            "L/S"
+                          ],
+                          [
+                            "CARGO TRANSFER",
+                            "0",
+                            "T/H"
+                          ],
+                          [
+                            "SHUTTLES READY",
+                            "6"
+                          ],
+                          [
+                            "WORK ORDERS",
+                            "14"
+                          ]
+                        ],
+                        "columns": 2,
+                        "tone": "info"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "ops-matrix",
+                      "type": "widget",
+                      "kind": "status-matrix",
+                      "props": {
+                        "label": "Deck relays",
+                        "columns": 10,
+                        "rows": 6,
+                        "activity": "busy",
+                        "tone": "secondary"
                       }
                     }
                   }
@@ -710,6 +950,73 @@
                   "tone": "primary"
                 }
               }
+            },
+            {
+              "node": {
+                "id": "ops-x-divider",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "blocks",
+                  "code": "O-114",
+                  "tone": "accent",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 1.6,
+              "node": {
+                "id": "ops-cascade",
+                "type": "widget",
+                "kind": "data-cascade",
+                "props": {
+                  "columns": 8,
+                  "speed": "normal",
+                  "tone": "secondary"
+                }
+              }
+            },
+            {
+              "weight": 2.6,
+              "node": {
+                "id": "ops-x-readout-list-2",
+                "type": "widget",
+                "kind": "readout-list",
+                "props": {
+                  "rows": [
+                    [
+                      "CREW ON DUTY",
+                      "342"
+                    ],
+                    [
+                      "CREW OFF DUTY",
+                      "672"
+                    ],
+                    [
+                      "VISITORS",
+                      "14"
+                    ],
+                    [
+                      "AWAY TEAM",
+                      "4"
+                    ],
+                    [
+                      "WATER",
+                      "2.4",
+                      "ML"
+                    ],
+                    [
+                      "DEUTERIUM",
+                      "82",
+                      "%"
+                    ]
+                  ],
+                  "columns": 1,
+                  "bars": false,
+                  "tone": "accent"
+                }
+              }
             }
           ]
         }
@@ -721,7 +1028,7 @@
           "type": "widget",
           "kind": "text",
           "props": {
-            "text": "Ops station 1 \u00b7 all departments reporting",
+            "text": "Ops station 1 · all departments reporting",
             "size": "small",
             "tone": "secondary"
           }
