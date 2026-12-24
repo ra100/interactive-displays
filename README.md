@@ -79,6 +79,10 @@ pnpm start            # http://localhost:3010/d
   drag-and-drop layout and per-state overrides. Edits are saved as a draft; displays change only
   when you press Publish. "Send to display" shows a draft on one display first; History restores any earlier
   revision; Live edit (for rehearsals) puts every edit on air at once.
+- **Timed cues:** give a cue a **Next cue after** time and the next one follows by itself, so a timed beat takes one
+  GO. Hold stops the countdown; blackout does too.
+- **Several shows:** **Shows** in `/builder` switches every display to another show, starts or copies one, and
+  downloads a show as one `.zip` to keep as a backup or import on another machine.
 - Set `EDITOR_TOKEN` to protect both; displays never need it. Open `/operator?token=<token>` once on a device (or
   scan its QR code) and the token is remembered.
 

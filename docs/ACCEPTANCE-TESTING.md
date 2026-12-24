@@ -6,6 +6,42 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## Several shows, show files and timed cues
+
+### Setup
+
+Start the server with any data directory. Open `/builder`, `/operator` and one or two displays.
+
+### Checks
+
+1. **Timed beat.** In the operator's cues type `3` in **Next cue after** under *Top of scene* and `5` under
+   *Contact*, pressing Enter after each. Press **GO** once: Contact comes 3 seconds later and First hit 5 seconds
+   after that, with a countdown next to GO. First hit has no delay, so the show then waits for GO.
+2. **Taking over.** Press **Back to top** and GO again. During the countdown press **Hold**: nothing more happens
+   until GO. Repeat and press GO during the countdown: the next cue runs at once and only once. Repeat and press
+   **Blackout** during the countdown: the displays stay dark.
+3. **Backup.** In `/builder` open **Shows** and press **Download** on the running show. The `.zip` holds
+   `show.json`, `screens/`, `published/` and `assets/`.
+4. **Import.** Press **Import a show file** and pick that file. A second show appears with "(imported)" in its
+   name. The displays do not change. Do the same on another machine to move a show there.
+5. **Switch.** Change the state and a live value, then press **Switch to** on the imported show and confirm. Every
+   display, the library and the operator console change to it at once. Edit and publish a screen in it, then switch
+   back: the first show has its own screens, state and values as you left them.
+6. **Empty show.** Type a name and press **Create empty show**, then switch to it. Displays say NO SCREEN ASSIGNED;
+   generate a screen, publish it and assign it.
+7. **Restart** the server: it opens the show that ran last.
+8. **Wrong file.** Import any other `.zip`, or a photo renamed to `.zip`: the dialog says why it was refused and no
+   show is added.
+9. **Delete.** The running show cannot be deleted. Another one can: its folder moves to `data/shows/.trash/`.
+
+### Known limitations
+
+- A timed cue that is waiting is dropped by a server restart; GO carries on from the last cue run.
+- Show files are at most 2 GB, and 100 MB for each image or video. They hold the whole show and, like every read,
+  can be downloaded without the editor token by anyone on the network.
+- An imported show has both AI switches off, whatever they were in the original.
+- The current state and live values are not part of a show file.
+
 ## Scripted interactions between displays
 
 ### Setup
@@ -621,7 +657,6 @@ Restart the server with `EDITOR_TOKEN` set, then:
 - With `EDITOR_TOKEN`, reading the show and screens stays open on the network (displays need it); only changes
   are protected. There is no audit log yet (Phase 5).
 - No generator or AI yet (Phases 4 and 5); new screens start from five fixed layouts.
-- One show; switching between shows comes later.
 
 ## Phase 1: core model and LCARS
 

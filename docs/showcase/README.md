@@ -38,6 +38,22 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## Several shows, show files and timed cues
+
+One server now holds several shows. **Shows** in the screen library lists them, starts a new one, copies one, and
+switches every display from one to another; each keeps its own screens, state, values and place in the running
+order. **Download** saves a whole show as one `.zip`, as a backup or to import on another machine.
+`SHOWCASE=shows pnpm test:e2e shows` captures these.
+
+| The shows on this server | Asking before every display changes |
+|---|---|
+| ![The Shows dialog with three shows](shows/1-shows.png) | ![The confirmation before a switch](shows/2-switch.png) |
+
+A cue can now run the next one **by itself** after a number of seconds, so a timed beat takes one GO. The console
+counts down to it; Hold stops it, GO takes over early, and blackout always wins.
+
+![The operator console counting down to a timed cue](shows/3-timed-cues.png)
+
 ## Scripted interactions between displays
 
 A control on one display can now act on others. Navigate, back, video and sound actions say **where they run**:
