@@ -17,6 +17,7 @@ export const buildOverview = (service: ShowService, connected: ReadonlySet<strin
     state: service.state(),
     cue: service.lastCue(),
     follow: service.follow(),
+    countdowns: service.countdowns(),
     signals: service.signalValues(),
     screens: [...screens.values()]
       .map(({ id, name, section, tags, profile, revision, published }) => ({

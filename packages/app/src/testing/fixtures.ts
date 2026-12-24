@@ -34,6 +34,7 @@ export const sampleOverview = (overrides: Partial<ShowOverview> = {}): ShowOverv
   state: "normal",
   cue: null,
   follow: null,
+  countdowns: [],
   signals: {},
   screens: [
     { id: "bridge", name: "Bridge", tags: [], profile: { aspect: "16:9", fit: "fluid", rearrange: true }, revision: 0, published: 0 },

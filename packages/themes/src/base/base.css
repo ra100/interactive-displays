@@ -439,6 +439,25 @@
   line-height: 1.05;
 }
 
+.base-countdown .base-clock__value {
+  font-size: min(70cqh, 24cqw, calc(12 * var(--u)));
+}
+
+.base-countdown[data-final] .base-clock__value {
+  animation: base-countdown-pulse 1s ease-out both;
+}
+
+@keyframes base-countdown-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.45;
+  }
+}
+
 /* ---- Ambient ---- */
 
 .base-bar-graph,

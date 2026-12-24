@@ -4,6 +4,7 @@ import {
   DENSITIES,
   ProfileSchema,
   AssetNameSchema,
+  CountdownCommandSchema,
   assetContentType,
   IdSchema,
   ShowSettingsSchema,
@@ -22,7 +23,8 @@ import { catalogInfo } from "../catalogInfo.ts";
 import { buildOverview } from "../overview.ts";
 import { connectedDisplayIds, type RealtimeServer } from "../realtime.ts";
 import type { GenerateRequest, Generation, RegenerateRequest } from "../generation.ts";
-import type { CommandResult, ShowService } from "../showService.ts";
+import type { LoggedService } from "../activity.ts";
+import type { CommandResult } from "../showService.ts";
 import { ASSET_LIMIT_BYTES } from "../storage/archive.ts";
 
 const IdParams = z.object({ id: IdSchema });
@@ -57,6 +59,7 @@ const SignalValueBody = z
   .object({ value: z.number().finite().optional(), delta: z.number().finite().optional() })
   .strict()
   .refine((body) => (body.value === undefined) !== (body.delta === undefined), "Send either value or delta");
+const CountdownBody = z.object({ command: CountdownCommandSchema }).strict();
 const VideoBody = z.object({ target: IdSchema, command: VideoCommandSchema }).strict();
 const NewShowBody = z.object({ name: z.string().trim().min(1).max(120), copyOf: IdSchema.optional() }).strict();
 const PreviewBody = z.object({ screen: IdSchema }).strict();
@@ -122,7 +125,7 @@ const isRead = (method: string) => method === "GET" || method === "HEAD";
 // With an editor token configured, every write needs it; reads stay open so displays and status pages work.
 export const registerApi = (
   app: FastifyInstance,
-  service: ShowService,
+  service: LoggedService,
   generation: Generation,
   io: RealtimeServer,
   {
@@ -202,6 +205,9 @@ export const registerApi = (
     const overview = buildOverview(service, connectedDisplayIds(io));
     return overview ?? reply.code(503).send({ error: "The server has no active show; check its log" });
   });
+
+  // What changed in the running show, newest first.
+  app.get("/api/activity", async () => ({ entries: service.activity() }));
 
   // Every show in the data directory; one of them is active.
   app.get("/api/shows", async () => ({ shows: await service.shows() }));
@@ -323,6 +329,15 @@ export const registerApi = (
     if (!body.success) return badRequest(reply, body.error);
     const change = body.data.value === undefined ? { delta: body.data.delta ?? 0 } : { value: body.data.value };
     return send(reply, service.setSignal(params.data.id, change), (value) => ({ id: params.data.id, value }));
+  });
+
+  // Starts, holds, resets or restarts a countdown signal.
+  app.post("/api/signals/:id/countdown", async (request, reply) => {
+    const params = SignalParams.safeParse(request.params);
+    if (!params.success) return badRequest(reply, params.error);
+    const body = CountdownBody.safeParse(request.body);
+    if (!body.success) return badRequest(reply, body.error);
+    return send(reply, service.commandCountdown(params.data.id, body.data.command), (value) => ({ id: params.data.id, value }));
   });
 
   // Every draft, for the screen library.

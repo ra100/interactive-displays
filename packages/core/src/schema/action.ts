@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IdSchema } from "./ids.ts";
-import { SignalIdSchema } from "./signal.ts";
+import { CountdownCommandSchema, SignalIdSchema } from "./signal.ts";
 
 export const VIDEO_COMMANDS = ["play", "pause", "toggle", "restart"] as const;
 
@@ -45,6 +45,8 @@ export const ActionSchema = z.discriminatedUnion("do", [
     .refine((action) => action.value === undefined || action.delta === undefined, "Use value or delta, not both"),
   // Show-wide: runs a cue from the show's running order, e.g. a "Hit" button that sets the whole beat.
   z.strictObject({ do: z.literal("cue"), cue: IdSchema, after: AfterSchema }),
+  // Show-wide: starts, holds or resets a countdown signal.
+  z.strictObject({ do: z.literal("countdown"), signal: SignalIdSchema, command: CountdownCommandSchema, after: AfterSchema }),
   // Controls a video widget by its node id: on this screen, or with `on` on the screens of the displays named.
   z.strictObject({ do: z.literal("video"), target: IdSchema, command: VideoCommandSchema, on: TargetSchema.optional(), after: AfterSchema }),
   // Plays a sound from the theme, such as "alert", here or on the displays named.
@@ -57,7 +59,7 @@ export const ActionSchema = z.discriminatedUnion("do", [
 export const ActionsSchema = z.array(ActionSchema).max(8);
 
 // Actions the server runs, because they change more than the display that was touched.
-export const GLOBAL_ACTIONS = ["setState", "setSignal", "cue"] as const;
+export const GLOBAL_ACTIONS = ["setState", "setSignal", "cue", "countdown"] as const;
 // Actions the server runs for that display only: it decides what each display shows.
 export const DISPLAY_ACTIONS = ["navigate", "back"] as const;
 

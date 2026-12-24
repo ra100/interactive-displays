@@ -39,7 +39,7 @@ export const bindingTicks = (binding: Binding, signals: readonly SignalDef[]): b
   if ("ambient" in binding) return true;
   const signal = findDef(signals, binding.signal);
   if (!signal || isServerOwned(signal)) return false;
-  return signal.source.kind !== "static" && signal.source.kind !== "manual";
+  return signal.source.kind === "walk" || signal.source.kind === "wave" || signal.source.kind === "clock";
 };
 
 // A bound value adapted to the type of the prop it replaces: a manual signal (a number) can drive a toggle,

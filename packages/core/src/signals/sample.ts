@@ -75,6 +75,8 @@ export const sampleSource = (source: Source, seed: number, now: number): SignalV
       return formatClock(source.format, now);
     case "manual":
       return manualStart(source);
+    case "countdown":
+      return source.seconds;
   }
 };
 
@@ -124,9 +126,21 @@ export const isTicking = (signal: Pick<SignalDef, "scope" | "source">): boolean 
 export const isSettable = (signal: Pick<SignalDef, "scope" | "source">): boolean =>
   signal.scope === "shared" && signal.source.kind === "manual";
 
+// Shared signals that count down on the server's clock.
+export const isCountdown = (signal: Pick<SignalDef, "scope" | "source">): boolean =>
+  signal.scope === "shared" && signal.source.kind === "countdown";
+
+// Seconds as a timer shows them: 04:32, or 1:04:32 from an hour up.
+export const formatDuration = (seconds: number): string => {
+  const whole = Math.max(0, Math.ceil(seconds));
+  const hours = Math.floor(whole / 3600);
+  const rest = `${pad(Math.floor((whole % 3600) / 60))}:${pad(whole % 60)}`;
+  return hours > 0 ? `${hours}:${rest}` : rest;
+};
+
 // Signals whose live value comes from the server rather than from the display's own clock.
 export const isServerOwned = (signal: Pick<SignalDef, "scope" | "source">): boolean =>
-  isSettable(signal) || isTicking(signal);
+  isSettable(signal) || isTicking(signal) || isCountdown(signal);
 
 type ManualSource = Extract<Source, { kind: "manual" }>;
 

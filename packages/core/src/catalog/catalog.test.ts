@@ -41,6 +41,7 @@ describe("catalog", () => {
       "speed-ladder",
       "star-chart",
       "clock",
+      "countdown",
       "alert-banner",
       "image",
       "video",

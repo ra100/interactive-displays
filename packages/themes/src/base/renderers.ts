@@ -3,7 +3,7 @@ import { BaseAlertBanner } from "./BaseAlertBanner.tsx";
 import { BaseBarGraph, BaseDataCascade, BaseSparkline, BaseStatusMatrix } from "./BaseAmbient.tsx";
 import { BaseButton } from "./BaseButton.tsx";
 import { BaseButtonGroup, BaseSlider, BaseToggle } from "./BaseControls.tsx";
-import { BaseClock, BaseDataGrid, BaseGauge, BaseReadout, BaseStatusLight } from "./BaseData.tsx";
+import { BaseClock, BaseCountdown, BaseDataGrid, BaseGauge, BaseReadout, BaseStatusLight } from "./BaseData.tsx";
 import { BaseFrame } from "./BaseFrame.tsx";
 import { BaseImage } from "./BaseImage.tsx";
 import { BaseHeading, BaseReactor, BaseSpeedLadder, BaseStarChart } from "./BaseNavigation.tsx";
@@ -46,6 +46,7 @@ export const baseRenderers: BaseThemeRenderers = defineRenderers({
     "speed-ladder": BaseSpeedLadder,
     "star-chart": BaseStarChart,
     clock: BaseClock,
+    countdown: BaseCountdown,
     "alert-banner": BaseAlertBanner,
     image: BaseImage,
     video: BaseVideo,

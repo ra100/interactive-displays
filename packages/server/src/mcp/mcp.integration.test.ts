@@ -84,6 +84,7 @@ describe("MCP endpoint", () => {
         "set_panel",
         "set_signal",
         "video_command",
+        "countdown_command",
       ]),
     );
     const applyOps = (await client.listTools()).tools.find((tool) => tool.name === "apply_ops");
@@ -180,6 +181,17 @@ describe("MCP endpoint", () => {
     expect((await server.api<{ state: string }>("GET", "/health")).body.state).toBe("red-alert");
     expect((await call(client, "set_signal", { signal: "shields", value: 40 })).data).toEqual({ signal: "shields", value: 40 });
     expect((await call(client, "set_signal", { signal: "shields" })).isError).toBe(true);
+    expect((await call(client, "countdown_command", { signal: "shields", command: "start" })).isError).toBe(true);
+    const signals = (await server.api<{ show: { signals: unknown[] } }>("GET", "/api/show")).body.show.signals;
+    await server.api("PUT", "/api/show/signals", {
+      signals: [...signals, { id: "destruct", label: "Auto-destruct", scope: "shared", source: { kind: "countdown", seconds: 90 } }],
+    });
+    expect((await call(client, "countdown_command", { signal: "destruct", command: "start" })).data).toEqual({ signal: "destruct", seconds: 90 });
+    const { entries } = (await server.api<{ entries: Array<{ by: unknown; text: string }> }>("GET", "/api/activity")).body;
+    expect(entries.slice(0, 2)).toMatchObject([
+      { by: { kind: "ai" }, text: "Countdown Auto-destruct: start at 01:30" },
+      { by: { kind: "api" }, text: "Changed the signals" },
+    ]);
     expect((await call(client, "run_cue", {})).data).toMatchObject({ cue: "top" });
     expect((await call(client, "run_cue", { cue: "breach" })).data).toMatchObject({ cue: "breach" });
     expect((await call(client, "set_cues", { cues: [{ id: "go", label: "Go", state: "normal" }] })).data).toEqual({ cues: ["go"] });

@@ -61,7 +61,7 @@ describe("server signals", () => {
     expect(signals.set(signal("shields"), { delta: 100 })).toBe(100);
     expect(signals.set(signal("shields"), { value: 100 })).toBeUndefined();
     expect(signals.current(signal("shields"))).toBe(100);
-    expect(signals.saved(show)).toEqual({ shields: 100 });
+    expect(signals.saved(show, 0)).toEqual({ shields: 100 });
   });
 
   it("ticks only what changed, following the state's overrides", () => {
@@ -78,9 +78,9 @@ describe("server signals", () => {
   it("forgets values of signals that are gone or no longer manual", () => {
     const signals = createSignals({ shields: 50, gone: 3 });
     signals.prune(show);
-    expect(signals.saved(show)).toEqual({ shields: 50 });
+    expect(signals.saved(show, 0)).toEqual({ shields: 50 });
 
     signals.prune({ ...show, signals: [] });
-    expect(signals.saved(show)).toEqual({});
+    expect(signals.saved(show, 0)).toEqual({});
   });
 });

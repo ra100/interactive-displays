@@ -22,6 +22,8 @@ export const api = async <T>(
   const headers: Record<string, string> = {};
   const token = readToken();
   if (token) headers["authorization"] = `Bearer ${token}`;
+  // For the change log.
+  headers["x-client"] = window.location.pathname.startsWith("/operator") ? "operator" : "editor";
   let payload: string | Blob | undefined;
   if (file) {
     headers["content-type"] = file.type;
