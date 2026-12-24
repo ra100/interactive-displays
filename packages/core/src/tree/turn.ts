@@ -1,4 +1,4 @@
-import { SLOT_DIRECTION, type SlotName } from "../schema/archetypes.ts";
+import { type ArchetypeId, SLOT_DIRECTION, type SlotName } from "../schema/archetypes.ts";
 import type { ChildEntry, ContainerNode, Node } from "../schema/node.ts";
 import type { Profile } from "../schema/screen.ts";
 
@@ -103,8 +103,12 @@ const asStack = (node: ContainerNode & { layout: { kind: "grid" } }, direction: 
   };
 };
 
+// Layouts whose side panel lies across the screen above the main area whichever way the display stands.
+const BANDED_ASIDE: ReadonlySet<string> = new Set<ArchetypeId>(["split", "s-curve"]);
+
 // What a frame slot's children need: a slot that changed direction rearranged them itself if it holds several.
-const slotNeed = (slot: SlotName, count: number, need: Need, from: Orientation, to: Orientation): Need => {
+const slotNeed = (archetype: string, slot: SlotName, count: number, need: Need, from: Orientation, to: Orientation): Need => {
+  if (slot === "aside" && BANDED_ASIDE.has(archetype)) return "settled";
   const before = slotDirection(slot, from);
   const after = slotDirection(slot, to);
   if (before === after) return slot === "main" ? need : "settled";
@@ -130,7 +134,7 @@ const turnNode = (node: Node, need: Need, from: Orientation, to: Orientation): N
       ...hidden,
       children: node.children.map((child) => {
         const slot = child.slot ?? "main";
-        return { ...child, node: turnNode(child.node, slotNeed(slot, counts.get(slot) ?? 0, need, from, to), from, to) };
+        return { ...child, node: turnNode(child.node, slotNeed(layout.archetype, slot, counts.get(slot) ?? 0, need, from, to), from, to) };
       }),
     };
   }
