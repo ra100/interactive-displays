@@ -11,10 +11,11 @@ import {
   systemState,
   taggedSystems,
   turnGeometry,
-  turnHull,
+  shellDepth,
+  traceTurn,
   turnTags,
 } from "./layout.ts";
-import { decodeLoop, ships } from "./model.ts";
+import { decodeNormal, decodeVarints, ships } from "./model.ts";
 
 const norway = ships.norway;
 const props = (overrides: Record<string, unknown> = {}) => widgets["ship-schematic"].props.parse(overrides);
@@ -61,18 +62,31 @@ describe("ship models", () => {
     }
   });
 
-  it("decodes the lines plan into loops of points", () => {
-    expect(Array.from(decodeLoop("1 2 3 .5-1 0-2.5 1 1"))).toEqual([1, 2, 3, 1.5, 1, 3, -1, 2, 4]);
-    for (const ship of Object.values(ships)) {
-      expect(ship.loops.length).toBeGreaterThan(20);
-      for (const loop of ship.loops) {
-        expect(loop.length % 3).toBe(0);
-        for (let index = 0; index < loop.length; index += 3) {
-          expect(Math.abs(loop[index] ?? 0)).toBeLessThan(ship.size.length / 2 + 2);
-          expect(Math.abs(loop[index + 2] ?? 0)).toBeLessThan(ship.size.height / 2 + 2);
-        }
+  it("unpacks integers and normals", () => {
+    // 0, -1, 1, 16, -17 zigzag to 0, 1, 2, 32, 33; 32 and 33 take two characters.
+    expect(decodeVarints("ABCgBhB")).toEqual([0, -1, 1, 16, -17]);
+    expect(decodeNormal("ff").map((value) => Math.round(value * 10) / 10 + 0)).toEqual([0, 0, 1]);
+    const [x, y, z] = decodeNormal("_f");
+    expect(x).toBeGreaterThan(0.95);
+    expect(Math.hypot(x, y, z)).toBeCloseTo(1);
+  });
+
+  it.each(Object.values(ships))("keeps $id's turning edges and shell on the ship, a normal pair per segment", (ship) => {
+    const { points, segments, normals, shellPoints, shellTriangles } = ship.lines;
+    expect(segments.length).toBeGreaterThan(1000);
+    expect(normals.length).toBe(segments.length * 6);
+    expect(Math.max(...segments)).toBeLessThan(points.length / 3 - 1);
+    const within = (values: Float32Array) => {
+      for (let index = 0; index < values.length; index += 3) {
+        expect(Math.abs(values[index] ?? 0)).toBeLessThan(ship.size.length / 2 + 3);
+        expect(Math.abs(values[index + 1] ?? 0)).toBeLessThan(ship.size.beam / 2 + 3);
+        expect(Math.abs(values[index + 2] ?? 0)).toBeLessThan(ship.size.height / 2 + 3);
       }
-    }
+    };
+    within(points);
+    within(shellPoints);
+    expect(shellTriangles.length % 3).toBe(0);
+    expect(Math.max(...shellTriangles)).toBeLessThan(shellPoints.length / 3);
   });
 });
 
@@ -196,22 +210,51 @@ describe("turning view", () => {
     const { stage } = turnGeometry(norway);
     for (let step = 0; step < 12; step += 1) {
       const yaw = (step / 12) * Math.PI * 2;
-      for (const loop of norway.loops) {
-        for (let index = 0; index < loop.length; index += 3) {
-          const point = projectTurn(yaw, loop[index] ?? 0, loop[index + 1] ?? 0, loop[index + 2] ?? 0);
-          expect(point.x).toBeGreaterThanOrEqual(stage.x);
-          expect(point.x).toBeLessThanOrEqual(stage.x + stage.width);
-          expect(point.y).toBeGreaterThanOrEqual(stage.y);
-          expect(point.y).toBeLessThanOrEqual(stage.y + stage.height);
-        }
+      const { points } = norway.lines;
+      for (let index = 0; index < points.length; index += 3) {
+        const point = projectTurn(yaw, points[index] ?? 0, points[index + 1] ?? 0, points[index + 2] ?? 0);
+        expect(point.x).toBeGreaterThanOrEqual(stage.x);
+        expect(point.x).toBeLessThanOrEqual(stage.x + stage.width);
+        expect(point.y).toBeGreaterThanOrEqual(stage.y);
+        expect(point.y).toBeLessThanOrEqual(stage.y + stage.height);
       }
     }
   });
 
-  it("splits the lines plan into a far and a near half", () => {
-    const hull = turnHull(norway, 0.7);
-    expect(hull.far.length).toBeGreaterThan(100);
-    expect(hull.near.length).toBeGreaterThan(100);
+  it("covers the middle of the stage with the hull and leaves the corners empty", () => {
+    const buffer = shellDepth(norway, 0);
+    const middle = Math.floor(buffer.rows / 2) * buffer.columns + Math.floor(buffer.columns / 2);
+    expect(buffer.depth[middle]).toBeGreaterThan(-Infinity);
+    expect(buffer.depth[0]).toBe(-Infinity);
+    // From port and a little above, the hull's port side is nearer than its middle.
+    expect(buffer.depth[middle]).toBeGreaterThan(0);
+  });
+
+  it("tells the edges in sight from the ones behind the hull", () => {
+    const length = { near: 0, far: 0 };
+    traceTurn(norway, 0.7, (visible, x0, y0, x1, y1) => {
+      length[visible ? "near" : "far"] += Math.hypot(x1 - x0, y1 - y0);
+    });
+    expect(length.near).toBeGreaterThan(10_000);
+    expect(length.far).toBeGreaterThan(10_000);
+  });
+
+  it("hides the keel and shows the top deck, since the view looks down on the ship", () => {
+    const { segments, points } = norway.lines;
+    const heights = Array.from(segments, (first) => ((points[first * 3 + 2] ?? 0) + (points[first * 3 + 5] ?? 0)) / 2);
+    const low = Math.min(...heights);
+    const high = Math.max(...heights);
+    const shown = (keep: (height: number) => boolean) => {
+      const length = { near: 0, far: 0 };
+      for (const yaw of [0, 1.5, 3, 4.5]) {
+        traceTurn(norway, yaw, (visible, x0, y0, x1, y1, segment) => {
+          if (keep(heights[segment] ?? 0)) length[visible ? "near" : "far"] += Math.hypot(x1 - x0, y1 - y0);
+        });
+      }
+      return length.near / (length.near + length.far);
+    };
+    expect(shown((height) => height < low + 4)).toBeLessThan(0.25);
+    expect(shown((height) => height > high - 4)).toBeGreaterThan(0.6);
   });
 
   it("stands labels in two columns with leaders to the markers", () => {

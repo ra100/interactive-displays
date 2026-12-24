@@ -13,8 +13,11 @@ What comes out, all in metres in the ship's frame (x aft, y port, z up, centred 
   arrays and so on, each with its outline per view, whether the hull hides it there, and a label anchor.
 - **Windows** that face each view, **deck lines** in the side and front views, and the **conduits** power runs
   along from the core (drawn by hand in the config).
-- **Lines plan** for the turning view: stations, waterlines and buttocks cut through the solid that depth maps
-  along the three axes enclose (works on open, overlapping meshes where a boolean slice would not).
+- **Turning view**: the feature edges of the line-art objects in three dimensions (creases sharper than 40° and
+  open borders, chained and simplified, each segment with the normals of the two faces that meet along it), and
+  a light closed shell (about 2,400 triangles): marching cubes on the solid that depth maps along the three axes
+  enclose, then quadric decimation. The widget draws an edge while one of its faces turns towards the viewer and
+  the shell does not hide it. Both are packed into short strings (zigzag integers, five bits a character).
 
 ## Running it
 
@@ -23,20 +26,21 @@ software OpenGL (`libegl1`, `libgl1-mesa-dri`).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install bpy numpy scipy scikit-image pillow
+.venv/bin/pip install bpy numpy scipy scikit-image pillow fast-simplification
 
 MODEL=path/to/Norway_2023_MinasTirith_003.blend
 OUT=/tmp/norway
 .venv/bin/python blender_survey.py $MODEL $OUT/survey          # first look: objects, loose parts, six renders
 .venv/bin/python blender_dump.py $MODEL norway.config.json $OUT
 for view in top side front; do .venv/bin/python blender_lineart.py $MODEL norway.config.json $OUT $view; done
+.venv/bin/python blender_turn.py $MODEL norway.config.json $OUT       # turning view edges, seconds
 .venv/bin/python build.py norway.config.json $OUT ../../packages/themes/src/ships/norway.json
 .venv/bin/python preview.py ../../packages/themes/src/ships/norway.json $OUT/preview.png
 ```
 
 The dump takes seconds, each line-art render about a minute (they can run in parallel), the build about 20 s.
-`preview.py` draws the result without the app: the three views with every system in its colour, and the lines
-plan from four angles.
+`preview.py` draws the result without the app: the three views with every system in its colour, and the turning
+view's edges from four angles.
 
 ## Another ship
 

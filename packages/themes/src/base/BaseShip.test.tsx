@@ -73,10 +73,13 @@ describe("ship schematic", () => {
     expect(draw({}, true).container.querySelector(".base-ship__reveal")).toBeNull();
   });
 
-  it("turns the lines plan with markers on the marked systems", () => {
+  it("turns the ship's edges on a canvas with markers on the marked systems", () => {
     const { container } = draw({ view: "turn", mode: "tactical", highlight: ["bridge"] });
     expect(screen.getByText("ROTATION")).toBeInTheDocument();
-    expect(container.querySelector(".base-ship__hull-near")?.getAttribute("d")).toMatch(/^M/);
+    expect(container.querySelector("canvas.base-ship__canvas")).not.toBeNull();
+    // The theme strokes the edges through these two paths.
+    expect(container.querySelector(".base-ship__hull-near")).not.toBeNull();
+    expect(container.querySelector(".base-ship__hull-far")).not.toBeNull();
     expect(container.querySelector(".base-ship__shield--rings")).not.toBeNull();
     expect(systemsOf(container, ".base-ship__marker", "marked")).toEqual(["bridge"]);
     expect(screen.getByText("BRIDGE")).toBeInTheDocument();

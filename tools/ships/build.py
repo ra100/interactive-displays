@@ -4,12 +4,13 @@
 
 Everything is in metres in the ship's frame, centred on the structure's bounding box: x runs aft, y to port,
 z up. A view is a projection of that frame onto the page (y down): top (x, y), side (x, -z), front (y, -z).
-Needs numpy, scipy and scikit-image.
+Needs numpy, scipy, scikit-image and fast-simplification.
 """
 
 import json
 import sys
 
+import fast_simplification
 import numpy as np
 from scipy import ndimage
 from skimage import draw, measure
@@ -363,6 +364,79 @@ def sections():
     return result
 
 
+# ---- Turning view: feature edges in three dimensions and a light shell that hides what is behind it ----
+
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+
+def varints(values):
+    """Integers as characters: zigzag, then five bits a character, the sixth saying another follows."""
+    text = []
+    for value in values:
+        value = int(value)
+        value = value * 2 if value >= 0 else -value * 2 - 1
+        while True:
+            chunk = value & 31
+            value >>= 5
+            text.append(ALPHABET[chunk | (32 if value else 0)])
+            if not value:
+                break
+    return "".join(text)
+
+
+def octahedral(normal):
+    """A unit vector as two characters (six bits each of its octahedral map)."""
+    n = np.asarray(normal, dtype=np.float64)
+    n = n / max(np.abs(n).sum(), 1e-9)
+    u, v = n[0], n[1]
+    if n[2] < 0:
+        u, v = (1 - abs(n[1])) * np.sign(n[0] or 1), (1 - abs(n[0])) * np.sign(n[1] or 1)
+    return "".join(ALPHABET[int(np.clip(round((c + 1) / 2 * 63), 0, 63))] for c in (u, v))
+
+
+def ship_vector(vectors):
+    """A Blender direction in the ship frame (no centring)."""
+    v = np.asarray(vectors, dtype=np.float64)
+    return np.stack([v[..., 1], v[..., 0], v[..., 2]], axis=-1)
+
+
+SHELL_STEP = 1.5  # metres between samples of the solid
+SHELL_TRIANGLES = 2400
+
+
+def shell():
+    """The solid the three depth maps enclose, as a closed mesh of about SHELL_TRIANGLES triangles."""
+    low = flat.min(axis=0) - 2 * SHELL_STEP
+    high = flat.max(axis=0) + 2 * SHELL_STEP
+    axes = [np.arange(low[a], high[a], SHELL_STEP) for a in range(3)]
+    points = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1)
+    solid = DEPTH[0].inside(points, 0.3) & DEPTH[1].inside(points, 0.3) & DEPTH[2].inside(points, 0.3)
+    vertices, faces, _, _ = measure.marching_cubes(solid.astype(np.float32), 0.5)
+    vertices = low + vertices * SHELL_STEP
+    reduction = max(0.0, 1 - SHELL_TRIANGLES / len(faces))
+    vertices, faces = fast_simplification.simplify(vertices.astype(np.float32), faces.astype(np.int32), reduction)
+    print("shell", len(vertices), "vertices", len(faces), "triangles")
+    grid = np.round(ship(vertices) * 10).astype(int)
+    order = faces.reshape(-1)
+    return {
+        "points": varints(np.concatenate([grid[0], np.diff(grid, axis=0).reshape(-1)])),
+        "triangles": varints(np.concatenate([order[:1], np.diff(order)])),
+    }
+
+
+def turn():
+    edges = json.load(open(f"{work}/turn.json"))["edges"]
+    chains, facing = [], []
+    for chain in edges:
+        grid = np.round(ship(np.array(chain["points"])) * 10).astype(int)
+        chains.append(varints(np.concatenate([grid[0], np.diff(grid, axis=0).reshape(-1)])))
+        for pair in chain["normals"]:
+            facing.append(octahedral(ship_vector(pair[0])) + octahedral(ship_vector(pair[1])))
+    result = {"edges": " ".join(chains), "facing": "".join(facing), "shell": shell()}
+    print("turn", {key: len(value) if isinstance(value, str) else {k: len(v) for k, v in value.items()} for key, value in result.items()})
+    return result
+
+
 def main():
     size = flat.max(axis=0) - flat.min(axis=0)
     output = {
@@ -394,8 +468,7 @@ def main():
         {"id": c["id"], "system": c["system"], "points": [[round(float(v), 1) for v in p] for p in ship(np.array(c["points"], float))]}
         for c in config["conduits"]
     ]
-    output["sections"] = sections()
-    print("sections", len(output["sections"]), sum(len(s) for s in output["sections"]), "characters")
+    output["turn"] = turn()
     with open(target, "w") as file:
         json.dump(output, file, separators=(",", ":"))
         file.write("\n")
