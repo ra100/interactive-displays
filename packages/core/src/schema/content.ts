@@ -61,6 +61,10 @@ export const INSTRUMENT_WIDGETS = [
   "spectrogram",
   "star-system",
   "sensor-sweep",
+  "transporter",
+  "power-flow",
+  "deck-plan",
+  "message-log",
 ] as const;
 
 export const InstrumentWidgetSchema = z.enum(INSTRUMENT_WIDGETS);

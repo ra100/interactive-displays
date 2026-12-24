@@ -87,6 +87,7 @@
         "Encryption keys rotated"
       ],
       "instruments": [
+        "message-log",
         "waveform"
       ]
     },
@@ -190,6 +191,9 @@
       ],
       "notes": [
         "Crash couches checked"
+      ],
+      "instruments": [
+        "deck-plan"
       ]
     }
   ],

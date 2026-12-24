@@ -10,12 +10,14 @@ const NUMERIC = /^-?\d+(\.\d+)?$/;
 
 export const DRIFT = { still: 0, calm: 0.015, busy: 0.07 } as const;
 
-// A reading drifting around the value it was given, with as many decimals; text stays as it is.
-export const driftText = (value: string, seedKey: string, now: number, amount: number): string => {
+// A reading drifting around the value it was given, with as many decimals and never past a most (100 for a share);
+// text stays as it is.
+export const driftText = (value: string, seedKey: string, now: number, amount: number, most = Number.POSITIVE_INFINITY): string => {
   if (amount === 0 || !NUMERIC.test(value)) return value;
   const decimals = value.split(".")[1]?.length ?? 0;
   const swing = (wander(seedOf(seedKey), now / 2600) - 0.5) * 2;
-  return (Number(value) * (1 + swing * amount)).toFixed(decimals);
+  const given = Number(value);
+  return Math.min(given * (1 + swing * amount), Math.max(most, given)).toFixed(decimals);
 };
 
 // How full a row's level bar is: a resting level per row that drifts with the number.

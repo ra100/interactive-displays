@@ -126,7 +126,10 @@
           "danger": true
         }
       ],
-      "short": "DECKS"
+      "short": "DECKS",
+      "instruments": [
+        "deck-plan"
+      ]
     },
     {
       "id": "crews",
@@ -170,6 +173,9 @@
       "short": "CREWS",
       "notes": [
         "Mechs charged and on standby"
+      ],
+      "instruments": [
+        "message-log"
       ]
     }
   ],

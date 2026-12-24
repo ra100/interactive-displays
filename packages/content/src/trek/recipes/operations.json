@@ -92,6 +92,7 @@
       ],
       "instruments": [
         "spectrogram",
+        "message-log",
         "spectrum"
       ]
     },
@@ -150,6 +151,7 @@
         }
       ],
       "instruments": [
+        "transporter",
         "body-scan",
         "scan-progress"
       ]

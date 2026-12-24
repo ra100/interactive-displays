@@ -171,6 +171,7 @@
         }
       ],
       "instruments": [
+        "deck-plan",
         "field-map",
         "ship-schematic"
       ]

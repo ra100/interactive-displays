@@ -228,6 +228,9 @@
       ],
       "notes": [
         "Non-essential decks on low power"
+      ],
+      "instruments": [
+        "power-flow"
       ]
     }
   ],

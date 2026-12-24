@@ -372,6 +372,15 @@ describe("instruments and panels", () => {
     }
   });
 
+  it("mostly leads with the instrument of the recipe's first system", () => {
+    const leads: (string | undefined)[] = Array.from({ length: 40 }, (_, seed) => {
+      const screen = generateScreen({ ...base, pack: tacticalPack, recipe: tactical, seed, density: "normal", archetype: "sidebar" });
+      const instruments = ["shield-status", "ship-schematic", "weapons", "target-lock", "speed-ladder", "heading", "star-chart", "reactor"];
+      return nodes(screen.root).flatMap((node) => (node.type === "widget" && instruments.includes(node.kind) ? [node.kind] : []))[0];
+    });
+    expect(leads.filter((kind) => kind === "shield-status" || kind === "ship-schematic").length).toBeGreaterThan(24);
+  });
+
   it("builds the systems' instruments with live values that run to their alert range", () => {
     const shields = widget("shield-status");
     expect(shields?.type === "widget" && Object.keys(shields.bind ?? {})).toEqual(["forward", "aft", "port", "starboard"]);

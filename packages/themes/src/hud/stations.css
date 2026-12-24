@@ -1,0 +1,33 @@
+/* HUD for the ship stations: hairlines, mono figures and a soft glow on what moves. */
+
+.screen[data-theme="hud"] .base-station__label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.screen[data-theme="hud"] :is(.base-station__row, .base-flow__figure, .base-log__time, .base-deck__number) {
+  font-family: "Share Tech Mono", monospace;
+}
+
+.screen[data-theme="hud"] :is(.base-station__row, .base-log__row) {
+  border-bottom: var(--hud-line) solid color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.screen[data-theme="hud"] :is(.base-flow__source, .base-flow__load) {
+  border-width: 0 0 0 calc(0.5 * var(--u));
+  background: linear-gradient(to right, color-mix(in srgb, var(--tone) 20%, transparent), transparent);
+}
+
+.screen[data-theme="hud"] :is(.base-flow__energy, .base-pads__figure, .base-deck__contact) {
+  filter: drop-shadow(0 0 var(--hud-glow) var(--tone));
+}
+
+.screen[data-theme="hud"] .base-flow__line {
+  stroke-width: var(--hud-line);
+  opacity: 0.6;
+}
+
+.screen[data-theme="hud"] .base-log__row {
+  font-family: var(--font-body);
+}

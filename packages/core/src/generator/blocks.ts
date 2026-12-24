@@ -237,6 +237,36 @@ const instrumentWidget = (kind: InstrumentWidget, system: System, tone: Tone, co
       const when = inAlert(context, { hostile: Math.ceil(contacts / 2) });
       return widget(id, kind, { label, contacts, tone }, when ? { when } : {});
     }
+    case "transporter": {
+      // Someone is always half way: the beam runs back and forth, and patterns break up in an alert.
+      const pads = random.pick([4, 6, 6, 7]);
+      const occupied = random.int(2, Math.min(4, pads));
+      const when = inAlert(context, { failing: 1 });
+      const bind = { progress: { ambient: { kind: "wave", min: 5, max: 100, periodMs: random.int(14, 24) * 1000 } } as const };
+      return widget(id, kind, { label, pads, occupied, tone }, when ? { bind, when } : { bind });
+    }
+    case "power-flow": {
+      const loads = [...new Set(context.recipe.nav.map((each) => each.slice(0, 24)))].slice(0, 8);
+      const when = inAlert(context, { failed: Math.ceil(loads.length / 4) });
+      const props = { label, sources: [system.label.slice(0, 24), "AUXILIARY"], loads: loads.length >= 2 ? loads : ["MAIN BUS", "RESERVE"], tone };
+      return widget(id, kind, props, { bind: { level: wandering(level.range, level.alert, context, random, 0.2) }, ...(when ? { when } : {}) });
+    }
+    case "deck-plan": {
+      const contacts = random.int(5, 9);
+      const when = inAlert(context, { intruders: 3, sealed: random.int(3, 6) });
+      return widget(id, kind, { label, deck: random.int(2, 24), contacts, tone }, when ? { when } : {});
+    }
+    case "message-log": {
+      const senders = random.shuffle(context.recipe.systems.map((each) => (each.short ?? each.label).slice(0, 14)));
+      const messages = Array.from({ length: 12 }, (_, index) => {
+        const from = senders[index % senders.length] ?? "OPS";
+        const about = context.recipe.systems.find((each) => (each.short ?? each.label).startsWith(from)) ?? system;
+        const note = about.notes[index % Math.max(1, about.notes.length)];
+        return `${from}: ${note && index < 4 ? note : phrase(context.pack.vocab, about.label, random)}`.slice(0, 100);
+      });
+      const when = inAlert(context, { every: 1.5, urgent: 3 });
+      return widget(id, kind, { label, messages, rows: random.int(7, 10), every: random.int(4, 7), tone }, when ? { when } : {});
+    }
     case "ship-schematic": {
       // Tactical follows the shields and arms in an alert, engineering the power from the core; a system the
       // ship marks (its shuttlebay, its deflector) is picked out; a damaged state turns to damage control.
@@ -478,7 +508,7 @@ export const chooseBlock = (
   system: System,
   slot: "main" | "aside",
   random: Random,
-  options: { used?: ReadonlySet<string>; size?: Block["size"]; tags?: readonly string[] } = {},
+  options: { used?: ReadonlySet<string>; size?: Block["size"]; tags?: readonly string[]; lead?: boolean } = {},
 ): Block | undefined => {
   const { prefer, avoid } = context.recipe.blocks;
   const candidates = context.pack.blocks.filter((block) => blockFits(block, system, slot) && !avoid.includes(block.id));
@@ -487,6 +517,9 @@ export const chooseBlock = (
     candidates.map((block) => {
       let weight = prefer.includes(block.id) ? 3 : 1;
       if (options.used?.has(block.id)) weight *= 0.25;
+      // A system is known by its instrument, so its first panel usually shows it, and the panel a screen leads
+      // with nearly always does.
+      if (block.needs.instruments > 0 && !context.shown.has(system.id)) weight *= options.lead ? 8 : 2.5;
       if (options.size && block.size === options.size) weight *= 3;
       if (options.tags?.some((tag) => block.tags.includes(tag))) weight *= 8;
       return [block, weight] as const;

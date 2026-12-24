@@ -1,0 +1,39 @@
+/* Terminal for the ship stations: one phosphor, square corners, bars in character blocks. */
+
+.screen[data-theme="crt"] .base-station__label {
+  align-self: start;
+  max-width: 100%;
+  padding: 0 0.5em;
+  background: var(--tone);
+  color: var(--theme-bg);
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}
+
+.screen[data-theme="crt"] .base-station__bar {
+  height: 0.6em;
+  mask-image: repeating-linear-gradient(to right, #000 0 0.3em, transparent 0 0.42em);
+}
+
+.screen[data-theme="crt"] .base-flow__source {
+  background: var(--tone);
+  color: var(--theme-bg);
+  text-shadow: none;
+}
+
+.screen[data-theme="crt"] .base-pads__figure {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: max(1.5px, calc(0.25 * var(--u)));
+}
+
+.screen[data-theme="crt"] .base-log__from::after {
+  content: ">";
+}
+
+/* The newest line and urgent ones go inverse, as a terminal marks a line. */
+.screen[data-theme="crt"] .base-log__row[data-tone="danger"] {
+  background: var(--tone);
+  color: var(--theme-bg);
+  text-shadow: none;
+}

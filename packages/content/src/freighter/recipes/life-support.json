@@ -96,6 +96,9 @@
       "short": "AIR",
       "notes": [
         "Oxygen reserve at 61 days"
+      ],
+      "instruments": [
+        "deck-plan"
       ]
     },
     {

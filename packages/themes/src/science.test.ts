@@ -21,6 +21,7 @@ describe("readings", () => {
       expect(text).toMatch(/^\d+\.\d\d$/);
       expect(Math.abs(Number(text) - 14.2)).toBeLessThanOrEqual(14.2 * 0.07 + 0.01);
     }
+    for (let now = 0; now < 60_000; now += 1_000) expect(Number(driftText("99.5", "row", now, 0.07, 100))).toBeLessThanOrEqual(100);
     expect(driftText("O NEG", "row", 5_000, 0.07)).toBe("O NEG");
     expect(driftText("14.20", "row", 5_000, 0)).toBe("14.20");
   });

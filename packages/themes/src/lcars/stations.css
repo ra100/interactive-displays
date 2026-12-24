@@ -1,0 +1,82 @@
+/* LCARS for the ship stations: capped tags and pills with black type instead of boxes. */
+
+.screen[data-theme="lcars"] .base-station__label {
+  align-self: start;
+  max-width: 100%;
+  padding: 0.1em 1.2em 0.1em 0.9em;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+  font-size: min(12cqh, 6cqw, calc(2.1 * var(--u)));
+  letter-spacing: 0.08em;
+}
+
+.screen[data-theme="lcars"] .base-station__row {
+  padding-inline: 0.9em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 24%, transparent);
+}
+
+.screen[data-theme="lcars"] .base-station__row:nth-child(3n + 1) {
+  background: var(--tone);
+  color: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"] .base-station__row:nth-child(3n + 1) .base-station__bar {
+  background: color-mix(in srgb, var(--theme-bg) 30%, transparent);
+}
+
+.screen[data-theme="lcars"] .base-station__row:nth-child(3n + 1) .base-station__bar > span {
+  background: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"] .base-station__bar {
+  border-radius: 0 999px 999px 0;
+}
+
+.screen[data-theme="lcars"] .base-flow__source {
+  border: 0;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"] .base-flow__load {
+  padding-left: 0;
+  border: 0;
+}
+
+.screen[data-theme="lcars"] .base-flow__load .base-flow__name {
+  padding: 0.12em 0.7em;
+  background: var(--tone);
+  color: var(--theme-bg);
+}
+
+.screen[data-theme="lcars"] .base-flow__load .base-flow__figure {
+  border-radius: 0 999px 999px 0;
+}
+
+/* Rooms take the palette in turn, so the deck reads as a map and not as one shape. */
+.screen[data-theme="lcars"] .base-deck__room:nth-child(4n + 1):not([data-sealed="true"]) {
+  --tone: var(--tone-secondary);
+}
+
+.screen[data-theme="lcars"] .base-deck__room:nth-child(7n + 3):not([data-sealed="true"]) {
+  --tone: var(--tone-accent);
+}
+
+.screen[data-theme="lcars"] .base-log__from {
+  padding: 0 0.6em;
+  border-radius: 999px 0 0 999px;
+  background: var(--tone);
+  color: var(--theme-bg);
+  text-align: right;
+}
+
+.screen[data-theme="lcars"] .base-log__row:nth-child(3n + 2):not([data-tone]) {
+  --tone: var(--tone-primary);
+}
+
+.screen[data-theme="lcars"] .base-log__row:nth-child(3n):not([data-tone]) {
+  --tone: var(--tone-info);
+}

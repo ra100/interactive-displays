@@ -11,6 +11,7 @@ import operations from "./recipes/operations.json" with { type: "json" };
 import science from "./recipes/science.json" with { type: "json" };
 import security from "./recipes/security.json" with { type: "json" };
 import tactical from "./recipes/tactical.json" with { type: "json" };
+import transporter from "./recipes/transporter.json" with { type: "json" };
 import vocab from "./vocab.json" with { type: "json" };
 
 // The starship pack: eleven sections of a Star Trek style ship. Plain JSON, so a new section is a data change.
@@ -21,5 +22,5 @@ export const trek: ContentPackInput = {
   theme: "lcars",
   vocab,
   blocks: blocks as ContentPackInput["blocks"],
-  recipes: [engineering, environmental, tactical, helm, science, medical, communications, security, operations, laboratory, astrometrics] as ContentPackInput["recipes"],
+  recipes: [engineering, environmental, tactical, helm, science, medical, communications, security, operations, laboratory, astrometrics, transporter] as ContentPackInput["recipes"],
 };

@@ -82,6 +82,9 @@
       "notes": [
         "Ore refinery cargo, 20 million tonnes",
         "Manifest checksum verified"
+      ],
+      "instruments": [
+        "message-log"
       ]
     },
     {

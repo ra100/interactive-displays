@@ -12,6 +12,7 @@ import { BasePlaceholder } from "./BasePlaceholder.tsx";
 import { BaseDivider, BaseReadoutList } from "./BaseReadouts.tsx";
 import { BaseGlobe, BaseScanProgress, BaseSpectrum, BaseWaveform } from "./BaseScans.tsx";
 import { BaseFieldMap, BaseMolecule, BaseSensorSweep, BaseSpectrogram, BaseStarSystem } from "./BaseScience.tsx";
+import { BaseDeckPlan, BaseMessageLog, BasePowerFlow, BaseTransporter } from "./BaseStations.tsx";
 import { BaseShieldStatus, BaseTargetLock, BaseWeapons } from "./BaseTactical.tsx";
 import { BaseShipSchematic } from "./BaseShip.tsx";
 import { BaseText } from "./BaseText.tsx";
@@ -19,6 +20,7 @@ import { BaseTitle } from "./BaseTitle.tsx";
 import { BaseVideo } from "./BaseVideo.tsx";
 import "./base.css";
 import "./science.css";
+import "./stations.css";
 
 export const baseRenderers: BaseThemeRenderers = defineRenderers({
   id: "base",
@@ -59,6 +61,10 @@ export const baseRenderers: BaseThemeRenderers = defineRenderers({
     heading: BaseHeading,
     "speed-ladder": BaseSpeedLadder,
     "star-chart": BaseStarChart,
+    transporter: BaseTransporter,
+    "power-flow": BasePowerFlow,
+    "deck-plan": BaseDeckPlan,
+    "message-log": BaseMessageLog,
     clock: BaseClock,
     countdown: BaseCountdown,
     "alert-banner": BaseAlertBanner,
