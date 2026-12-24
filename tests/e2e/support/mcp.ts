@@ -6,19 +6,20 @@ export const mcpTool = async (
   name: string,
   args: Record<string, unknown> = {},
   baseUrl = "",
-): Promise<{ isError: boolean; data: unknown; text: string }> => {
+): Promise<{ isError: boolean; data: unknown; text: string; image?: Buffer }> => {
   const response = await request.post(`${baseUrl}/mcp`, {
     headers: { accept: "application/json, text/event-stream" },
     data: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } },
   });
   expect(response.ok()).toBe(true);
-  const { result } = (await response.json()) as { result: { isError?: boolean; content: { text: string }[] } };
-  const text = result.content[0]?.text ?? "";
+  const { result } = (await response.json()) as { result: { isError?: boolean; content: { type: string; text?: string; data?: string }[] } };
+  const text = result.content.find((part) => part.type === "text")?.text ?? "";
+  const picture = result.content.find((part) => part.type === "image")?.data;
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
     data = undefined;
   }
-  return { isError: result.isError === true, data, text };
+  return { isError: result.isError === true, data, text, ...(picture ? { image: Buffer.from(picture, "base64") } : {}) };
 };
