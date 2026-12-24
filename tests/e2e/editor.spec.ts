@@ -144,6 +144,8 @@ test.describe("screen editor", () => {
       await page.mouse.move(to.x, to.y, { steps: 12 });
       await expect(page.locator(".drop-mark")).toBeVisible();
       await page.mouse.up();
+      // dnd-kit swallows clicks for 50 ms after a drop, so the drop itself never counts as one.
+      await page.waitForTimeout(100);
     };
     const centre = async (selector: string) => {
       const box = await page.locator(selector).first().boundingBox();
