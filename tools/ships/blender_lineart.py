@@ -23,6 +23,8 @@ blend, config_path, out, view = sys.argv[1:5]
 config = json.load(open(config_path))
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=blend, load_ui=False)
+# Blender 5.3 and later skip Freestyle style modules unless scripts may run.
+bpy.context.preferences.filepaths.use_scripts_auto_execute = True
 scene = bpy.context.scene
 
 keep = set(config["lineart"])
