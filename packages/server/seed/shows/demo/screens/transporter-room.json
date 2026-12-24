@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 2,
+  "id": "transporter-room",
+  "name": "Transporter room",
+  "tags": [
+    "demo",
+    "lcars",
+    "console",
+    "transporter"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "console"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "tra-title-8",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Transporter room 3",
+            "code": "TRN 47-0163",
+            "tone": "primary"
+          }
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Pads",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Coordinates",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Biofilter",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Cargo mode",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Site to site",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Sickbay",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "sickbay"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Security",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "security-office"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "tra-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "tra-button-9",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Energize",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "tra-button-10",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Lock on",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "tra-button-11",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Hold pattern",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "tra-button-12",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Boost gain",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "tra-button-13",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Abort",
+            "tone": "danger"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "tra-col-4",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "tra-row",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "tra-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tra-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Transporter pads",
+                              "code": "TRN 3-0047",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tra-transporter",
+                            "type": "widget",
+                            "kind": "transporter",
+                            "props": {
+                              "pads": 6,
+                              "occupied": 3,
+                              "tone": "info"
+                            },
+                            "bind": {
+                              "progress": {
+                                "ambient": {
+                                  "kind": "wave",
+                                  "min": 4,
+                                  "max": 100,
+                                  "periodMs": 18000
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "failing": 1
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "failing": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "tra-panel-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tra-title-2",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Pattern buffer",
+                              "code": "TRN 77-B",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tra-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "tra-spectrogram",
+                                  "type": "widget",
+                                  "kind": "spectrogram",
+                                  "props": {
+                                    "label": "Matter stream",
+                                    "bands": 16,
+                                    "tone": "accent"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "tra-divider",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "pills",
+                                    "code": "PB-4",
+                                    "tone": "accent",
+                                    "toneEnd": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "tra-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "BUFFER LOAD",
+                                        "42",
+                                        "%"
+                                      ],
+                                      [
+                                        "PATTERN DECAY",
+                                        "0.12",
+                                        "%"
+                                      ],
+                                      [
+                                        "PHASE COILS",
+                                        "96.4",
+                                        "%"
+                                      ],
+                                      [
+                                        "HEISENBERG COMP",
+                                        "99.2",
+                                        "%"
+                                      ],
+                                      [
+                                        "MOLECULAR CONV",
+                                        "724",
+                                        "GQ"
+                                      ],
+                                      [
+                                        "BUFFER TEMP",
+                                        "97",
+                                        "K"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "accent"
+                                  },
+                                  "bind": {
+                                    "rows:BUFFER LOAD": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 34,
+                                        "max": 55,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 88,
+                                          "max": 100,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 88,
+                                          "max": 100,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    },
+                                    "rows:PATTERN DECAY": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 0.05,
+                                        "max": 0.3,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 8,
+                                          "max": 24,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 8,
+                                          "max": 24,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    },
+                                    "rows:PHASE COILS": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 93,
+                                        "max": 99,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 40,
+                                          "max": 60,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 40,
+                                          "max": 60,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "tra-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "label": "Confinement beam",
+                  "code": "TRN-2214",
+                  "at": 56,
+                  "tone": "primary",
+                  "toneEnd": "accent"
+                }
+              }
+            },
+            {
+              "weight": 2.4,
+              "node": {
+                "id": "tra-row-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "tra-panel-3",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bracket"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tra-title-3",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Targeting",
+                              "code": "TRN 18-6",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tra-row-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "medium"
+                            },
+                            "children": [
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "tra-globe",
+                                  "type": "widget",
+                                  "kind": "globe",
+                                  "props": {
+                                    "label": "Landing site",
+                                    "sites": 2,
+                                    "tone": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "tra-readout-list-2",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "TARGET LOCK",
+                                        "98",
+                                        "%"
+                                      ],
+                                      [
+                                        "RANGE",
+                                        "24180",
+                                        "KM"
+                                      ],
+                                      [
+                                        "LATITUDE",
+                                        "47.21",
+                                        "DEG"
+                                      ],
+                                      [
+                                        "LONGITUDE",
+                                        "118.04",
+                                        "DEG"
+                                      ],
+                                      [
+                                        "INTERFERENCE",
+                                        "3.4",
+                                        "%"
+                                      ],
+                                      [
+                                        "SCAN RESOLUTION",
+                                        "0.32",
+                                        "NM"
+                                      ],
+                                      [
+                                        "DOPPLER SHIFT",
+                                        "18",
+                                        "HZ"
+                                      ],
+                                      [
+                                        "ORBITAL SPEED",
+                                        "7.42",
+                                        "KM/S"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "rows:TARGET LOCK": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 95,
+                                        "max": 100,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 12,
+                                          "max": 45,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 12,
+                                          "max": 45,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    },
+                                    "rows:INTERFERENCE": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 1,
+                                        "max": 7,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 55,
+                                          "max": 90,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 55,
+                                          "max": 90,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "tra-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tra-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Annular confinement",
+                              "code": "TRN 9-90",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tra-col-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "tra-waveform",
+                                  "type": "widget",
+                                  "kind": "waveform",
+                                  "props": {
+                                    "shape": "sine",
+                                    "traces": 3,
+                                    "tone": "info"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "shape": "noise",
+                                        "speed": "fast"
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "shape": "noise",
+                                        "speed": "fast"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "weight": 1,
+                                "node": {
+                                  "id": "tra-row-3",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "stack",
+                                    "direction": "row",
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "node": {
+                                        "id": "tra-gauge",
+                                        "type": "widget",
+                                        "kind": "gauge",
+                                        "props": {
+                                          "label": "Field strength",
+                                          "value": 94,
+                                          "unit": "%",
+                                          "variant": "segmented",
+                                          "tone": "info",
+                                          "dangerBelow": 50
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 90,
+                                              "max": 98,
+                                              "volatility": 0.25
+                                            },
+                                            "byState": {
+                                              "red-alert": {
+                                                "min": 22,
+                                                "max": 48,
+                                                "volatility": 0.8
+                                              },
+                                              "damaged": {
+                                                "min": 22,
+                                                "max": 48,
+                                                "volatility": 0.9
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "tra-gauge-2",
+                                        "type": "widget",
+                                        "kind": "gauge",
+                                        "props": {
+                                          "label": "Carrier gain",
+                                          "value": 61,
+                                          "unit": "%",
+                                          "variant": "segmented",
+                                          "tone": "secondary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 55,
+                                              "max": 68,
+                                              "volatility": 0.25
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.3,
+                    "node": {
+                      "id": "tra-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tra-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Biofilter",
+                              "code": "TRN 5-12",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tra-col-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "tra-molecule",
+                                  "type": "widget",
+                                  "kind": "molecule",
+                                  "props": {
+                                    "atoms": 16,
+                                    "tone": "secondary"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1,
+                                "node": {
+                                  "id": "tra-scan-progress",
+                                  "type": "widget",
+                                  "kind": "scan-progress",
+                                  "props": {
+                                    "label": "Pathogen sweep",
+                                    "seconds": 12,
+                                    "done": "CLEAR",
+                                    "tone": "success"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "tra-col-5",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 1,
+              "node": {
+                "id": "tra-clock",
+                "type": "widget",
+                "kind": "clock",
+                "props": {
+                  "format": "stardate",
+                  "label": "Stardate",
+                  "tone": "secondary"
+                }
+              }
+            },
+            {
+              "node": {
+                "id": "tra-divider-3",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "blocks",
+                  "code": "T-309",
+                  "tone": "accent",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 4,
+              "node": {
+                "id": "tra-panel-6",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "rails"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "tra-title-6",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Transport log",
+                        "code": "TRN 40",
+                        "tone": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "tra-message-log",
+                      "type": "widget",
+                      "kind": "message-log",
+                      "props": {
+                        "rows": 9,
+                        "every": 6,
+                        "messages": [
+                          "PAD 1: Commander on board",
+                          "PAD 2: Two crew to the surface",
+                          "CARGO: Medical supplies received",
+                          "PAD 4: Lieutenant on board",
+                          "BRIDGE: Site to site approved",
+                          "PAD 6: Sample container on board",
+                          "SEC: Weapons check complete",
+                          "PAD 3: Away team recalled",
+                          "CARGO: Pallet 47 released",
+                          "MED: Biofilter clear"
+                        ],
+                        "tone": "secondary"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "urgent": 3,
+                            "every": 2
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "urgent": 3,
+                            "every": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 3,
+              "node": {
+                "id": "tra-panel-7",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bottom-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "tra-title-7",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Emitter array",
+                        "code": "TRN 61-1",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "tra-readout-list-3",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "EMITTER 1",
+                            "97",
+                            "%"
+                          ],
+                          [
+                            "EMITTER 2",
+                            "95",
+                            "%"
+                          ],
+                          [
+                            "EMITTER 3",
+                            "98",
+                            "%"
+                          ],
+                          [
+                            "EMITTER 4",
+                            "91",
+                            "%"
+                          ],
+                          [
+                            "EMITTER 5",
+                            "96",
+                            "%"
+                          ],
+                          [
+                            "DUTY CYCLE",
+                            "42",
+                            "%"
+                          ],
+                          [
+                            "COOLDOWN",
+                            "8",
+                            "S"
+                          ]
+                        ],
+                        "columns": 1,
+                        "tone": "info"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "tra-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "Pads clear. Ready to energize",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Pattern degrading. Boost the gain",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

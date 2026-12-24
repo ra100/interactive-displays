@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 2,
+  "id": "security-office",
+  "name": "Security office",
+  "tags": [
+    "demo",
+    "lcars",
+    "split",
+    "security"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "split"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "sec-title-9",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Security office",
+            "code": "SEC 47-4712",
+            "tone": "secondary"
+          }
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "sec-row-2",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 1.3,
+              "node": {
+                "id": "sec-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bracket"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sec-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Brig",
+                        "code": "SEC 4-471",
+                        "tone": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sec-readout-list",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "CELL 1 FIELD",
+                            "99.4",
+                            "%"
+                          ],
+                          [
+                            "CELL 2 FIELD",
+                            "99.1",
+                            "%"
+                          ],
+                          [
+                            "CELL 3 FIELD",
+                            "98.7",
+                            "%"
+                          ],
+                          [
+                            "OCCUPIED",
+                            "1"
+                          ],
+                          [
+                            "AIR SUPPLY",
+                            "100",
+                            "%"
+                          ],
+                          [
+                            "FIELD POWER",
+                            "64",
+                            "KW"
+                          ]
+                        ],
+                        "columns": 2,
+                        "tone": "secondary"
+                      },
+                      "bind": {
+                        "rows:CELL 1 FIELD": {
+                          "ambient": {
+                            "kind": "walk",
+                            "min": 98.5,
+                            "max": 99.9,
+                            "volatility": 0.25
+                          },
+                          "byState": {
+                            "red-alert": {
+                              "min": 20,
+                              "max": 55,
+                              "volatility": 0.8
+                            },
+                            "damaged": {
+                              "min": 20,
+                              "max": 55,
+                              "volatility": 0.9
+                            }
+                          }
+                        },
+                        "rows:FIELD POWER": {
+                          "ambient": {
+                            "kind": "walk",
+                            "min": 58,
+                            "max": 70,
+                            "volatility": 0.25
+                          },
+                          "byState": {
+                            "red-alert": {
+                              "min": 88,
+                              "max": 120,
+                              "volatility": 0.8
+                            },
+                            "damaged": {
+                              "min": 88,
+                              "max": 120,
+                              "volatility": 0.9
+                            }
+                          }
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 1
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1.2,
+              "node": {
+                "id": "sec-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sec-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Force fields",
+                        "code": "SEC 11-08",
+                        "tone": "accent"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sec-field-map",
+                      "type": "widget",
+                      "kind": "field-map",
+                      "props": {
+                        "view": "contour",
+                        "sources": 3,
+                        "unit": "KW",
+                        "tone": "accent"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1,
+              "node": {
+                "id": "sec-panel-3",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sec-title-3",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Armoury",
+                        "code": "SEC 2-119",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sec-col",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
+                      },
+                      "children": [
+                        {
+                          "node": {
+                            "id": "sec-row",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "sec-readout",
+                                  "type": "widget",
+                                  "kind": "readout",
+                                  "props": {
+                                    "label": "Phasers",
+                                    "value": "48 / 48",
+                                    "tone": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sec-readout-2",
+                                  "type": "widget",
+                                  "kind": "readout",
+                                  "props": {
+                                    "label": "Lockers",
+                                    "value": "Sealed",
+                                    "tone": "success"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "value": "Open",
+                                        "tone": "danger"
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "value": "Open",
+                                        "tone": "danger"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "sec-divider",
+                            "type": "widget",
+                            "kind": "divider",
+                            "props": {
+                              "shape": "ticks",
+                              "code": "A-6",
+                              "tone": "primary",
+                              "toneEnd": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 2,
+                          "node": {
+                            "id": "sec-status-matrix",
+                            "type": "widget",
+                            "kind": "status-matrix",
+                            "props": {
+                              "label": "Locker seals",
+                              "columns": 12,
+                              "rows": 2,
+                              "activity": "calm",
+                              "tone": "primary"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Intruder scan",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Force fields",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Brig",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Access codes",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Lockdown",
+            "tone": "danger"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Transporter",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "transporter-room"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Tactical",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "tactical"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "sec-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "sec-col-3",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "sec-row-3",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "sec-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sec-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Internal sensors",
+                              "code": "SEC 8-1201",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sec-deck-plan",
+                            "type": "widget",
+                            "kind": "deck-plan",
+                            "props": {
+                              "label": "Deck 8",
+                              "deck": 8,
+                              "contacts": 9,
+                              "tone": "primary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "intruders": 3,
+                                  "sealed": 6
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "intruders": 3,
+                                  "sealed": 6
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "sec-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sec-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Access log",
+                              "code": "SEC 90-3",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sec-message-log",
+                            "type": "widget",
+                            "kind": "message-log",
+                            "props": {
+                              "rows": 10,
+                              "every": 4,
+                              "messages": [
+                                "DECK 8: Badge accepted, science lab 4",
+                                "DECK 12: Badge accepted, quarters",
+                                "DECK 36: Engineering shift change",
+                                "DECK 5: Sickbay visitor logged",
+                                "DECK 8: Door 12 held open",
+                                "DECK 21: Badge refused, armoury",
+                                "DECK 10: Mess hall at capacity",
+                                "DECK 2: Bridge access granted",
+                                "DECK 14: Patrol 3 checks in",
+                                "DECK 31: Shuttlebay cleared"
+                              ],
+                              "tone": "info"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "urgent": 4,
+                                  "every": 1.5
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "urgent": 4,
+                                  "every": 1.5
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "sec-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "stepped",
+                  "code": "SEC-4471",
+                  "at": 64,
+                  "tone": "secondary",
+                  "toneEnd": "accent"
+                }
+              }
+            },
+            {
+              "weight": 2.2,
+              "node": {
+                "id": "sec-row-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "sec-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sec-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Section status",
+                              "code": "SEC 7-7",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sec-readout-list-2",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "DECK 1 TO 4",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "DECK 5 TO 9",
+                                  "98",
+                                  "%"
+                                ],
+                                [
+                                  "DECK 10 TO 15",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "DECK 16 TO 22",
+                                  "99",
+                                  "%"
+                                ],
+                                [
+                                  "DECK 23 TO 30",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "DECK 31 TO 42",
+                                  "97",
+                                  "%"
+                                ],
+                                [
+                                  "DOORS SEALED",
+                                  "22"
+                                ],
+                                [
+                                  "MOTION EVENTS",
+                                  "14",
+                                  "/H"
+                                ],
+                                [
+                                  "PATROLS OUT",
+                                  "6"
+                                ],
+                                [
+                                  "SCAN COVERAGE",
+                                  "97",
+                                  "%"
+                                ]
+                              ],
+                              "columns": 2,
+                              "tone": "secondary"
+                            },
+                            "bind": {
+                              "rows:SCAN COVERAGE": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 95,
+                                  "max": 99,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 48,
+                                    "max": 70,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 48,
+                                    "max": 70,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              },
+                              "rows:DECK 5 TO 9": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 96,
+                                  "max": 99,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 10,
+                                    "max": 40,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 10,
+                                    "max": 40,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 3
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.6,
+                    "node": {
+                      "id": "sec-panel-7",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sec-title-7",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Voice analysis",
+                              "code": "SEC 33-0",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sec-col-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "sec-waveform",
+                                  "type": "widget",
+                                  "kind": "waveform",
+                                  "props": {
+                                    "shape": "noise",
+                                    "traces": 2,
+                                    "tone": "accent"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "sec-divider-3",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "double",
+                                    "code": "V-12",
+                                    "tone": "accent",
+                                    "toneEnd": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1,
+                                "node": {
+                                  "id": "sec-scan-progress",
+                                  "type": "widget",
+                                  "kind": "scan-progress",
+                                  "props": {
+                                    "label": "Matching voiceprint",
+                                    "seconds": 16,
+                                    "done": "MATCH",
+                                    "tone": "accent"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.6,
+                    "node": {
+                      "id": "sec-panel-8",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sec-title-8",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Watch",
+                              "code": "SEC 1-02",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sec-data-grid",
+                            "type": "widget",
+                            "kind": "data-grid",
+                            "props": {
+                              "columns": [
+                                "Team",
+                                "Post",
+                                "State"
+                              ],
+                              "rows": [
+                                [
+                                  "Alpha",
+                                  "Bridge",
+                                  "On post"
+                                ],
+                                [
+                                  "Beta",
+                                  "Brig",
+                                  "On post"
+                                ],
+                                [
+                                  "Gamma",
+                                  "Deck 8",
+                                  "Patrol"
+                                ],
+                                [
+                                  "Delta",
+                                  "Armoury",
+                                  "On post"
+                                ],
+                                [
+                                  "Echo",
+                                  "Deck 31",
+                                  "Patrol"
+                                ]
+                              ],
+                              "highlight": 2,
+                              "tone": "info"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "sec-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "All decks secure",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Intruder alert. Deck 8 sealed",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

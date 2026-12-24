@@ -334,6 +334,113 @@
             },
             {
               "node": {
+                "id": "msd-divider",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "blocks",
+                  "code": "M-74",
+                  "tone": "accent",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 3.4,
+              "node": {
+                "id": "msd-readout-list",
+                "type": "widget",
+                "kind": "readout-list",
+                "props": {
+                  "rows": [
+                    [
+                      "FRAME STRESS",
+                      "2.7",
+                      "GPA"
+                    ],
+                    [
+                      "SIF HARMONIC",
+                      "46.6",
+                      "KHZ"
+                    ],
+                    [
+                      "KEEL",
+                      "99",
+                      "%"
+                    ],
+                    [
+                      "SAUCER RIM",
+                      "98",
+                      "%"
+                    ],
+                    [
+                      "PORT PYLON",
+                      "97",
+                      "%"
+                    ],
+                    [
+                      "STBD PYLON",
+                      "98",
+                      "%"
+                    ],
+                    [
+                      "AIRLOCKS",
+                      "34"
+                    ],
+                    [
+                      "BREACHES",
+                      "0"
+                    ],
+                    [
+                      "REPAIR TEAMS",
+                      "6"
+                    ]
+                  ],
+                  "columns": 1,
+                  "tone": "secondary"
+                },
+                "when": [
+                  {
+                    "state": "red-alert",
+                    "props": {
+                      "activity": "busy",
+                      "flagged": 2
+                    }
+                  },
+                  {
+                    "state": "damaged",
+                    "props": {
+                      "activity": "busy",
+                      "flagged": 5
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 2.6,
+              "node": {
+                "id": "msd-deck-plan",
+                "type": "widget",
+                "kind": "deck-plan",
+                "props": {
+                  "label": "Deck 12",
+                  "deck": 12,
+                  "contacts": 6,
+                  "tone": "accent"
+                },
+                "when": [
+                  {
+                    "state": "damaged",
+                    "props": {
+                      "sealed": 9
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
                 "id": "sections",
                 "type": "widget",
                 "kind": "button",

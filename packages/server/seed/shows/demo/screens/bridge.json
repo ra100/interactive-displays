@@ -41,7 +41,13 @@
           "props": {
             "label": "Helm",
             "tone": "primary"
-          }
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "conn"
+            }
+          ]
         }
       },
       {
@@ -89,7 +95,13 @@
           "props": {
             "label": "Science",
             "tone": "info"
-          }
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "sensors"
+            }
+          ]
         }
       },
       {
@@ -101,7 +113,85 @@
           "props": {
             "label": "Comms",
             "tone": "accent"
-          }
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "comms"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "nav-ops",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Operations",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "operations"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "nav-security",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Security",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "security-office"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "nav-medical",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Medical",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "sickbay"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "nav-transporter",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Transporter",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "transporter-room"
+            }
+          ]
         }
       },
       {
@@ -112,182 +202,664 @@
           "layout": {
             "kind": "stack",
             "direction": "column",
-            "gap": "large"
+            "gap": "small"
           },
           "children": [
             {
-              "weight": 1,
-              "node": {
-                "id": "ship-status",
-                "type": "widget",
-                "kind": "title",
-                "props": {
-                  "text": "Ship status",
-                  "code": "47-1138",
-                  "tone": "info"
-                }
-              }
-            },
-            {
               "weight": 3,
               "node": {
-                "id": "readouts",
+                "id": "brg-row",
                 "type": "container",
                 "layout": {
-                  "kind": "grid",
-                  "columns": [
-                    "1fr",
-                    "1fr"
-                  ],
-                  "rows": [
-                    "1fr",
-                    "1fr",
-                    "1fr"
-                  ],
-                  "gap": "small"
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
                 },
                 "children": [
                   {
-                    "area": {
-                      "col": 1,
-                      "row": 1
-                    },
+                    "weight": 2.2,
                     "node": {
-                      "id": "hull",
-                      "type": "widget",
-                      "kind": "readout",
-                      "props": {
-                        "label": "Hull integrity",
-                        "value": 100,
-                        "unit": "%",
-                        "tone": "secondary"
+                      "id": "brg-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
                       },
-                      "bind": {
-                        "value": {
-                          "signal": "hull"
-                        }
-                      },
-                      "when": [
+                      "children": [
                         {
-                          "state": "damaged",
-                          "props": {
-                            "tone": "danger"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "area": {
-                      "col": 2,
-                      "row": 1
-                    },
-                    "node": {
-                      "id": "shields",
-                      "type": "widget",
-                      "kind": "readout",
-                      "props": {
-                        "label": "Shields",
-                        "value": 0,
-                        "unit": "%",
-                        "tone": "secondary"
-                      },
-                      "bind": {
-                        "value": {
-                          "signal": "shields"
-                        }
-                      },
-                      "when": [
-                        {
-                          "state": "yellow-alert",
-                          "props": {
-                            "tone": "warning"
+                          "slot": "title",
+                          "node": {
+                            "id": "ship-status",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Ship status",
+                              "code": "47-1138",
+                              "tone": "info"
+                            }
                           }
                         },
                         {
-                          "state": "red-alert",
-                          "props": {
-                            "tone": "danger"
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 3,
+                                "node": {
+                                  "id": "readouts",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "grid",
+                                    "columns": [
+                                      "1fr",
+                                      "1fr"
+                                    ],
+                                    "rows": [
+                                      "1fr",
+                                      "1fr",
+                                      "1fr"
+                                    ],
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "area": {
+                                        "col": 1,
+                                        "row": 1
+                                      },
+                                      "node": {
+                                        "id": "hull",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Hull integrity",
+                                          "value": 100,
+                                          "unit": "%",
+                                          "tone": "secondary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "signal": "hull"
+                                          }
+                                        },
+                                        "when": [
+                                          {
+                                            "state": "damaged",
+                                            "props": {
+                                              "tone": "danger"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "area": {
+                                        "col": 2,
+                                        "row": 1
+                                      },
+                                      "node": {
+                                        "id": "shields",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Shields",
+                                          "value": 0,
+                                          "unit": "%",
+                                          "tone": "secondary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "signal": "shields"
+                                          }
+                                        },
+                                        "when": [
+                                          {
+                                            "state": "yellow-alert",
+                                            "props": {
+                                              "tone": "warning"
+                                            }
+                                          },
+                                          {
+                                            "state": "red-alert",
+                                            "props": {
+                                              "tone": "danger"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "area": {
+                                        "col": 1,
+                                        "row": 2
+                                      },
+                                      "node": {
+                                        "id": "warp",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Warp factor",
+                                          "value": 6.2,
+                                          "precision": 1,
+                                          "tone": "secondary"
+                                        },
+                                        "bind": {
+                                          "value": {
+                                            "signal": "warp.factor"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "area": {
+                                        "col": 2,
+                                        "row": 2
+                                      },
+                                      "node": {
+                                        "id": "course",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Heading",
+                                          "value": "127 mark 4",
+                                          "tone": "secondary"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "area": {
+                                        "col": 1,
+                                        "row": 3
+                                      },
+                                      "node": {
+                                        "id": "crew",
+                                        "type": "widget",
+                                        "kind": "readout",
+                                        "props": {
+                                          "label": "Crew complement",
+                                          "value": "1,014",
+                                          "tone": "secondary"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "area": {
+                                        "col": 2,
+                                        "row": 3
+                                      },
+                                      "node": {
+                                        "id": "stardate",
+                                        "type": "widget",
+                                        "kind": "clock",
+                                        "props": {
+                                          "label": "Stardate",
+                                          "format": "stardate",
+                                          "tone": "secondary"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "brg-divider",
+                                  "type": "widget",
+                                  "kind": "divider",
+                                  "props": {
+                                    "shape": "ticks",
+                                    "code": "NCC 47",
+                                    "tone": "info",
+                                    "toneEnd": "secondary"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2.4,
+                                "node": {
+                                  "id": "brg-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "CORE OUTPUT",
+                                        "94",
+                                        "%"
+                                      ],
+                                      [
+                                        "EPS LOAD",
+                                        "60",
+                                        "%"
+                                      ],
+                                      [
+                                        "COOLANT",
+                                        "310",
+                                        "K"
+                                      ],
+                                      [
+                                        "LIFE SUPPORT",
+                                        "100",
+                                        "%"
+                                      ],
+                                      [
+                                        "INERTIAL DAMPING",
+                                        "98",
+                                        "%"
+                                      ],
+                                      [
+                                        "GRAVITY",
+                                        "1.00",
+                                        "G"
+                                      ],
+                                      [
+                                        "TURBOLIFTS",
+                                        "14"
+                                      ],
+                                      [
+                                        "DOCKING PORTS",
+                                        "0"
+                                      ]
+                                    ],
+                                    "columns": 2,
+                                    "tone": "secondary"
+                                  },
+                                  "bind": {
+                                    "rows:CORE OUTPUT": {
+                                      "signal": "warp.output"
+                                    },
+                                    "rows:EPS LOAD": {
+                                      "signal": "eps.load"
+                                    },
+                                    "rows:COOLANT": {
+                                      "signal": "coolant.temp"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
                     }
                   },
                   {
-                    "area": {
-                      "col": 1,
-                      "row": 2
-                    },
+                    "weight": 2,
                     "node": {
-                      "id": "warp",
-                      "type": "widget",
-                      "kind": "readout",
-                      "props": {
-                        "label": "Warp factor",
-                        "value": 6.2,
-                        "precision": 1,
-                        "tone": "secondary"
+                      "id": "brg-panel-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top"
                       },
-                      "bind": {
-                        "value": {
-                          "signal": "warp.factor"
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "brg-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Ship systems",
+                              "code": "BRG 1-04",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-ship-schematic",
+                            "type": "widget",
+                            "kind": "ship-schematic",
+                            "props": {
+                              "view": "side",
+                              "mode": "tactical",
+                              "tone": "primary"
+                            },
+                            "bind": {
+                              "shields": {
+                                "signal": "shields"
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "armed": true
+                                }
+                              }
+                            ]
+                          }
                         }
-                      }
+                      ]
                     }
                   },
                   {
-                    "area": {
-                      "col": 2,
-                      "row": 2
-                    },
+                    "weight": 2,
                     "node": {
-                      "id": "course",
-                      "type": "widget",
-                      "kind": "readout",
-                      "props": {
-                        "label": "Heading",
-                        "value": "127 mark 4",
-                        "tone": "secondary"
-                      }
-                    }
-                  },
-                  {
-                    "area": {
-                      "col": 1,
-                      "row": 3
-                    },
-                    "node": {
-                      "id": "crew",
-                      "type": "widget",
-                      "kind": "readout",
-                      "props": {
-                        "label": "Crew complement",
-                        "value": "1,014",
-                        "tone": "secondary"
-                      }
-                    }
-                  },
-                  {
-                    "area": {
-                      "col": 2,
-                      "row": 3
-                    },
-                    "node": {
-                      "id": "stardate",
-                      "type": "widget",
-                      "kind": "clock",
-                      "props": {
-                        "label": "Stardate",
-                        "format": "stardate",
-                        "tone": "secondary"
-                      }
+                      "id": "brg-panel-3",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "brg-title-2",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Reports",
+                              "code": "BRG 6-60",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-message-log",
+                            "type": "widget",
+                            "kind": "message-log",
+                            "props": {
+                              "rows": 10,
+                              "every": 6,
+                              "messages": [
+                                "ENG: Warp core stable at 94 percent",
+                                "CONN: Course correction 0.4 degrees",
+                                "OPS: Shuttlebay 2 cleared for departure",
+                                "SCI: Stellar survey 60 percent complete",
+                                "MED: Two crew released from sickbay",
+                                "SEC: Deck 12 sweep complete",
+                                "TAC: No contacts in range",
+                                "OPS: Transporter room 3 on standby",
+                                "ENG: EPS conduit 47 back on line",
+                                "SCI: Probe 4 telemetry received"
+                              ],
+                              "tone": "accent"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "urgent": 4,
+                                  "every": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "urgent": 4,
+                                  "every": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
                     }
                   }
                 ]
               }
             },
             {
-              "weight": 1,
+              "node": {
+                "id": "brg-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "label": "Forward view",
+                  "code": "BRG-0471",
+                  "at": 52,
+                  "tone": "primary",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 2.2,
+              "node": {
+                "id": "brg-row-2",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "brg-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bracket"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "brg-title-3",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Navigation",
+                              "code": "CON 2-15",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-star-chart",
+                            "type": "widget",
+                            "kind": "star-chart",
+                            "props": {
+                              "destination": "Starbase 74",
+                              "waypoints": 5,
+                              "stars": 70,
+                              "tone": "info"
+                            },
+                            "bind": {
+                              "progress": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 30,
+                                  "max": 55,
+                                  "volatility": 0.05
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "brg-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "brg-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Sensor contacts",
+                              "code": "SCI 9-31",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-sensor-sweep",
+                            "type": "widget",
+                            "kind": "sensor-sweep",
+                            "props": {
+                              "contacts": 6,
+                              "range": 40,
+                              "unit": "AU",
+                              "tone": "primary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "hostile": 3
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "hostile": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.4,
+                    "node": {
+                      "id": "brg-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "brg-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Stations",
+                              "code": "BRG 3-77",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "brg-readout-list-2",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "CONN",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "OPS",
+                                  "98",
+                                  "%"
+                                ],
+                                [
+                                  "TACTICAL",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "SCIENCE",
+                                  "96",
+                                  "%"
+                                ],
+                                [
+                                  "ENGINEERING",
+                                  "99",
+                                  "%"
+                                ],
+                                [
+                                  "MISSION OPS",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "ENVIRONMENT",
+                                  "97",
+                                  "%"
+                                ]
+                              ],
+                              "columns": 1,
+                              "tone": "secondary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 0.32,
               "node": {
                 "id": "actions",
                 "type": "container",
@@ -425,7 +997,7 @@
               }
             },
             {
-              "weight": 0.25,
+              "weight": 0.14,
               "node": {
                 "id": "main-bar",
                 "type": "decor",
@@ -447,7 +1019,7 @@
           "type": "widget",
           "kind": "text",
           "props": {
-            "text": "ALL SYSTEMS NOMINAL \u00b7 HOLDING COURSE",
+            "text": "ALL SYSTEMS NOMINAL · HOLDING COURSE",
             "size": "small",
             "tone": "secondary"
           },
@@ -455,21 +1027,21 @@
             {
               "state": "yellow-alert",
               "props": {
-                "text": "YELLOW ALERT \u00b7 SHIELDS UP \u00b7 ALL DECKS STAND BY",
+                "text": "YELLOW ALERT · SHIELDS UP · ALL DECKS STAND BY",
                 "tone": "warning"
               }
             },
             {
               "state": "red-alert",
               "props": {
-                "text": "RED ALERT \u00b7 ALL HANDS TO BATTLE STATIONS",
+                "text": "RED ALERT · ALL HANDS TO BATTLE STATIONS",
                 "tone": "danger"
               }
             },
             {
               "state": "damaged",
               "props": {
-                "text": "HULL BREACH DECK 12 \u00b7 DAMAGE CONTROL TEAMS REPORT",
+                "text": "HULL BREACH DECK 12 · DAMAGE CONTROL TEAMS REPORT",
                 "tone": "danger"
               }
             }

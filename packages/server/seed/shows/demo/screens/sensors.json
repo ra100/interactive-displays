@@ -46,43 +46,217 @@
           },
           "children": [
             {
+              "weight": 1.1,
               "node": {
-                "id": "sci-range",
-                "type": "widget",
-                "kind": "readout",
-                "props": {
-                  "label": "Range",
-                  "value": 4.7,
-                  "tone": "info",
-                  "precision": 1,
-                  "unit": "LY"
-                }
+                "id": "sci-figures",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "column",
+                  "gap": "small"
+                },
+                "children": [
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "sci-range",
+                      "type": "widget",
+                      "kind": "readout",
+                      "props": {
+                        "label": "Range",
+                        "value": 4.7,
+                        "tone": "info",
+                        "precision": 1,
+                        "unit": "LY"
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "sci-contacts",
+                      "type": "widget",
+                      "kind": "readout",
+                      "props": {
+                        "label": "Contacts",
+                        "value": 3,
+                        "tone": "accent",
+                        "precision": 0
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "sci-bearing",
+                      "type": "widget",
+                      "kind": "readout",
+                      "props": {
+                        "label": "Bearing",
+                        "value": "127 mark 4",
+                        "tone": "secondary",
+                        "precision": 0
+                      }
+                    }
+                  }
+                ]
               }
             },
             {
+              "weight": 2,
               "node": {
-                "id": "sci-contacts",
-                "type": "widget",
-                "kind": "readout",
-                "props": {
-                  "label": "Contacts",
-                  "value": 3,
-                  "tone": "accent",
-                  "precision": 0
-                }
+                "id": "sns-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sns-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Emission band",
+                        "code": "SEN 40-7",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sns-spectrogram",
+                      "type": "widget",
+                      "kind": "spectrogram",
+                      "props": {
+                        "bands": 16,
+                        "tone": "info"
+                      }
+                    }
+                  }
+                ]
               }
             },
             {
+              "weight": 2,
               "node": {
-                "id": "sci-bearing",
-                "type": "widget",
-                "kind": "readout",
-                "props": {
-                  "label": "Bearing",
-                  "value": "127 mark 4",
-                  "tone": "secondary",
-                  "precision": 0
-                }
+                "id": "sns-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bracket"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "sns-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Array status",
+                        "code": "SEN 8-02",
+                        "tone": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "sns-readout-list",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "LATERAL ARRAY",
+                            "98",
+                            "%"
+                          ],
+                          [
+                            "DORSAL ARRAY",
+                            "97",
+                            "%"
+                          ],
+                          [
+                            "VENTRAL ARRAY",
+                            "95",
+                            "%"
+                          ],
+                          [
+                            "NAVIGATIONAL",
+                            "100",
+                            "%"
+                          ],
+                          [
+                            "GAIN",
+                            "42.1",
+                            "DB"
+                          ],
+                          [
+                            "NOISE FLOOR",
+                            "-118",
+                            "DB"
+                          ],
+                          [
+                            "BANDWIDTH",
+                            "14.2",
+                            "GHZ"
+                          ],
+                          [
+                            "PROBES OUT",
+                            "3"
+                          ]
+                        ],
+                        "columns": 2,
+                        "tone": "secondary"
+                      },
+                      "bind": {
+                        "rows:GAIN": {
+                          "ambient": {
+                            "kind": "walk",
+                            "min": 40,
+                            "max": 44,
+                            "volatility": 0.25
+                          },
+                          "byState": {
+                            "red-alert": {
+                              "min": 10,
+                              "max": 60,
+                              "volatility": 0.8
+                            },
+                            "damaged": {
+                              "min": 10,
+                              "max": 60,
+                              "volatility": 0.9
+                            }
+                          }
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             },
             {
@@ -327,6 +501,47 @@
                   },
                   {
                     "node": {
+                      "id": "sns-divider",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "stepped",
+                        "code": "LRS-9",
+                        "at": 60,
+                        "tone": "accent",
+                        "toneEnd": "info"
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1.6,
+                    "node": {
+                      "id": "sns-spectrum",
+                      "type": "widget",
+                      "kind": "spectrum",
+                      "props": {
+                        "label": "Gravimetric noise",
+                        "bands": 32,
+                        "tone": "accent"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy"
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "node": {
                       "id": "sci-g1",
                       "type": "widget",
                       "kind": "gauge",
@@ -474,16 +689,135 @@
               }
             },
             {
-              "weight": 0.8,
+              "weight": 1.6,
               "node": {
-                "id": "sci-cascade",
-                "type": "widget",
-                "kind": "data-cascade",
-                "props": {
-                  "columns": 4,
-                  "speed": "slow",
-                  "tone": "info"
-                }
+                "id": "sci-right",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "column",
+                  "gap": "small"
+                },
+                "children": [
+                  {
+                    "weight": 3,
+                    "node": {
+                      "id": "sns-panel-3",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "sns-title-3",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Subspace field",
+                              "code": "SEN 61-4",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "sns-field-map",
+                            "type": "widget",
+                            "kind": "field-map",
+                            "props": {
+                              "view": "surface",
+                              "sources": 3,
+                              "unit": "MC",
+                              "tone": "primary"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2.6,
+                    "node": {
+                      "id": "sns-readout-list-2",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "STELLAR WIND",
+                            "412",
+                            "KM/S"
+                          ],
+                          [
+                            "ION DENSITY",
+                            "6.1",
+                            "/CC"
+                          ],
+                          [
+                            "NEUTRINO FLUX",
+                            "64.8",
+                            "G"
+                          ],
+                          [
+                            "TACHYON COUNT",
+                            "0"
+                          ],
+                          [
+                            "GRAVITY WAVE",
+                            "0.02",
+                            "MG"
+                          ],
+                          [
+                            "DUST",
+                            "1.4",
+                            "PPM"
+                          ],
+                          [
+                            "BACKGROUND",
+                            "2.73",
+                            "K"
+                          ]
+                        ],
+                        "columns": 1,
+                        "tone": "info"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.4,
+                    "node": {
+                      "id": "sci-cascade",
+                      "type": "widget",
+                      "kind": "data-cascade",
+                      "props": {
+                        "columns": 4,
+                        "speed": "slow",
+                        "tone": "info"
+                      }
+                    }
+                  }
+                ]
               }
             }
           ]
@@ -496,7 +830,7 @@
           "type": "widget",
           "kind": "text",
           "props": {
-            "text": "Long range scan in progress \u00b7 no hostile contacts",
+            "text": "Long range scan in progress · no hostile contacts",
             "size": "small",
             "tone": "secondary"
           }

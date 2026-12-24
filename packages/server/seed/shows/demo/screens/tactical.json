@@ -58,7 +58,7 @@
               }
             },
             {
-              "weight": 4,
+              "weight": 5,
               "node": {
                 "id": "weapons-row",
                 "type": "container",
@@ -71,104 +71,283 @@
                   {
                     "weight": 2,
                     "node": {
-                      "id": "weapons-grid",
+                      "id": "weapons-side",
                       "type": "container",
                       "layout": {
-                        "kind": "grid",
-                        "columns": [
-                          "1fr",
-                          "1fr"
-                        ],
-                        "rows": [
-                          "1fr",
-                          "1fr"
-                        ],
-                        "gap": "medium"
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
                       },
                       "children": [
                         {
                           "node": {
-                            "id": "w-phasers",
-                            "type": "widget",
-                            "kind": "button",
-                            "props": {
-                              "label": "Phasers",
-                              "tone": "primary"
-                            }
-                          }
-                        },
-                        {
-                          "node": {
-                            "id": "w-torpedoes",
-                            "type": "widget",
-                            "kind": "button",
-                            "props": {
-                              "label": "Photon torpedoes",
-                              "tone": "danger"
+                            "id": "weapons-grid",
+                            "type": "container",
+                            "layout": {
+                              "kind": "grid",
+                              "columns": [
+                                "1fr",
+                                "1fr"
+                              ],
+                              "rows": [
+                                "1fr",
+                                "1fr"
+                              ],
+                              "gap": "medium"
                             },
-                            "actions": [
+                            "children": [
                               {
-                                "do": "sound",
-                                "sound": "confirm"
+                                "node": {
+                                  "id": "w-phasers",
+                                  "type": "widget",
+                                  "kind": "button",
+                                  "props": {
+                                    "label": "Phasers",
+                                    "tone": "primary"
+                                  }
+                                }
                               },
                               {
-                                "do": "trigger",
-                                "target": "view-restart",
-                                "on": {
-                                  "screens": [
-                                    "viewscreen"
+                                "node": {
+                                  "id": "w-torpedoes",
+                                  "type": "widget",
+                                  "kind": "button",
+                                  "props": {
+                                    "label": "Photon torpedoes",
+                                    "tone": "danger"
+                                  },
+                                  "actions": [
+                                    {
+                                      "do": "sound",
+                                      "sound": "confirm"
+                                    },
+                                    {
+                                      "do": "trigger",
+                                      "target": "view-restart",
+                                      "on": {
+                                        "screens": [
+                                          "viewscreen"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "do": "sound",
+                                      "sound": "alert",
+                                      "on": {
+                                        "screens": [
+                                          "engineering"
+                                        ]
+                                      },
+                                      "after": 1.5
+                                    },
+                                    {
+                                      "do": "navigate",
+                                      "screen": "schematic",
+                                      "on": {
+                                        "screens": [
+                                          "engineering"
+                                        ]
+                                      },
+                                      "after": 1.5
+                                    }
                                   ]
                                 }
                               },
                               {
-                                "do": "sound",
-                                "sound": "alert",
-                                "on": {
-                                  "screens": [
-                                    "engineering"
+                                "node": {
+                                  "id": "w-lock",
+                                  "type": "widget",
+                                  "kind": "button",
+                                  "props": {
+                                    "label": "Target lock",
+                                    "tone": "warning"
+                                  },
+                                  "actions": [
+                                    {
+                                      "do": "sound",
+                                      "sound": "confirm"
+                                    }
                                   ]
-                                },
-                                "after": 1.5
+                                }
                               },
                               {
-                                "do": "navigate",
-                                "screen": "schematic",
-                                "on": {
-                                  "screens": [
-                                    "engineering"
-                                  ]
-                                },
-                                "after": 1.5
+                                "node": {
+                                  "id": "w-evasive",
+                                  "type": "widget",
+                                  "kind": "button",
+                                  "props": {
+                                    "label": "Evasive pattern",
+                                    "tone": "info"
+                                  }
+                                }
                               }
                             ]
                           }
                         },
                         {
+                          "weight": 3,
                           "node": {
-                            "id": "w-lock",
+                            "id": "tac-weapons",
                             "type": "widget",
-                            "kind": "button",
+                            "kind": "weapons",
                             "props": {
-                              "label": "Target lock",
-                              "tone": "warning"
+                              "label": "Arrays",
+                              "tone": "accent"
                             },
-                            "actions": [
+                            "bind": {
+                              "charge": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 80,
+                                  "max": 100,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 40,
+                                    "max": 95,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 40,
+                                    "max": 95,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
                               {
-                                "do": "sound",
-                                "sound": "confirm"
+                                "state": "red-alert",
+                                "props": {
+                                  "armed": true
+                                }
                               }
                             ]
                           }
                         },
                         {
                           "node": {
-                            "id": "w-evasive",
+                            "id": "tac-divider",
                             "type": "widget",
-                            "kind": "button",
+                            "kind": "divider",
                             "props": {
-                              "label": "Evasive pattern",
-                              "tone": "info"
+                              "shape": "double",
+                              "code": "T-90",
+                              "tone": "primary",
+                              "toneEnd": "accent"
                             }
+                          }
+                        },
+                        {
+                          "weight": 3.4,
+                          "node": {
+                            "id": "tac-readout-list",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "PHASER POWER",
+                                  "98",
+                                  "%"
+                                ],
+                                [
+                                  "PULSE FREQUENCY",
+                                  "1.02",
+                                  "GHZ"
+                                ],
+                                [
+                                  "CAPACITOR",
+                                  "96",
+                                  "%"
+                                ],
+                                [
+                                  "TUBE 1",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "TUBE 2",
+                                  "100",
+                                  "%"
+                                ],
+                                [
+                                  "TORPEDOES",
+                                  "214"
+                                ],
+                                [
+                                  "YIELD",
+                                  "64",
+                                  "MT"
+                                ],
+                                [
+                                  "COOLDOWN",
+                                  "0.8",
+                                  "S"
+                                ]
+                              ],
+                              "columns": 2,
+                              "tone": "primary"
+                            },
+                            "bind": {
+                              "rows:PHASER POWER": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 94,
+                                  "max": 100,
+                                  "volatility": 0.4
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 60,
+                                    "max": 99,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 60,
+                                    "max": 99,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              },
+                              "rows:CAPACITOR": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 90,
+                                  "max": 100,
+                                  "volatility": 0.5
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 20,
+                                    "max": 90,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 20,
+                                    "max": 90,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
@@ -215,46 +394,202 @@
               }
             },
             {
-              "weight": 2,
               "node": {
-                "id": "contacts",
+                "id": "tac-divider-2",
                 "type": "widget",
-                "kind": "data-grid",
+                "kind": "divider",
                 "props": {
-                  "columns": [
-                    "Contact",
-                    "Bearing",
-                    "Range",
-                    "Status"
-                  ],
-                  "rows": [
-                    [
-                      "Bird-of-Prey",
-                      "042 m 3",
-                      "12,000 km",
-                      "Cloaked"
-                    ],
-                    [
-                      "Freighter",
-                      "311 m 0",
-                      "80,000 km",
-                      "Neutral"
-                    ],
-                    [
-                      "Probe",
-                      "187 m 12",
-                      "3,400 km",
-                      "Unknown"
-                    ]
-                  ],
-                  "tone": "secondary"
+                  "shape": "s-curve",
+                  "label": "Threat analysis",
+                  "code": "TAC-4471",
+                  "at": 48,
+                  "tone": "accent",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 3,
+              "node": {
+                "id": "tac-row",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
                 },
-                "when": [
+                "children": [
                   {
-                    "state": "red-alert",
-                    "props": {
-                      "highlight": 1,
-                      "tone": "danger"
+                    "weight": 1.6,
+                    "node": {
+                      "id": "tac-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bracket"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tac-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Target",
+                              "code": "TAC 7-19",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tac-target-lock",
+                            "type": "widget",
+                            "kind": "target-lock",
+                            "props": {
+                              "bearing": 214,
+                              "mark": 12,
+                              "range": 40000,
+                              "target": "Unidentified",
+                              "tone": "accent"
+                            },
+                            "bind": {
+                              "range": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 28000,
+                                  "max": 42000,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 3000,
+                                    "max": 9000,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 3000,
+                                    "max": 9000,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "locked": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "node": {
+                      "id": "contacts",
+                      "type": "widget",
+                      "kind": "data-grid",
+                      "props": {
+                        "columns": [
+                          "Contact",
+                          "Bearing",
+                          "Range",
+                          "Status"
+                        ],
+                        "rows": [
+                          [
+                            "Bird-of-Prey",
+                            "042 m 3",
+                            "12,000 km",
+                            "Cloaked"
+                          ],
+                          [
+                            "Freighter",
+                            "311 m 0",
+                            "80,000 km",
+                            "Neutral"
+                          ],
+                          [
+                            "Probe",
+                            "187 m 12",
+                            "3,400 km",
+                            "Unknown"
+                          ]
+                        ],
+                        "tone": "secondary"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "highlight": 1,
+                            "tone": "danger"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.6,
+                    "node": {
+                      "id": "tac-panel-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "tac-title-2",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Sensor track",
+                              "code": "TAC 3-88",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "tac-sensor-sweep",
+                            "type": "widget",
+                            "kind": "sensor-sweep",
+                            "props": {
+                              "contacts": 5,
+                              "range": 90,
+                              "unit": "KKM",
+                              "tone": "info"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "hostile": 4
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "hostile": 4
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
                     }
                   }
                 ]
@@ -287,7 +622,7 @@
               }
             },
             {
-              "weight": 4,
+              "weight": 2.6,
               "node": {
                 "id": "sh-strength",
                 "type": "widget",
@@ -302,6 +637,32 @@
                 },
                 "bind": {
                   "value": {
+                    "signal": "shields"
+                  }
+                }
+              }
+            },
+            {
+              "weight": 3.2,
+              "node": {
+                "id": "tac-shield-status",
+                "type": "widget",
+                "kind": "shield-status",
+                "props": {
+                  "label": "Facings",
+                  "tone": "info"
+                },
+                "bind": {
+                  "forward": {
+                    "signal": "shields"
+                  },
+                  "aft": {
+                    "signal": "shields"
+                  },
+                  "port": {
+                    "signal": "shields"
+                  },
+                  "starboard": {
                     "signal": "shields"
                   }
                 }
@@ -326,6 +687,83 @@
                     "signal": "hull"
                   }
                 }
+              }
+            },
+            {
+              "node": {
+                "id": "tac-divider-3",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "pills",
+                  "code": "SH-1",
+                  "tone": "info",
+                  "toneEnd": "secondary"
+                }
+              }
+            },
+            {
+              "weight": 3,
+              "node": {
+                "id": "tac-readout-list-2",
+                "type": "widget",
+                "kind": "readout-list",
+                "props": {
+                  "rows": [
+                    [
+                      "GRID FREQUENCY",
+                      "257.4",
+                      "MHZ"
+                    ],
+                    [
+                      "MODULATION",
+                      "4.2",
+                      "S"
+                    ],
+                    [
+                      "EMITTERS",
+                      "38"
+                    ],
+                    [
+                      "GRAVITON FLUX",
+                      "2688",
+                      "MW"
+                    ],
+                    [
+                      "DEFLECTOR",
+                      "99",
+                      "%"
+                    ],
+                    [
+                      "FIELD OVERLAP",
+                      "12",
+                      "%"
+                    ],
+                    [
+                      "HEAT SINK",
+                      "471",
+                      "K"
+                    ]
+                  ],
+                  "columns": 1,
+                  "tone": "info"
+                },
+                "when": [
+                  {
+                    "state": "red-alert",
+                    "props": {
+                      "activity": "busy",
+                      "flagged": 3
+                    }
+                  },
+                  {
+                    "state": "damaged",
+                    "props": {
+                      "activity": "busy",
+                      "flagged": 3
+                    }
+                  }
+                ]
               }
             },
             {

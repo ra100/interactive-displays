@@ -109,11 +109,12 @@
           "layout": {
             "kind": "grid",
             "columns": [
-              "2fr",
+              "1.5fr",
+              "1.35fr",
               "1fr"
             ],
             "rows": [
-              "1fr",
+              "1.45fr",
               "1fr"
             ],
             "gap": "large"
@@ -130,7 +131,7 @@
                 "layout": {
                   "kind": "stack",
                   "direction": "column",
-                  "gap": "medium"
+                  "gap": "small"
                 },
                 "children": [
                   {
@@ -147,7 +148,7 @@
                     }
                   },
                   {
-                    "weight": 2.5,
+                    "weight": 1.6,
                     "node": {
                       "id": "core-banner",
                       "type": "widget",
@@ -173,78 +174,218 @@
                     }
                   },
                   {
-                    "weight": 1.4,
+                    "weight": 7,
                     "node": {
-                      "id": "core-output",
-                      "type": "widget",
-                      "kind": "gauge",
-                      "props": {
-                        "label": "Core output",
-                        "value": 94,
-                        "min": 0,
-                        "max": 110,
-                        "unit": "%",
-                        "variant": "segmented",
-                        "dangerAbove": 102
+                      "id": "eng-row",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "row",
+                        "gap": "medium"
                       },
-                      "bind": {
-                        "value": {
-                          "signal": "warp.output"
-                        }
-                      },
-                      "when": [
+                      "children": [
                         {
-                          "state": "damaged",
-                          "props": {
-                            "dangerBelow": 60
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "weight": 2,
-                    "node": {
-                      "id": "core-trace",
-                      "type": "widget",
-                      "kind": "sparkline",
-                      "props": {
-                        "label": "Output trace",
-                        "min": 30,
-                        "max": 110,
-                        "points": 60,
-                        "tone": "accent"
-                      },
-                      "bind": {
-                        "value": {
-                          "signal": "warp.output"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "weight": 1.2,
-                    "node": {
-                      "id": "core-text",
-                      "type": "widget",
-                      "kind": "text",
-                      "props": {
-                        "text": "Matter/antimatter reaction assembly stable. Intermix ratio 1:1. Dilithium matrix aligned.",
-                        "size": "medium"
-                      },
-                      "when": [
-                        {
-                          "state": "damaged",
-                          "props": {
-                            "text": "Magnetic constriction failing. Prepare to eject the warp core.",
-                            "tone": "danger"
+                          "weight": 1,
+                          "node": {
+                            "id": "eng-reactor",
+                            "type": "widget",
+                            "kind": "reactor",
+                            "props": {
+                              "label": "M/ARA",
+                              "segments": 15,
+                              "tone": "info"
+                            },
+                            "bind": {
+                              "level": {
+                                "signal": "warp.output"
+                              }
+                            }
                           }
                         },
                         {
-                          "state": "red-alert",
-                          "props": {
-                            "text": "Core output at 104%. Holding at maximum warp.",
-                            "tone": "warning"
+                          "weight": 4,
+                          "node": {
+                            "id": "eng-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 1.3,
+                                "node": {
+                                  "id": "core-output",
+                                  "type": "widget",
+                                  "kind": "gauge",
+                                  "props": {
+                                    "label": "Core output",
+                                    "value": 94,
+                                    "min": 0,
+                                    "max": 110,
+                                    "unit": "%",
+                                    "variant": "segmented",
+                                    "dangerAbove": 102
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "signal": "warp.output"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "dangerBelow": 60
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "weight": 2.4,
+                                "node": {
+                                  "id": "core-trace",
+                                  "type": "widget",
+                                  "kind": "sparkline",
+                                  "props": {
+                                    "label": "Output trace",
+                                    "min": 30,
+                                    "max": 110,
+                                    "points": 60,
+                                    "tone": "accent"
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "signal": "warp.output"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 2.6,
+                                "node": {
+                                  "id": "eng-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "INTERMIX RATIO",
+                                        "1.00"
+                                      ],
+                                      [
+                                        "PLASMA TEMP",
+                                        "2.13",
+                                        "MK"
+                                      ],
+                                      [
+                                        "CONTAINMENT",
+                                        "97.8",
+                                        "%"
+                                      ],
+                                      [
+                                        "DEUTERIUM",
+                                        "82",
+                                        "%"
+                                      ],
+                                      [
+                                        "ANTIDEUTERIUM",
+                                        "79",
+                                        "%"
+                                      ],
+                                      [
+                                        "INJECTOR 1",
+                                        "96",
+                                        "%"
+                                      ],
+                                      [
+                                        "INJECTOR 2",
+                                        "95",
+                                        "%"
+                                      ],
+                                      [
+                                        "COOLANT",
+                                        "310",
+                                        "K"
+                                      ]
+                                    ],
+                                    "columns": 2,
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "rows:COOLANT": {
+                                      "signal": "coolant.temp"
+                                    },
+                                    "rows:CONTAINMENT": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 96,
+                                        "max": 99,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 30,
+                                          "max": 60,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 30,
+                                          "max": 60,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 3
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 3
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "weight": 1.1,
+                                "node": {
+                                  "id": "core-text",
+                                  "type": "widget",
+                                  "kind": "text",
+                                  "props": {
+                                    "text": "Matter/antimatter reaction assembly stable. Intermix ratio 1:1. Dilithium matrix aligned.",
+                                    "size": "medium"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "text": "Magnetic constriction failing. Prepare to eject the warp core.",
+                                        "tone": "danger"
+                                      }
+                                    },
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "text": "Core output at 104%. Holding at maximum warp.",
+                                        "tone": "warning"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
@@ -256,6 +397,82 @@
             {
               "area": {
                 "col": 2,
+                "row": 1
+              },
+              "node": {
+                "id": "eng-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "eng-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Power distribution",
+                        "code": "EPS 04-22",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "eng-power-flow",
+                      "type": "widget",
+                      "kind": "power-flow",
+                      "props": {
+                        "sources": [
+                          "Warp core",
+                          "Impulse",
+                          "Auxiliary"
+                        ],
+                        "loads": [
+                          "Nacelles",
+                          "Deflector",
+                          "Phasers",
+                          "Shield grid",
+                          "Sensors",
+                          "Computer",
+                          "Transporters",
+                          "Gravity",
+                          "Replicators"
+                        ],
+                        "tone": "primary"
+                      },
+                      "bind": {
+                        "level": {
+                          "signal": "eps.load"
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "failed": 3
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "failed": 3
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "area": {
+                "col": 3,
                 "row": 1,
                 "rowSpan": 2
               },
@@ -410,7 +627,100 @@
                     }
                   },
                   {
-                    "weight": 4,
+                    "node": {
+                      "id": "eng-divider",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "blocks",
+                        "code": "E-1977",
+                        "tone": "info",
+                        "toneEnd": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "weight": 4.4,
+                    "node": {
+                      "id": "eng-readout-list-2",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "TAP 04",
+                            "348",
+                            "MW"
+                          ],
+                          [
+                            "TAP 07",
+                            "269",
+                            "MW"
+                          ],
+                          [
+                            "TAP 12",
+                            "233",
+                            "MW"
+                          ],
+                          [
+                            "TAP 19",
+                            "301",
+                            "MW"
+                          ],
+                          [
+                            "RELAY LATENCY",
+                            "0.69",
+                            "MS"
+                          ],
+                          [
+                            "WASTE HEAT",
+                            "13.4",
+                            "MW"
+                          ],
+                          [
+                            "FLOW BALANCE",
+                            "97.6",
+                            "%"
+                          ],
+                          [
+                            "CONDUIT TEMP",
+                            "1120",
+                            "K"
+                          ],
+                          [
+                            "VALVE CYCLE",
+                            "75",
+                            "/MIN"
+                          ],
+                          [
+                            "FIELD STRESS",
+                            "17",
+                            "%"
+                          ]
+                        ],
+                        "columns": 1,
+                        "tone": "secondary"
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 3
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 2,
                     "node": {
                       "id": "eps-cascade",
                       "type": "widget",
@@ -557,6 +867,166 @@
                           "do": "setSignal",
                           "signal": "hull",
                           "delta": -39
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "area": {
+                "col": 2,
+                "row": 2
+              },
+              "node": {
+                "id": "eng-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bottom"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "eng-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Warp field",
+                        "code": "WFG 7-31",
+                        "tone": "accent"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "eng-row-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "row",
+                        "gap": "medium"
+                      },
+                      "children": [
+                        {
+                          "weight": 3,
+                          "node": {
+                            "id": "eng-field-map",
+                            "type": "widget",
+                            "kind": "field-map",
+                            "props": {
+                              "view": "surface",
+                              "sources": 2,
+                              "unit": "MC",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 2,
+                          "node": {
+                            "id": "eng-readout-list-3",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "WARP FACTOR",
+                                  "6.2"
+                                ],
+                                [
+                                  "PORT COIL",
+                                  "98.4",
+                                  "%"
+                                ],
+                                [
+                                  "STBD COIL",
+                                  "98.1",
+                                  "%"
+                                ],
+                                [
+                                  "FIELD PHASE",
+                                  "0.3",
+                                  "DEG"
+                                ],
+                                [
+                                  "SUBSPACE DRAG",
+                                  "4.1",
+                                  "%"
+                                ],
+                                [
+                                  "COIL TEMP",
+                                  "812",
+                                  "K"
+                                ]
+                              ],
+                              "columns": 1,
+                              "tone": "accent"
+                            },
+                            "bind": {
+                              "rows:WARP FACTOR": {
+                                "signal": "warp.factor"
+                              },
+                              "rows:PORT COIL": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 97,
+                                  "max": 99,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 50,
+                                    "max": 80,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 50,
+                                    "max": 80,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              },
+                              "rows:STBD COIL": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 97,
+                                  "max": 99,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 50,
+                                    "max": 80,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 50,
+                                    "max": 80,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "flagged": 2
+                                }
+                              }
+                            ]
+                          }
                         }
                       ]
                     }

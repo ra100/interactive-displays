@@ -48,7 +48,7 @@ const minimalScreen = (id: string) => ({
 
 describe("several shows", () => {
   it("starts with one and adds an empty one with the same look, states and displays", async () => {
-    expect(await list()).toMatchObject([{ id: "demo", active: true, screens: 14 }]);
+    expect(await list()).toMatchObject([{ id: "demo", active: true, screens: 17 }]);
     expect(await create({ name: "Episode 2" })).toMatchObject({
       status: 201,
       body: { show: { id: "episode-2", name: "Episode 2", screens: 0, active: false } },
@@ -86,10 +86,10 @@ describe("several shows", () => {
     await server.stop();
     await server.start();
     expect((await overview()).show.id).toBe("night-shoot");
-    expect((await overview()).screens).toHaveLength(13);
+    expect((await overview()).screens).toHaveLength(16);
     await server.api("POST", "/api/shows/demo/activate");
     expect(await overview()).toMatchObject({ state: "red-alert", signals: { shields: 15 } });
-    expect((await overview()).screens).toHaveLength(14);
+    expect((await overview()).screens).toHaveLength(17);
   });
 
   it("serves each show's own assets", async () => {
@@ -135,7 +135,7 @@ describe("show files", () => {
     expect(response.headers.get("content-type")).toBe("application/zip");
     expect(response.headers.get("content-disposition")).toMatch(/^attachment; filename="demo-\d{4}-\d\d-\d\d\.zip"$/);
     const imported = await importZip(new Uint8Array(await response.arrayBuffer()));
-    expect(imported).toMatchObject({ status: 201, body: { skipped: 0, show: { id: "demo-2", screens: 14, active: false } } });
+    expect(imported).toMatchObject({ status: 201, body: { skipped: 0, show: { id: "demo-2", screens: 17, active: false } } });
     expect(imported.body.show.name).toMatch(/ \(imported\)$/);
 
     // What AI may do is not taken over from a file; everything else is.
