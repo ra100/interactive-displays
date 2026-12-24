@@ -24,6 +24,9 @@ beforeEach(() => {
     if (method === "POST" && path.endsWith("/duplicate")) return { status: 201, body: { screen: { id: "bridge-copy", name: "Bridge copy" } } };
     if (method === "DELETE") return { body: { deleted: path.split("/")[3] } };
     if (method === "PUT" && path === "/api/show/signals") return { body: { signals: [] } };
+    if (path === "/api/shows") return method === "GET" ? { body: { shows } } : { status: 201, body: { show: { ...shows[1], name: "Pilot copy" } } };
+    if (path === "/api/shows/import") return { status: 422, body: { error: "This is not a show file: it has no show.json" } };
+    if (path.endsWith("/activate")) return { body: { active: "pilot" } };
     return undefined;
   });
 });
@@ -46,6 +49,11 @@ const open = async () => {
   fakeServer.send("overview", sampleOverview());
   await screen.findByRole("heading", { name: "Demo Show" });
 };
+
+const shows = [
+  { id: "demo", name: "Demo Show", screens: 3, modified: new Date().toISOString(), active: true },
+  { id: "pilot", name: "Pilot", screens: 1, modified: new Date().toISOString(), active: false },
+];
 
 const card = (name: string) => {
   const heading = screen.getByRole("heading", { name });
@@ -280,5 +288,55 @@ describe("signals", () => {
     fakeServer.send("overview", sampleOverview());
     fakeServer.send("state", { state: "red-alert" });
     await waitFor(() => expect(dialog().getByLabelText("Name")).toHaveFocus());
+  });
+});
+
+describe("shows", () => {
+  const openShows = async () => {
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "Shows" }));
+    return within(await screen.findByRole("listitem", { name: "Pilot" }));
+  };
+
+  it("lists shows, with the running one safe from deletion", async () => {
+    const pilot = await openShows();
+    expect(pilot.getByText(/1 screen ·/)).toBeInTheDocument();
+    expect(pilot.getByRole("link", { name: "Download" })).toHaveAttribute("href", "/api/shows/pilot/export");
+    const running = within(screen.getByRole("listitem", { name: "Demo Show" }));
+    expect(running.getByText("Running")).toBeInTheDocument();
+    expect(running.getByRole("button", { name: "Delete" })).toBeDisabled();
+  });
+
+  it("asks before it changes every display to another show", async () => {
+    const pilot = await openShows();
+    await userEvent.click(pilot.getByRole("button", { name: "Switch to" }));
+    expect(writes()).toEqual([]);
+    await userEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Switch" }));
+    expect(writes()).toMatchObject([{ method: "POST", path: "/api/shows/pilot/activate" }]);
+  });
+
+  it("starts afresh when the show changes under it", async () => {
+    await openShows();
+    const overview = sampleOverview();
+    fakeServer.send("overview", { ...overview, show: { ...overview.show, id: "pilot", name: "Pilot" }, screens: [] });
+    expect(await screen.findByRole("heading", { name: "Pilot" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText(/no screens yet/)).toBeInTheDocument();
+  });
+
+  it("creates, copies and imports shows, and says why an import failed", async () => {
+    const pilot = await openShows();
+    await userEvent.click(pilot.getByRole("button", { name: "Copy" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Created Pilot copy");
+    await userEvent.type(screen.getByLabelText("New show name"), "Finale{Enter}");
+    await waitFor(() => expect(screen.getByLabelText("New show name")).toHaveValue(""));
+    const file = new File(["zip"], "show.zip", { type: "application/zip" });
+    await userEvent.upload(screen.getByLabelText("Import a show file"), file);
+    expect(await screen.findByRole("alert")).toHaveTextContent("it has no show.json");
+    expect(writes()).toMatchObject([
+      { path: "/api/shows", body: { name: "Pilot copy", copyOf: "pilot" } },
+      { path: "/api/shows", body: { name: "Finale" } },
+      { path: "/api/shows/import", body: file, headers: { "content-type": "application/zip" } },
+    ]);
   });
 });

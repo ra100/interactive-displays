@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import fastifyStatic from "@fastify/static";
 import { AssetNameSchema, PROTOCOL_VERSION } from "@interactive-displays/core";
 import { decorCatalog } from "@interactive-displays/themes/manifest";
 import Fastify, { type FastifyInstance } from "fastify";
 import { Server } from "socket.io";
+import { z } from "zod";
 import type { Config } from "./config.ts";
 import { createAssistant } from "./assistant.ts";
 import { createGeneration } from "./generation.ts";
@@ -17,6 +17,8 @@ import { createShowService } from "./showService.ts";
 import { assetsDir, ensureSeeded, loadActiveShow } from "./storage/repository.ts";
 
 const SIGNAL_TICK_MS = 250;
+
+const MediaParams = z.object({ name: AssetNameSchema });
 
 const hasFileExtension = (url: string): boolean => path.extname(url.split("?")[0] ?? "") !== "";
 
@@ -44,38 +46,36 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
   });
 
   app.get("/health", async () => ({
-    status: loaded ? "ok" : "degraded",
+    status: service.loaded() ? "ok" : "degraded",
     protocol: PROTOCOL_VERSION,
-    show: loaded?.show.id ?? null,
-    state: loaded ? service.state() : null,
+    show: service.loaded()?.show.id ?? null,
+    state: service.loaded() ? service.state() : null,
     displays: countDisplays(io),
   }));
 
-  const generation = await createGeneration({ service, dataDir: config.dataDir, log: app.log });
+  const generation = createGeneration({ service, dataDir: config.dataDir, log: app.log });
   const assistant = config.ai ? createAssistant({ service, ...config.ai, log: app.log }) : undefined;
   registerApi(app, service, generation, io, { editorToken: config.editorToken, publicUrl: config.publicUrl, assistant });
   registerMcp(app, { service, generation, connected: () => connectedDisplayIds(io) }, { editorToken: config.editorToken });
 
   // Show assets. Uploads can be SVG, so the files are sandboxed: opened directly they cannot run scripts.
-  if (loaded) {
-    const root = assetsDir(config.dataDir, loaded.show.id);
-    await mkdir(root, { recursive: true });
-    await app.register(fastifyStatic, {
-      root,
-      prefix: "/media/",
-      decorateReply: false,
-      allowedPath: (pathName) => AssetNameSchema.safeParse(pathName.replace(/^\//, "")).success,
-      setHeaders: (reply) => {
-        reply.header("cache-control", "no-cache");
-        reply.header("content-security-policy", "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'");
-        reply.header("x-content-type-options", "nosniff");
-      },
-    });
-  }
+  // The folder is looked up per request because the active show can change.
+  await app.register(fastifyStatic, { root: config.dataDir, serve: false });
+  app.get("/media/:name", (request, reply) => {
+    const params = MediaParams.safeParse(request.params);
+    const showId = service.loaded()?.show.id;
+    if (!params.success || !showId) return reply.code(404).send({ error: "Not found" });
+    return reply
+      .header("cache-control", "no-cache")
+      .header("content-security-policy", "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'")
+      .header("x-content-type-options", "nosniff")
+      .sendFile(params.data.name, assetsDir(config.dataDir, showId), { cacheControl: false });
+  });
 
   if (existsSync(path.join(config.appDist, "index.html"))) {
     await app.register(fastifyStatic, {
       root: config.appDist,
+      decorateReply: false,
       setHeaders: (reply, filePath) => {
         reply.header(
           "cache-control",
@@ -95,7 +95,7 @@ export const buildServer = async (config: Config): Promise<FastifyInstance> => {
       !hasFileExtension(request.url) &&
       existsSync(path.join(config.appDist, "index.html"));
 
-    if (wantsAppShell) return reply.header("cache-control", "no-cache").sendFile("index.html");
+    if (wantsAppShell) return reply.header("cache-control", "no-cache").sendFile("index.html", config.appDist, { cacheControl: false });
     return reply.code(404).send({ error: "Not found" });
   });
 

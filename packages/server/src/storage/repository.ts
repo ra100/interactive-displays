@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { cp, mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -14,6 +15,7 @@ import {
   type Screen,
   type Show,
   ShowSchema,
+  type ShowSummary,
   SignalIdSchema,
   validateScreen,
 } from "@interactive-displays/core";
@@ -34,6 +36,8 @@ type Log = Pick<FastifyBaseLogger, "info" | "warn" | "error">;
  *   shows/<showId>/published/<screenId>.json     what displays show
  *   shows/<showId>/assets/<name>                 images and video
  *   shows/<showId>/content/<packId>.json         recipes and blocks the show adds to a content pack
+ *   shows/.trash/<showId>-<time>/                deleted shows
+ *   shows/.new-<random>/                         a show being copied or imported; renamed when complete
  */
 const SettingsSchema = z.object({
   schemaVersion: z.literal(1),
@@ -57,6 +61,8 @@ export const HISTORY_LIMIT = 50;
 
 export interface LoadedShow {
   show: Show;
+  // The show's additions to content packs, by pack id.
+  content: Map<string, ContentOverlay>;
   // Drafts, which the editor changes.
   screens: Map<string, Screen>;
   // Published copies, which displays show.
@@ -64,7 +70,8 @@ export interface LoadedShow {
   runtime: Runtime;
 }
 
-const showDir = (dataDir: string, showId: string) => path.join(dataDir, "shows", showId);
+const showsDir = (dataDir: string) => path.join(dataDir, "shows");
+export const showDir = (dataDir: string, showId: string) => path.join(dataDir, "shows", showId);
 const screensDir = (dataDir: string, showId: string) => path.join(showDir(dataDir, showId), "screens");
 const publishedDir = (dataDir: string, showId: string) => path.join(showDir(dataDir, showId), "published");
 const historyDir = (dataDir: string, showId: string, screenId: string) =>
@@ -169,26 +176,100 @@ const loadRuntime = async (file: string, log: Log): Promise<Runtime> => {
   }
 };
 
+// Reads a whole show. Returns null, with the reason logged, when its show.json is missing or not usable.
+export const loadShow = async (dataDir: string, showId: string, decor: DecorCatalog, log: Log): Promise<LoadedShow | null> => {
+  try {
+    const dir = showDir(dataDir, showId);
+    const show = ShowSchema.parse(await readJson(path.join(dir, "show.json")));
+    if (show.id !== showId) throw new Error(`show.json id "${show.id}" does not match its folder "${showId}"`);
+
+    const screens = await loadScreens(screensDir(dataDir, showId), decor, log);
+    const published = await loadPublished(dataDir, showId, screens, decor, log);
+    const runtime = await loadRuntime(path.join(dir, "runtime.json"), log);
+    const content = await loadContent(dataDir, showId, log);
+    return { show, screens, published, runtime, content };
+  } catch (error) {
+    log.error({ err: error, show: showId }, "Could not load the show");
+    return null;
+  }
+};
+
 // Returns null, with the reason logged, when there is no usable active show; displays then show an error.
 export const loadActiveShow = async (dataDir: string, decor: DecorCatalog, log: Log): Promise<LoadedShow | null> => {
   try {
     const settings = SettingsSchema.parse(await readJson(path.join(dataDir, "settings.json")));
-    const dir = showDir(dataDir, settings.activeShow);
-    const show = ShowSchema.parse(await readJson(path.join(dir, "show.json")));
-
-    if (show.id !== settings.activeShow) {
-      throw new Error(`show.json id "${show.id}" does not match its folder "${settings.activeShow}"`);
-    }
-
-    const screens = await loadScreens(screensDir(dataDir, show.id), decor, log);
-    const published = await loadPublished(dataDir, show.id, screens, decor, log);
-    const runtime = await loadRuntime(path.join(dir, "runtime.json"), log);
-    log.info({ show: show.id, screens: [...screens.keys()] }, "Loaded active show");
-    return { show, screens, published, runtime };
+    const loaded = await loadShow(dataDir, settings.activeShow, decor, log);
+    if (loaded) log.info({ show: loaded.show.id, screens: [...loaded.screens.keys()] }, "Loaded active show");
+    return loaded;
   } catch (error) {
     log.error({ err: error, dataDir }, "Could not load the active show");
     return null;
   }
+};
+
+// Which show the server opens when it starts.
+export const saveActiveShow = (dataDir: string, showId: string): Promise<void> =>
+  writeJsonAtomic(path.join(dataDir, "settings.json"), { schemaVersion: 1, activeShow: showId } satisfies z.infer<typeof SettingsSchema>);
+
+// Ids of every show folder, usable or not, so a new show never lands on top of a broken one.
+export const showIds = async (dataDir: string): Promise<string[]> => {
+  if (!(await exists(showsDir(dataDir)))) return [];
+  const entries = await readdir(showsDir(dataDir), { withFileTypes: true });
+  return entries.filter((entry) => entry.isDirectory() && IdSchema.safeParse(entry.name).success).map((entry) => entry.name);
+};
+
+// Every show with a usable show.json, by name.
+export const listShows = async (dataDir: string, activeId: string | undefined, log: Log): Promise<ShowSummary[]> => {
+  const shows: ShowSummary[] = [];
+  for (const id of await showIds(dataDir)) {
+    const file = path.join(showDir(dataDir, id), "show.json");
+    try {
+      const { name } = ShowSchema.parse(await readJson(file));
+      const screens = (await exists(screensDir(dataDir, id))) ? await readdir(screensDir(dataDir, id)) : [];
+      shows.push({
+        id,
+        name,
+        screens: screens.filter((each) => each.endsWith(".json")).length,
+        modified: (await stat(file)).mtime.toISOString(),
+        active: id === activeId,
+      });
+    } catch (error) {
+      log.warn({ file, err: error }, "Leaving out a show that cannot be read");
+    }
+  }
+  return shows.sort((a, b) => a.name.localeCompare(b.name));
+};
+
+// Builds a show in a hidden folder and moves it into place when it is complete, so a crash or a bad import never
+// leaves half a show. `build` fills the folder and calls `place` with the show document, whose id names the folder;
+// without that call nothing is kept.
+export const addShow = async <T>(dataDir: string, build: (dir: string, place: (show: Show) => Promise<void>) => Promise<T>): Promise<T> => {
+  const dir = path.join(showsDir(dataDir), `.new-${randomBytes(6).toString("hex")}`);
+  try {
+    await mkdir(dir, { recursive: true });
+    return await build(dir, async (show) => {
+      await writeJsonAtomic(path.join(dir, "show.json"), show);
+      await rename(dir, showDir(dataDir, show.id));
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+};
+
+// Everything a show is, without its runtime state and trash.
+export const copyShowFiles = async (dataDir: string, showId: string, dir: string): Promise<void> => {
+  const from = showDir(dataDir, showId);
+  await cp(from, dir, {
+    recursive: true,
+    filter: (source) => !["runtime.json", path.join("screens", ".trash")].includes(path.relative(from, source)) && !source.endsWith(".tmp"),
+  });
+};
+
+// Deleting a show moves its folder to the trash, so nothing is lost.
+export const trashShow = async (dataDir: string, showId: string): Promise<void> => {
+  const trash = path.join(showsDir(dataDir), ".trash");
+  await mkdir(trash, { recursive: true });
+  await rename(showDir(dataDir, showId), path.join(trash, `${showId}-${new Date().toISOString().replace(/[:.]/g, "-")}`));
 };
 
 export const saveShow = (dataDir: string, show: Show): Promise<void> =>

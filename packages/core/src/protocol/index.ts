@@ -124,6 +124,17 @@ export interface RevisionInfo {
   savedAt: string | null;
 }
 
+// One show in the server's data directory.
+export interface ShowSummary {
+  id: string;
+  name: string;
+  screens: number;
+  // When its show.json was last written.
+  modified: string;
+  // The show on the displays now.
+  active: boolean;
+}
+
 // A file in the show's assets folder.
 export interface AssetInfo {
   name: string;

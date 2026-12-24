@@ -289,3 +289,70 @@
 .generate__state {
   width: auto;
 }
+
+/* Shows */
+.show-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.show-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--tool-border);
+  border-radius: 10px;
+}
+
+.show-row[data-active] {
+  border-color: var(--tool-success);
+}
+
+.show-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 14rem;
+}
+
+.show-row__meta,
+.show-help,
+.show-status {
+  margin: 0;
+  color: var(--tool-muted);
+  font-size: 14px;
+}
+
+.show-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.show-add .tool-input {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.show-add__file {
+  position: relative;
+  overflow: hidden;
+}
+
+.show-add__file input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.show-add__file:focus-within {
+  outline: 2px solid var(--tool-info);
+  outline-offset: 2px;
+}

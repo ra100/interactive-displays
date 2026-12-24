@@ -12,6 +12,7 @@ import { usePacks } from "../usePacks.ts";
 import { publishStatus } from "../publishStatus.ts";
 import { GenerateDialog } from "./GenerateDialog.tsx";
 import { NewScreenDialog } from "./NewScreenDialog.tsx";
+import { ShowsDialog } from "./ShowsDialog.tsx";
 import { SignalsDialog } from "./SignalsDialog.tsx";
 import { buildScreen, type NewScreen } from "./templates.ts";
 import "./library.css";
@@ -36,6 +37,7 @@ const Library = ({ overview, connection }: Tools) => {
   const [query, setQuery] = useState("");
   const [creating, setCreating] = useState(false);
   const [generating, setGenerating] = useState(false);
+  const [managingShows, setManagingShows] = useState(false);
   const [editingSignals, setEditingSignals] = useState(false);
   const [deleting, setDeleting] = useState<ScreenSummary | undefined>(undefined);
   const docFor = useScreenDocs(overview.screens.map((screen) => ({ id: screen.id, revision: screen.revision, source: "draft" })));
@@ -89,6 +91,9 @@ const Library = ({ overview, connection }: Tools) => {
         <Link className="tool-button tool-button--quiet" to="/operator">
           Operator
         </Link>
+        <button type="button" className="tool-button" onClick={() => setManagingShows(true)}>
+          Shows
+        </button>
         <button type="button" className="tool-button" onClick={() => setEditingSignals(true)}>
           Signals
         </button>
@@ -174,7 +179,11 @@ const Library = ({ overview, connection }: Tools) => {
           );
         })}
       </ul>
-      {shown.length === 0 ? <p className="library__empty">No screen matches “{query}”.</p> : null}
+      {shown.length === 0 ? (
+        <p className="library__empty">
+          {overview.screens.length === 0 ? "This show has no screens yet: generate one, or start from a layout with New screen." : `No screen matches “${query}”.`}
+        </p>
+      ) : null}
 
       {creating ? (
         <NewScreenDialog
@@ -198,6 +207,7 @@ const Library = ({ overview, connection }: Tools) => {
           onClose={() => setGenerating(false)}
         />
       ) : null}
+      {managingShows ? <ShowsDialog onClose={() => setManagingShows(false)} /> : null}
       {editingSignals ? (
         <SignalsDialog
           signals={overview.show.signals}

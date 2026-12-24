@@ -65,7 +65,9 @@ const ConnectedDisplay = ({ displayId }: { displayId: string }) => {
   return (
     <>
       {snapshot.screen ? (
+        // Keyed by show: two shows can use the same screen id and asset names for different pictures.
         <ScreenView
+          key={snapshot.show.id}
           screen={snapshot.screen}
           themeId={themeId}
           variant={params.get("variant") ?? snapshot.show.theme.variant}
