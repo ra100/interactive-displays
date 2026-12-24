@@ -5,6 +5,7 @@ import { archetypeSlots, isArchetype } from "../schema/archetypes.ts";
 import type { ChildEntry, ContainerNode, Node } from "../schema/node.ts";
 import { migrateScreen } from "../migrate/migrateScreen.ts";
 import { type Screen, ScreenSchema } from "../schema/screen.ts";
+import { rowKey, rowOfKey } from "../signals/bindings.ts";
 
 export interface ValidationIssue {
   path: string;
@@ -119,10 +120,13 @@ export const validateScreen = (input: unknown, catalog: Catalog, decor?: DecorCa
 
     const bindable: readonly string[] = definition.bindable ?? [];
     for (const prop of Object.keys(node.bind ?? {})) {
+      if (definition.liveRows && rowOfKey(prop)?.prop === definition.liveRows) continue;
       if (!bindable.includes(prop)) {
         issues.push({
           path: formatPath([...path, "bind", prop]),
-          message: bindable.length > 0
+          message: definition.liveRows
+            ? `"${prop}" cannot follow a live value; bind a row of ${node.kind} by its name, like "${rowKey(definition.liveRows, "NAME")}"`
+            : bindable.length > 0
             ? `"${prop}" cannot follow a live value; ${node.kind} can bind ${bindable.join(", ")}`
             : `${node.kind} has no props that can follow a live value`,
         });

@@ -3,11 +3,13 @@ import { DIVIDER_SHAPES, type DividerShape } from "../catalog/divider.ts";
 import { SHIP_SYSTEMS } from "../catalog/shipSchematic.ts";
 import type { Block, InstrumentWidget, Metric, MetricWidget, Part, System } from "../schema/content.ts";
 import type { ChildEntry, Node, When, WidgetNode } from "../schema/node.ts";
+import { rowKey } from "../signals/bindings.ts";
 import type { Binding } from "../schema/signal.ts";
 import type { Density } from "../schema/screen.ts";
 import type { Tone } from "../schema/tone.ts";
 import { alertStates, type Context, code, freshId, phrase, toneAt, usableActions } from "./context.ts";
-import type { Random } from "./random.ts";
+import { seedOf } from "../signals/sample.ts";
+import { createRandom, type Random } from "./random.ts";
 
 // Turns blocks (data) into widgets for one system: a heading, its readings, its buttons and some busy filler.
 
@@ -40,10 +42,14 @@ const dangerOf = (metric: Metric): { dangerBelow?: number; dangerAbove?: number 
   return {};
 };
 
-const bindingOf = (metric: Metric, context: Context, random: Random): Binding => {
+// The live value a reading follows. It depends on the system and the reading alone, so a gauge, a list row and a
+// panel on another screen that show the same reading always agree.
+const bindingOf = (metric: Metric, system: System, context: Context): Binding => {
   if (metric.signal && (context.show.signals ?? []).some((signal) => signal.id === metric.signal)) {
     return { signal: metric.signal };
   }
+  const seed = `${system.id}.${metric.id}`.slice(0, 64);
+  const random = createRandom(seedOf(seed));
   const [min, max] = metric.range;
   const ambient =
     metric.motion === "wave"
@@ -51,9 +57,9 @@ const bindingOf = (metric: Metric, context: Context, random: Random): Binding =>
       : ({ kind: "walk", min, max, volatility: round(0.2 + random.next() * 0.3, 2) } as const);
   const alert = metric.alertRange;
   const states = alertStates(context.show);
-  if (!alert || states.length === 0) return { ambient };
+  if (!alert || states.length === 0) return { ambient, seed };
   const swing = metric.motion === "wave" ? { periodMs: random.int(2, 4) * 1000 } : { volatility: 0.85 };
-  return { ambient, byState: Object.fromEntries(states.map((state) => [state, { min: alert[0], max: alert[1], ...swing }])) };
+  return { ambient, seed, byState: Object.fromEntries(states.map((state) => [state, { min: alert[0], max: alert[1], ...swing }])) };
 };
 
 // A value that wanders inside a range on its own, and to an alert range in the show's alert states.
@@ -90,7 +96,7 @@ const metricWidget = (show: MetricWidget, metric: Metric, system: System, tone: 
   const id = freshId(context, `${system.id}-${metric.id}`);
   const unit = metric.unit ? { unit: metric.unit } : {};
   const middle = round((metric.range[0] + metric.range[1]) / 2, precisionOf(metric));
-  const bind = { value: bindingOf(metric, context, random) };
+  const bind = { value: bindingOf(metric, system, context) };
   const when = emphasised(metric, context) ? inAlert(context, { tone: "danger" }) : undefined;
   const extra = when ? { bind, when } : { bind };
   switch (show) {
@@ -167,7 +173,7 @@ const instrumentWidget = (kind: InstrumentWidget, system: System, tone: Tone, co
     case "speed-ladder": {
       const fits = lead && lead.range[1] <= 12 && lead.range[0] >= 0;
       const value = fits ? round((lead.range[0] + lead.range[1]) / 2, 1) : random.int(4, 8);
-      const extra = fits ? { bind: { value: bindingOf(lead, context, random) } } : {};
+      const extra = fits ? { bind: { value: bindingOf(lead, system, context) } } : {};
       return widget(id, kind, { label: fits ? lead.label.slice(0, 40) : label, value, steps: 9, tone }, extra);
     }
     case "star-chart":
@@ -197,7 +203,7 @@ const instrumentWidget = (kind: InstrumentWidget, system: System, tone: Tone, co
     case "vital-signs": {
       const live = (id: string, range: readonly [number, number], alert: readonly [number, number]) => {
         const metric = system.metrics.find((each) => each.id === id);
-        return metric ? bindingOf(metric, context, random) : wandering(range, alert, context, random, 0.2);
+        return metric ? bindingOf(metric, system, context) : wandering(range, alert, context, random, 0.2);
       };
       const bind = {
         heart: live("heart", [62, 78], [130, 170]),
@@ -292,7 +298,8 @@ const listRows = (count: number, system: System, context: Context, random: Rando
     const middle = metric.range[0] + (metric.range[1] - metric.range[0]) * (0.3 + random.next() * 0.4);
     return [metric.label, middle.toFixed(precisionOf(metric)), metric.unit ?? ""];
   });
-  const section = random.shuffle(context.recipe.readings).map((reading) => {
+  const named = new Set(own.map(([name]) => name));
+  const section = random.shuffle(context.recipe.readings.filter((reading) => !named.has(reading.label))).map((reading) => {
     const [low, high] = reading.range;
     return [reading.label, (low + random.next() * (high - low)).toFixed(reading.precision), reading.unit];
   });
@@ -362,7 +369,10 @@ const buildPart = (part: Part, supply: Supply, context: Context, random: Random)
       const rows = listRows(part.rows, system, context, random);
       const when = inAlert(context, { activity: "busy", flagged: Math.ceil(rows.length / 5) });
       const props = { rows, columns: part.columns, tone: toneAt(context.tones.panels, supply.offset + 2) };
-      return { node: widget(freshId(context, `${system.id}-readouts`), "readout-list", props, when ? { when } : {}), ...weight };
+      // The system's own readings are live, in step with its gauges; the rest of the list only drifts.
+      const own = system.metrics.filter((metric) => rows.some(([name]) => name === metric.label));
+      const bind = Object.fromEntries(own.map((metric) => [rowKey("rows", metric.label), bindingOf(metric, system, context)]));
+      return { node: widget(freshId(context, `${system.id}-readouts`), "readout-list", props, { bind, ...(when ? { when } : {}) }), ...weight };
     }
     case "divider": {
       const shape = part.shape ?? random.pick(PANEL_DIVIDERS);

@@ -374,6 +374,21 @@ describe("live values and actions", () => {
     );
   });
 
+  it("makes one row of a reading list live, starting around the value it was written with", async () => {
+    const list = { slot: "main", node: { id: "vitals", type: "widget", kind: "readout-list", props: { label: "VITALS", rows: [["PULSE", "72", "bpm"], ["TYPE", "O NEG"]] } } };
+    const plain = JSON.parse(JSON.stringify(liveBridge())) as { root: { children: unknown[] } };
+    plain.root.children.push(list);
+    draft = ScreenSchema.parse(plain);
+    await open(withSignals);
+    await selectInOutline(/Readout list · VITALS/);
+    await userEvent.selectOptions(section("Live value").getByRole("combobox", { name: "Make a row live" }), "PULSE");
+    await waitFor(() =>
+      expect(lastOps()).toEqual([{ op: "set", id: "vitals", bind: { "rows:PULSE": { ambient: { kind: "walk", min: 64.8, max: 79.2, volatility: 0.3 } } } }]),
+    );
+    await userEvent.selectOptions(section("Live value").getByRole("combobox", { name: "PULSE" }), "Shields (shared)");
+    await waitFor(() => expect(lastOps()).toEqual([{ op: "set", id: "vitals", bind: { "rows:PULSE": { signal: "shields" } } }]));
+  });
+
   it("offers values that move by themselves only for props that take any number", async () => {
     draft = liveBridge();
     await open(withSignals);

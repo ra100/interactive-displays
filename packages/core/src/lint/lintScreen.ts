@@ -3,6 +3,7 @@ import { actionTarget } from "../schema/action.ts";
 import type { ContainerNode, Node, WidgetNode } from "../schema/node.ts";
 import type { Screen } from "../schema/screen.ts";
 import type { Show } from "../schema/show.ts";
+import { rowOfKey } from "../signals/bindings.ts";
 import { isCountdown, isSettable } from "../signals/sample.ts";
 import { walkNodes, widgetIds } from "../tree/tree.ts";
 
@@ -109,6 +110,11 @@ const lintLiveParts = (
   for (const [prop, binding] of Object.entries(node.bind ?? {})) {
     if ("signal" in binding && show && !show.signals.some((signal) => signal.id === binding.signal)) {
       warn("unknown-signal", `${prop} follows "${binding.signal}", which the show does not have`);
+    }
+    const row = rowOfKey(prop);
+    const table = row ? node.props[row.prop] : undefined;
+    if (row && !(Array.isArray(table) && table.some((each: unknown) => Array.isArray(each) && each[0] === row.name))) {
+      warn("unknown-row", `A live value follows the row "${row.name}", which the list does not have`);
     }
   }
 

@@ -164,6 +164,14 @@ describe("lintScreen", () => {
       expect(rules(screen, { show, screens: new Set(["bridge"]) })).toEqual([]);
     });
 
+    it("flags a live row the list does not have", () => {
+      const list = (bind: object) => ({ node: { id: "l", type: "widget", kind: "readout-list", props: { rows: [["HULL", "98", "%"]] }, bind } });
+      const live = { ambient: { kind: "walk", min: 0, max: 9 } };
+      const rulesFor = (bind: object) => rules(screenWith({ id: "root", type: "container", layout: { kind: "stack", direction: "column" }, children: [list(bind)] }), { show });
+      expect(rulesFor({ "rows:HULL": live })).not.toContain("unknown-row");
+      expect(rulesFor({ "rows:SHIELDS": live })).toContain("unknown-row");
+    });
+
     it("flags missing signals, states, screens and videos", () => {
       const screen = control({ value: { signal: "nope" } }, [
         { do: "setState", state: "red-alert" },
