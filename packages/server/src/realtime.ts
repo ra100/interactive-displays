@@ -237,6 +237,13 @@ export const attachRealtime = (
         snapshotDisplays(() => true);
         queueOverview();
         return;
+      case "switched":
+        // Values still waiting to go out belong to the show that just left.
+        pendingSignals = {};
+        for (const displayId of connectedDisplayIds(io)) service.markSeen(displayId);
+        snapshotDisplays(() => true);
+        queueOverview();
+        return;
       case "signals":
         queueSignals(event.values);
         return;

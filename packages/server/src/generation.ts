@@ -29,7 +29,7 @@ import { getThemeManifest } from "@interactive-displays/themes/manifest";
 import type { FastifyBaseLogger } from "fastify";
 import type { z } from "zod";
 import type { CommandResult, Failure, ShowService } from "./showService.ts";
-import { loadContent, saveContent } from "./storage/repository.ts";
+import { saveContent } from "./storage/repository.ts";
 
 type Log = Pick<FastifyBaseLogger, "info" | "warn" | "error">;
 
@@ -60,13 +60,10 @@ const issuesOf = (error: z.ZodError): ValidationIssue[] =>
 
 // Generation in the command layer: content packs (built in, plus what the show adds), generating screens and
 // regenerating them. MCP uses it; the builder generates in the browser from the same packs (GET /api/content).
-export const createGeneration = async ({ service, dataDir, log }: { service: ShowService; dataDir: string; log: Log }) => {
-  const showId = service.loaded()?.show.id;
-  const overlays = showId ? await loadContent(dataDir, showId, log) : new Map<string, ContentOverlay>();
-
+export const createGeneration = ({ service, dataDir, log }: { service: ShowService; dataDir: string; log: Log }) => {
   const packs = (): ContentPack[] =>
     builtInPacks.map((pack) => {
-      const overlay = overlays.get(pack.id);
+      const overlay = service.loaded()?.content.get(pack.id);
       if (!overlay) return pack;
       const merged = mergePack(pack, overlay);
       if (merged.success) return merged.data;
@@ -90,13 +87,13 @@ export const createGeneration = async ({ service, dataDir, log }: { service: Sho
     if (!loaded) return NO_SHOW;
     const pack = builtInPacks.find((each) => each.id === packId);
     if (!pack) return { ok: false, status: 404, message: `There is no content pack "${packId}"` };
-    const current = overlays.get(packId) ?? EMPTY_OVERLAY;
+    const current = loaded.content.get(packId) ?? EMPTY_OVERLAY;
     const list = current[key] as unknown as T[];
     const next = { ...current, [key]: [...list.filter((each) => each.id !== item.id), item] } as ContentOverlay;
     const merged = mergePack(pack, next);
     if (!merged.success) return { ok: false, status: 422, message: "The pack would not be valid", issues: issuesOf(merged.error) };
     await saveContent(dataDir, loaded.show.id, packId, next);
-    overlays.set(packId, next);
+    loaded.content.set(packId, next);
     log.info({ pack: packId, [key]: item.id }, "Saved content");
     return { ok: true, value: item };
   };
@@ -187,4 +184,4 @@ export const createGeneration = async ({ service, dataDir, log }: { service: Sho
   };
 };
 
-export type Generation = Awaited<ReturnType<typeof createGeneration>>;
+export type Generation = ReturnType<typeof createGeneration>;

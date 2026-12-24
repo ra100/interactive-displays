@@ -1,5 +1,5 @@
 import { PROTOCOL_VERSION, type ShowOverview } from "@interactive-displays/core";
-import { type ReactNode, useEffect, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { StatusMessage } from "../display/StatusMessage.tsx";
 import { readToken, takeTokenFromUrl } from "./token.ts";
 import { TokenPrompt } from "./TokenPrompt.tsx";
@@ -37,5 +37,7 @@ export const ToolGate = ({ role, children }: { role: "operator" | "builder"; chi
   if (overview.protocol !== PROTOCOL_VERSION) {
     return <StatusMessage title="UPDATE AVAILABLE" detail="The server was upgraded. Reload this page." />;
   }
-  return <>{children({ overview, connection, session })}</>;
+  // Keyed by show: after a switch nothing loaded from the old show (documents, undo, open dialogs) may be used on
+  // the new one, where the same screen id can be a different screen.
+  return <Fragment key={overview.show.id}>{children({ overview, connection, session })}</Fragment>;
 };

@@ -19,6 +19,8 @@ import {
   resolveScreenId,
   type Screen,
   type Show,
+  ShowSchema,
+  type ShowSummary,
   type ShowSettings,
   type SignalDef,
   SignalListSchema,
@@ -40,18 +42,30 @@ import {
 import { themeManifests } from "@interactive-displays/themes/manifest";
 import type { FastifyBaseLogger } from "fastify";
 import {
+  addShow,
+  copyShowFiles,
   deleteAsset,
   listAssets,
   listRevisions,
+  listShows,
   type LoadedShow,
+  loadShow,
   readRevision,
+  saveActiveShow,
   saveAsset,
   savePublished,
   saveRuntime,
   saveScreen,
   saveShow,
+  showDir,
+  showIds,
   trashScreen,
+  trashShow,
 } from "./storage/repository.ts";
+import type { Readable } from "node:stream";
+import path from "node:path";
+import { archiveShow, extractShow } from "./storage/archive.ts";
+import { readJson } from "./storage/files.ts";
 import { pressTarget, videoIds } from "./press.ts";
 import { createSignals } from "./signals.ts";
 
@@ -71,6 +85,8 @@ export type ShowEvent =
   | { type: "reload"; displayId: string }
   // Show-wide definitions every display renders with changed: settings, theme or signal definitions.
   | { type: "show" }
+  // Another show took over; everything about the old one is gone.
+  | { type: "switched"; showId: string }
   // A cue ran, or the running order went back to the top.
   | { type: "cue"; cueId: string | null }
   // Shared signal values changed; only the changed ones.
@@ -83,7 +99,7 @@ export type ShowEvent =
 
 export type Failure = {
   ok: false;
-  status: 400 | 404 | 409 | 422 | 503;
+  status: 400 | 404 | 409 | 413 | 422 | 503;
   message: string;
   issues?: ValidationIssue[];
   revision?: number;
@@ -107,6 +123,8 @@ const noScreen = (screenId: string): Failure => ({
   status: 404,
   message: `Screen "${screenId}" does not exist`,
 });
+
+const noShow = (showId: string): Failure => ({ ok: false, status: 404, message: `There is no show "${showId}"` });
 
 // How deep one control can set off another (a trigger of a trigger of a trigger), so two controls that trigger
 // each other cannot loop forever.
@@ -135,13 +153,14 @@ export const createShowService = ({
   dataDir,
   decor,
   log,
-  loaded,
+  loaded: initial,
 }: {
   dataDir: string;
   decor: DecorCatalog;
   log: Log;
   loaded: LoadedShow | null;
 }) => {
+  let loaded = initial;
   const listeners = new Set<(event: ShowEvent) => void>();
   const emit = (event: ShowEvent) => {
     for (const listener of listeners) listener(event);
@@ -159,7 +178,7 @@ export const createShowService = ({
   const previews = new Map<string, string>();
   // displayId -> screens a control on it navigated to, oldest first. In memory too: a restart sends displays home.
   const navigation = new Map<string, string[]>();
-  const signals = createSignals(loaded?.runtime.signals ?? {});
+  let signals = createSignals(loaded?.runtime.signals ?? {});
   // Actions waiting for their `after`.
   const scheduled = new Set<NodeJS.Timeout>();
   let lastCue: string | null = loaded?.runtime.cue ?? null;
@@ -360,6 +379,8 @@ export const createShowService = ({
   // Runs one action of a control used on `displayId`, on every display it names. The display that was touched
   // has already played its own undelayed sounds and videos. `depth` counts triggers that led here.
   const runAction = async (current: LoadedShow, displayId: string, action: Action, value: number | undefined, depth: number): Promise<boolean> => {
+    // The show changed while a press was still running; its actions mean nothing to the new one.
+    if (current !== loaded) return false;
     const global = current.show.settings.displayGlobalActions;
     const targets = targetsOf(current, displayId, actionTarget(action));
     // Changing other displays is show-wide, like the show state.
@@ -443,6 +464,36 @@ export const createShowService = ({
     return ran;
   };
 
+  // Puts another show on every display: its own state, values and place in the running order come back, and
+  // whatever was waiting to happen in the old one is dropped.
+  const activate = async (showId: string): Promise<CommandResult<string>> => {
+    if (loaded?.show.id === showId) return { ok: true, value: showId };
+    if (!(await showIds(dataDir)).includes(showId)) return noShow(showId);
+    const next = await loadShow(dataDir, showId, decor, log);
+    if (!next) return { ok: false, status: 422, message: `Show "${showId}" cannot be opened; check the server log` };
+    if (runtimeTimer) clearTimeout(runtimeTimer);
+    runtimeTimer = undefined;
+    if (loaded) await persistRuntime(loaded);
+    await saveActiveShow(dataDir, showId);
+
+    cancelScheduled();
+    cancelFollow();
+    previews.clear();
+    navigation.clear();
+    loaded = next;
+    state = initialState(next);
+    signals = createSignals(next.runtime.signals);
+    lastCue = next.runtime.cue ?? null;
+    log.info({ show: showId }, "Switched show");
+    emit({ type: "switched", showId });
+    return { ok: true, value: showId };
+  };
+
+  const summaryOf = async (showId: string): Promise<CommandResult<ShowSummary>> => {
+    const summary = (await listShows(dataDir, loaded?.show.id, log)).find((show) => show.id === showId);
+    return summary ? { ok: true, value: summary } : noShow(showId);
+  };
+
   const publishDraft = async (current: LoadedShow, draft: Screen): Promise<Screen> => {
     const marked = { ...draft, published: draft.revision };
     current.screens.set(marked.id, marked);
@@ -484,6 +535,82 @@ export const createShowService = ({
     state: (): string => state,
     lint,
     previews: (): ReadonlyMap<string, string> => previews,
+
+    shows: (): Promise<ShowSummary[]> => listShows(dataDir, loaded?.show.id, log),
+
+    activateShow: (showId: string): Promise<CommandResult<string>> => serialize(() => activate(showId)),
+
+    // A new show beside the others, not on the displays yet. With `copyOf` it is a full copy of that show;
+    // without, it starts from the running show's look, states, signals and displays but has no screens or cues.
+    createShow: ({ name, copyOf }: { name: string; copyOf?: string | undefined }): Promise<CommandResult<ShowSummary>> =>
+      serialize(async () => {
+        const taken = new Set(await showIds(dataDir));
+        if (copyOf !== undefined && !taken.has(copyOf)) return noShow(copyOf);
+        const source = copyOf === undefined ? loaded?.show : (await loadShow(dataDir, copyOf, decor, log))?.show;
+        if (!source) return copyOf === undefined ? NO_SHOW : { ok: false, status: 422, message: `Show "${copyOf}" cannot be read` };
+        const id = uniqueId(slugify(name) || "show", taken);
+        const { defaultScreen: _default, ...rest } = source;
+        const show: Show =
+          copyOf === undefined
+            ? { ...rest, id, name, cues: [], displays: rest.displays.map(({ screen: _screen, ...display }) => display) }
+            : { ...source, id, name };
+        await addShow(dataDir, async (dir, place) => {
+          if (copyOf !== undefined) await copyShowFiles(dataDir, copyOf, dir);
+          await place(show);
+        });
+        return summaryOf(id);
+      }),
+
+    // The show as one .zip file, streamed.
+    exportShow: (showId: string): Promise<CommandResult<Readable>> =>
+      serialize(async () => {
+        if (!(await showIds(dataDir)).includes(showId)) return noShow(showId);
+        return { ok: true, value: await archiveShow(showDir(dataDir, showId)) };
+      }),
+
+    // Adds a show from a .zip made by exportShow. It never replaces a show or goes on the displays by itself, and
+    // what AI may do is switched off again: that is for this server's crew to allow. `skipped` counts screens that
+    // could not be read.
+    importShow: (upload: Readable): Promise<CommandResult<{ show: ShowSummary; skipped: number }>> =>
+      addShow(dataDir, async (dir, place) => {
+        // Unpacking can take a while, so edits to the running show do not wait for it.
+        const extracted = await extractShow(upload, dir);
+        if (!extracted.ok) return extracted;
+        const parsed = ShowSchema.safeParse(await readJson(path.join(dir, "show.json")).catch(() => undefined));
+        if (!parsed.success) {
+          return {
+            ok: false,
+            status: 422,
+            message: "The show in this file is not valid",
+            issues: parsed.error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })),
+          };
+        }
+        return serialize(async () => {
+          const taken = new Set(await showIds(dataDir));
+          const { id, name, settings } = parsed.data;
+          const clash = taken.has(id);
+          const show: Show = {
+            ...parsed.data,
+            id: clash ? uniqueId(id, taken) : id,
+            name: clash ? `${name.slice(0, 109)} (imported)` : name,
+            settings: { ...settings, aiPublish: false, aiLiveControl: false },
+          };
+          await place(show);
+          const summary = await summaryOf(show.id);
+          if (!summary.ok) return summary;
+          const readable = await loadShow(dataDir, show.id, decor, log);
+          return { ok: true, value: { show: summary.value, skipped: summary.value.screens - (readable?.screens.size ?? 0) } };
+        });
+      }),
+
+    // Moves a show to the trash folder on the server. The one on the displays cannot be deleted.
+    deleteShow: (showId: string): Promise<CommandResult<string>> =>
+      serialize(async () => {
+        if (loaded?.show.id === showId) return { ok: false, status: 409, message: "This show is running; switch to another one first" };
+        if (!(await showIds(dataDir)).includes(showId)) return noShow(showId);
+        await trashShow(dataDir, showId);
+        return { ok: true, value: showId };
+      }),
 
     subscribe: (listener: (event: ShowEvent) => void): (() => void) => {
       listeners.add(listener);

@@ -13,6 +13,7 @@ import {
   PanelInchesSchema,
   ButtonCmSchema,
 } from "@interactive-displays/core";
+import { Readable } from "node:stream";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { z } from "zod";
 import type { Assistant } from "../assistant.ts";
@@ -22,8 +23,7 @@ import { buildOverview } from "../overview.ts";
 import { connectedDisplayIds, type RealtimeServer } from "../realtime.ts";
 import type { GenerateRequest, Generation, RegenerateRequest } from "../generation.ts";
 import type { CommandResult, ShowService } from "../showService.ts";
-
-export const ASSET_LIMIT_BYTES = 100 * 1024 * 1024;
+import { ASSET_LIMIT_BYTES } from "../storage/archive.ts";
 
 const IdParams = z.object({ id: IdSchema });
 const RevisionParams = z.object({ id: IdSchema, revision: z.coerce.number().int().min(0) });
@@ -58,6 +58,7 @@ const SignalValueBody = z
   .strict()
   .refine((body) => (body.value === undefined) !== (body.delta === undefined), "Send either value or delta");
 const VideoBody = z.object({ target: IdSchema, command: VideoCommandSchema }).strict();
+const NewShowBody = z.object({ name: z.string().trim().min(1).max(120), copyOf: IdSchema.optional() }).strict();
 const PreviewBody = z.object({ screen: IdSchema }).strict();
 const DisplayBody = z
   .object({
@@ -144,6 +145,9 @@ export const registerApi = (
     (_request, body, done) => done(null, body),
   );
 
+  // A show file is streamed to disk, never held in memory.
+  app.addContentTypeParser("application/zip", (_request, payload, done) => done(null, payload));
+
   app.get("/api/session", async (request) => ({
     tokenRequired: Boolean(editorToken),
     tokenValid: tokenAccepted(editorToken, bearerToken(request.headers.authorization)),
@@ -197,6 +201,49 @@ export const registerApi = (
   app.get("/api/show", async (_request, reply) => {
     const overview = buildOverview(service, connectedDisplayIds(io));
     return overview ?? reply.code(503).send({ error: "The server has no active show; check its log" });
+  });
+
+  // Every show in the data directory; one of them is active.
+  app.get("/api/shows", async () => ({ shows: await service.shows() }));
+
+  app.post("/api/shows", async (request, reply) => {
+    const body = NewShowBody.safeParse(request.body);
+    if (!body.success) return badRequest(reply, body.error);
+    return send(reply, await service.createShow(body.data), (show) => ({ show }), 201);
+  });
+
+  // Adds a show from the .zip that GET /api/shows/:id/export makes.
+  app.post("/api/shows/import", async (request, reply) => {
+    if (!(request.body instanceof Readable)) {
+      return reply.code(400).send({ error: "Send the show file as the request body with content-type application/zip" });
+    }
+    return send(reply, await service.importShow(request.body), (imported) => imported, 201);
+  });
+
+  app.get("/api/shows/:id/export", async (request, reply) => {
+    const params = IdParams.safeParse(request.params);
+    if (!params.success) return badRequest(reply, params.error);
+    const result = await service.exportShow(params.data.id);
+    if (!result.ok) return send(reply, result, () => undefined);
+    const date = new Date().toISOString().slice(0, 10);
+    return reply
+      .type("application/zip")
+      .header("content-disposition", `attachment; filename="${params.data.id}-${date}.zip"`)
+      .header("cache-control", "no-store")
+      .send(result.value);
+  });
+
+  // Puts the show on every display.
+  app.post("/api/shows/:id/activate", async (request, reply) => {
+    const params = IdParams.safeParse(request.params);
+    if (!params.success) return badRequest(reply, params.error);
+    return send(reply, await service.activateShow(params.data.id), (show) => ({ active: show }));
+  });
+
+  app.delete("/api/shows/:id", async (request, reply) => {
+    const params = IdParams.safeParse(request.params);
+    if (!params.success) return badRequest(reply, params.error);
+    return send(reply, await service.deleteShow(params.data.id), (show) => ({ deleted: show }));
   });
 
   app.put("/api/show/settings", async (request, reply) => {
