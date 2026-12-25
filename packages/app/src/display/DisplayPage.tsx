@@ -1,6 +1,7 @@
 import { findNode, IdSchema } from "@interactive-displays/core";
 import { useEffect, useMemo, useRef } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
+import { mediaOf, saveApp, saveMedia } from "../offline/offline.ts";
 import { runLocal } from "../runtime/live.ts";
 import { ScreenView } from "../runtime/ScreenView.tsx";
 import { getOrCreateDisplayId, rememberDisplayId } from "./displayId.ts";
@@ -31,6 +32,15 @@ const ConnectedDisplay = ({ displayId }: { displayId: string }) => {
   useEffect(() => {
     rememberDisplayId(displayId);
   }, [displayId]);
+
+  useEffect(() => {
+    void saveApp();
+  }, []);
+  // Again after a reconnect: a file may have been replaced meanwhile.
+  const airing = status === "connected" && !snapshot?.preview ? snapshot?.screen : null;
+  useEffect(() => {
+    if (airing) void saveMedia(mediaOf(airing));
+  }, [airing]);
 
   // A control on another display used one of ours: it flashes and plays its own sounds and videos here.
   const current = useRef({ screen: snapshot?.screen ?? null, live });

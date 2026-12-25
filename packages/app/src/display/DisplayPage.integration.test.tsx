@@ -4,13 +4,16 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App.tsx";
+import { createPictureKeeper } from "../offline/lastPicture.ts";
 import { IDENTIFY_MS } from "./IdentifyOverlay.tsx";
+import { PATIENCE_MS } from "./useDisplayConnection.ts";
 
 const fake = vi.hoisted(() => {
   const handlers = new Map<string, (payload?: unknown) => void>();
   const emitted: Array<{ event: string; payload: unknown }> = [];
   const calls = { connect: 0 };
   const socket = {
+    connected: false,
     on: (event: string, handler: (payload?: unknown) => void) => {
       handlers.set(event, handler);
       return socket;
@@ -29,6 +32,7 @@ const fake = vi.hoisted(() => {
     handlers.clear();
     emitted.length = 0;
     calls.connect = 0;
+    socket.connected = false;
   };
   return { socket, handlers, emitted, calls, reset };
 });
@@ -44,6 +48,8 @@ vi.mock("./reloadPage.ts", () => ({
 
 const serverSends = (event: string, payload?: unknown) => {
   act(() => {
+    if (event === "connect") fake.socket.connected = true;
+    if (event === "disconnect" || event === "connect_error") fake.socket.connected = false;
     fake.handlers.get(event)?.(payload);
   });
 };
@@ -263,6 +269,50 @@ describe("display page", () => {
   });
 });
 
+describe("starting without the server", () => {
+  const remember = (overrides: Partial<DisplaySnapshot> = {}) => createPictureKeeper("bridge-1").snapshot(snapshot(overrides));
+
+  it("shows its last picture, in the state it was in, until the server is back", () => {
+    const first = renderAt("/d/bridge-1");
+    serverSends("connect");
+    serverSends("snapshot", snapshot());
+    serverSends("state", { state: "red-alert" });
+    first.unmount();
+    fake.reset();
+
+    renderAt("/d/bridge-1");
+    expect(screen.getByText("CONNECTING")).toBeInTheDocument();
+    serverSends("connect_error");
+    expect(screen.getByText("BATTLE STATIONS")).toBeInTheDocument();
+    expect(screen.getByText("RECONNECTING")).toBeInTheDocument();
+
+    serverSends("connect");
+    serverSends("snapshot", snapshot({ state: "normal" }));
+    expect(screen.getByText("ALL CLEAR")).toBeInTheDocument();
+    expect(screen.queryByText("RECONNECTING")).not.toBeInTheDocument();
+  });
+
+  it("does not wait for a server that never answers", () => {
+    vi.useFakeTimers();
+    try {
+      remember();
+      renderAt("/d/bridge-1");
+      expect(screen.getByText("CONNECTING")).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(PATIENCE_MS));
+      expect(screen.getByText("ALL CLEAR")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not show another display's picture", () => {
+    remember();
+    renderAt("/d/bridge-2");
+    serverSends("connect_error");
+    expect(screen.getByText("CONNECTING")).toBeInTheDocument();
+  });
+});
+
 describe("live values and controls", () => {
   const liveScreen = ScreenSchema.parse({
     schemaVersion: 2,
@@ -325,6 +375,16 @@ describe("live values and controls", () => {
     fireEvent.click(screen.getByRole("button", { name: "RAISE SHIELDS" }));
 
     expect(fake.emitted.at(-1)).toEqual({ event: "press", payload: { nodeId: "raise" } });
+  });
+
+  it("does not save up presses made without the server", () => {
+    renderAt("/d/bridge-1");
+    serverSends("connect");
+    serverSends("snapshot", liveSnapshot());
+    serverSends("disconnect", "transport close");
+    fireEvent.click(screen.getByRole("button", { name: "RAISE SHIELDS" }));
+
+    expect(fake.emitted.map((each) => each.event)).not.toContain("press");
   });
 
   it("runs video commands from its own buttons and from the operator", async () => {
