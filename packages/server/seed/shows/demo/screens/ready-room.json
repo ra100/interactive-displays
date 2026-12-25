@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": 2,
+  "id": "ready-room",
+  "name": "Ready room",
+  "tags": [
+    "demo",
+    "lcars",
+    "s-curve",
+    "command"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "s-curve"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "rdy-title-9",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Ready room",
+            "code": "CPT 47-1701",
+            "tone": "primary"
+          }
+        }
+      },
+      {
+        "slot": "aside",
+        "node": {
+          "id": "rdy-row-2",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 1.4,
+              "node": {
+                "id": "rdy-panel",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "bracket"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "rdy-title",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Captain's log",
+                        "code": "CPT 47-1",
+                        "tone": "primary"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "rdy-row",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "row",
+                        "gap": "medium"
+                      },
+                      "children": [
+                        {
+                          "weight": 1.7,
+                          "node": {
+                            "id": "rdy-waveform",
+                            "type": "widget",
+                            "kind": "waveform",
+                            "props": {
+                              "label": "Recording",
+                              "shape": "noise",
+                              "traces": 2,
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 1,
+                          "node": {
+                            "id": "rdy-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "rdy-clock",
+                                  "type": "widget",
+                                  "kind": "clock",
+                                  "props": {
+                                    "format": "stardate",
+                                    "label": "Stardate",
+                                    "tone": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "rdy-readout",
+                                  "type": "widget",
+                                  "kind": "readout",
+                                  "props": {
+                                    "label": "Entry",
+                                    "value": 1207,
+                                    "tone": "primary"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1.3,
+              "node": {
+                "id": "rdy-panel-2",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "top"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "rdy-title-2",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Ship at a glance",
+                        "code": "CPT 6-20",
+                        "tone": "info"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "rdy-readout-list",
+                      "type": "widget",
+                      "kind": "readout-list",
+                      "props": {
+                        "rows": [
+                          [
+                            "WARP FACTOR",
+                            "6.2"
+                          ],
+                          [
+                            "HULL",
+                            "100",
+                            "%"
+                          ],
+                          [
+                            "SHIELDS",
+                            "0",
+                            "%"
+                          ],
+                          [
+                            "CORE OUTPUT",
+                            "94",
+                            "%"
+                          ],
+                          [
+                            "CREW ABOARD",
+                            "1014",
+                            "",
+                            "77"
+                          ],
+                          [
+                            "SHUTTLES",
+                            "10",
+                            "",
+                            "71"
+                          ]
+                        ],
+                        "columns": 2,
+                        "tone": "info"
+                      },
+                      "bind": {
+                        "rows:WARP FACTOR": {
+                          "signal": "warp.factor"
+                        },
+                        "rows:HULL": {
+                          "signal": "hull"
+                        },
+                        "rows:SHIELDS": {
+                          "signal": "shields"
+                        },
+                        "rows:CORE OUTPUT": {
+                          "signal": "warp.output"
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "red-alert",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        },
+                        {
+                          "state": "damaged",
+                          "props": {
+                            "activity": "busy",
+                            "flagged": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 1,
+              "node": {
+                "id": "rdy-panel-3",
+                "type": "container",
+                "layout": {
+                  "kind": "frame",
+                  "archetype": "panel",
+                  "variant": "sweep-right"
+                },
+                "children": [
+                  {
+                    "slot": "title",
+                    "node": {
+                      "id": "rdy-title-3",
+                      "type": "widget",
+                      "kind": "title",
+                      "props": {
+                        "text": "Channels",
+                        "code": "CPT 11-4",
+                        "tone": "accent"
+                      }
+                    }
+                  },
+                  {
+                    "slot": "main",
+                    "node": {
+                      "id": "rdy-col-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
+                      },
+                      "children": [
+                        {
+                          "node": {
+                            "id": "rdy-status-light",
+                            "type": "widget",
+                            "kind": "status-light",
+                            "props": {
+                              "label": "Starfleet command",
+                              "status": "ok"
+                            }
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "rdy-status-light-2",
+                            "type": "widget",
+                            "kind": "status-light",
+                            "props": {
+                              "label": "Bridge",
+                              "status": "ok"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "status": "danger",
+                                  "blink": true
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "rdy-status-light-3",
+                            "type": "widget",
+                            "kind": "status-light",
+                            "props": {
+                              "label": "Diplomatic party",
+                              "status": "warning"
+                            }
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "rdy-divider",
+                            "type": "widget",
+                            "kind": "divider",
+                            "props": {
+                              "shape": "double",
+                              "code": "CH-4",
+                              "tone": "accent",
+                              "toneEnd": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "weight": 1.6,
+                          "node": {
+                            "id": "rdy-readout-list-2",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "CARRIER",
+                                  "98.6",
+                                  "%"
+                                ],
+                                [
+                                  "ENCRYPTION",
+                                  "LEVEL 4"
+                                ],
+                                [
+                                  "DELAY",
+                                  "0.8",
+                                  "S"
+                                ]
+                              ],
+                              "columns": 1,
+                              "tone": "accent"
+                            },
+                            "bind": {
+                              "rows:CARRIER": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 97,
+                                  "max": 99.6,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 40,
+                                    "max": 70,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 40,
+                                    "max": 70,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 1
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Captain's log",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Orders",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Crew reports",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Library",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Tactical map",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "tactical-map"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Warp core",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "warp-core"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Communications",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "comms"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "rdy-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Bridge",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "bridge"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "rdy-col-4",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3,
+              "node": {
+                "id": "rdy-row-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 2.1,
+                    "node": {
+                      "id": "rdy-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "rdy-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Current mission",
+                              "code": "CPT 74-9",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "rdy-row-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "medium"
+                            },
+                            "children": [
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "rdy-star-chart",
+                                  "type": "widget",
+                                  "kind": "star-chart",
+                                  "props": {
+                                    "label": "Nelvana survey",
+                                    "destination": "NELVANA III",
+                                    "waypoints": 5,
+                                    "stars": 80,
+                                    "tone": "secondary"
+                                  },
+                                  "bind": {
+                                    "progress": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 30,
+                                        "max": 60,
+                                        "volatility": 0.05
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1.1,
+                                "node": {
+                                  "id": "rdy-col-3",
+                                  "type": "container",
+                                  "layout": {
+                                    "kind": "stack",
+                                    "direction": "column",
+                                    "gap": "small"
+                                  },
+                                  "children": [
+                                    {
+                                      "weight": 2,
+                                      "node": {
+                                        "id": "rdy-readout-list-3",
+                                        "type": "widget",
+                                        "kind": "readout-list",
+                                        "props": {
+                                          "rows": [
+                                            [
+                                              "ARRIVAL",
+                                              "16.4",
+                                              "H"
+                                            ],
+                                            [
+                                              "DISTANCE",
+                                              "11.2",
+                                              "LY"
+                                            ],
+                                            [
+                                              "ESCORTS",
+                                              "2",
+                                              "",
+                                              "42"
+                                            ],
+                                            [
+                                              "PRIORITY",
+                                              "ONE"
+                                            ],
+                                            [
+                                              "SEALED ORDERS",
+                                              "1",
+                                              "",
+                                              "60"
+                                            ]
+                                          ],
+                                          "columns": 1,
+                                          "tone": "secondary"
+                                        },
+                                        "bind": {
+                                          "rows:ARRIVAL": {
+                                            "ambient": {
+                                              "kind": "walk",
+                                              "min": 16,
+                                              "max": 16.8,
+                                              "volatility": 0.25
+                                            }
+                                          }
+                                        },
+                                        "when": [
+                                          {
+                                            "state": "red-alert",
+                                            "props": {
+                                              "activity": "busy",
+                                              "flagged": 1
+                                            }
+                                          },
+                                          {
+                                            "state": "damaged",
+                                            "props": {
+                                              "activity": "busy",
+                                              "flagged": 1
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "node": {
+                                        "id": "rdy-divider-2",
+                                        "type": "widget",
+                                        "kind": "divider",
+                                        "props": {
+                                          "shape": "ticks",
+                                          "code": "M-21",
+                                          "tone": "secondary",
+                                          "toneEnd": "accent"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "weight": 1,
+                                      "node": {
+                                        "id": "rdy-text",
+                                        "type": "widget",
+                                        "kind": "text",
+                                        "props": {
+                                          "text": "Survey the system, then escort the delegation to Khitomer.",
+                                          "size": "small",
+                                          "tone": "primary"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "rdy-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "rdy-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Orders and reports",
+                              "code": "CPT 90-2",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "rdy-message-log",
+                            "type": "widget",
+                            "kind": "message-log",
+                            "props": {
+                              "rows": 9,
+                              "every": 6,
+                              "tone": "accent",
+                              "messages": [
+                                "COMMAND: Proceed to Nelvana at warp 6",
+                                "FIRST: Duty roster ready to sign",
+                                "ENG: Warp core inspection complete",
+                                "MED: Crew physicals 82 percent done",
+                                "SEC: Delegation quarters secured",
+                                "SCI: Survey plan attached",
+                                "OPS: Resupply at Starbase 74 confirmed",
+                                "CONN: Course laid in",
+                                "COMMAND: Report to follow by 1800"
+                              ]
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "urgent": 3,
+                                  "every": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "urgent": 3,
+                                  "every": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "rdy-divider-3",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "code": "CPT-1701",
+                  "tone": "info",
+                  "toneEnd": "accent",
+                  "label": "Departments",
+                  "at": 62,
+                  "flip": true
+                }
+              }
+            },
+            {
+              "weight": 2.3,
+              "node": {
+                "id": "rdy-row-5",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "rdy-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "rdy-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Ship",
+                              "code": "CPT 3-11",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "rdy-ship-schematic",
+                            "type": "widget",
+                            "kind": "ship-schematic",
+                            "props": {
+                              "view": "side",
+                              "tone": "info"
+                            },
+                            "when": [
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "mode": "damage",
+                                  "damaged": [
+                                    "nacelles",
+                                    "deflector"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "rdy-panel-7",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "rdy-title-7",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Senior staff",
+                              "code": "CPT 12-7",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "rdy-data-grid",
+                            "type": "widget",
+                            "kind": "data-grid",
+                            "props": {
+                              "columns": [
+                                "Post",
+                                "Location",
+                                "Report"
+                              ],
+                              "rows": [
+                                [
+                                  "First officer",
+                                  "Bridge",
+                                  "Ready"
+                                ],
+                                [
+                                  "Operations",
+                                  "Bridge",
+                                  "Ready"
+                                ],
+                                [
+                                  "Engineering",
+                                  "Deck 36",
+                                  "Ready"
+                                ],
+                                [
+                                  "Medical",
+                                  "Sickbay",
+                                  "Pending"
+                                ],
+                                [
+                                  "Security",
+                                  "Deck 8",
+                                  "Ready"
+                                ]
+                              ],
+                              "highlight": 4,
+                              "tone": "primary"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "tone": "danger"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.2,
+                    "node": {
+                      "id": "rdy-panel-8",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "rdy-title-8",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Crew",
+                              "code": "CPT 8-55",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "rdy-readout-list-4",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "ON DUTY",
+                                  "341",
+                                  "",
+                                  "70"
+                                ],
+                                [
+                                  "OFF WATCH",
+                                  "660",
+                                  "",
+                                  "61"
+                                ],
+                                [
+                                  "SICK LEAVE",
+                                  "5",
+                                  "",
+                                  "70"
+                                ],
+                                [
+                                  "AWAY",
+                                  "8",
+                                  "",
+                                  "41"
+                                ],
+                                [
+                                  "EFFICIENCY",
+                                  "92",
+                                  "%"
+                                ],
+                                [
+                                  "DRILL TIME",
+                                  "74",
+                                  "S"
+                                ]
+                              ],
+                              "columns": 1,
+                              "tone": "secondary"
+                            },
+                            "bind": {
+                              "rows:EFFICIENCY": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 90,
+                                  "max": 94,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 61,
+                                    "max": 74,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 61,
+                                    "max": 74,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "rdy-text-2",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "No urgent messages. Staff meeting at 0900",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Captain to the bridge",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

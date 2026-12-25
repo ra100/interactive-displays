@@ -63,15 +63,18 @@ describe("ensureSeeded", () => {
       "engineering",
       "laboratory",
       "operations",
+      "ready-room",
       "schematic",
       "security-office",
       "sensors",
       "sickbay",
       "standby",
       "stellar-cartography",
+      "tactical-map",
       "tactical",
       "transporter-room",
       "viewscreen",
+      "warp-core",
       "weapons-control",
     ]);
     expect([...(loaded?.published.keys() ?? [])]).toEqual([...(loaded?.screens.keys() ?? [])]);
