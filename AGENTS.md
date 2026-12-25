@@ -34,7 +34,7 @@ packages/
             protocol/ typed Socket.io events: hello (display, operator, builder) → snapshot or overview,
                       state, signals, video, identify, reload, watch → screen, press, error
   content/  @interactive-displays/content
-            trek/     the Starship pack for LCARS: recipes/<section>.json (12 sections), blocks.json, vocab.json
+            trek/     the Starship pack for LCARS: recipes/<section>.json (15 sections), blocks.json, vocab.json
             corvette/ the Patrol corvette pack written for the HUD (7 sections); freighter/ the Deep-space
                       freighter pack for the CRT terminal (7 sections); a pack names its `theme`
                       index.ts exports `packs` (schema-checked on load) and `findRecipe("trek/engineering")`

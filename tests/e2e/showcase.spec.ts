@@ -1297,3 +1297,49 @@ test.describe("showcase stations", () => {
     await page.screenshot({ path: out("new-screen") });
   });
 });
+
+test.describe("showcase command", () => {
+  test.skip(phase !== "command", "set SHOWCASE=command to capture screenshots");
+
+  test.afterEach(async ({ request }) => {
+    expect((await request.put("/api/show/theme", { data: { id: "lcars" } })).ok()).toBe(true);
+    await setState(request, "normal");
+  });
+
+  const onScreen = async (page: Page, request: APIRequestContext, name: string, screen: string, look = "lcars", size = { width: 3840, height: 2160 }) => {
+    expect((await request.put("/api/show/theme", { data: { id: look } })).ok()).toBe(true);
+    expect((await request.put("/api/displays/test", { data: { screen } })).ok()).toBe(true);
+    await page.setViewportSize(size);
+    await page.goto("/d/test");
+    await expect(page.locator(".screen")).toBeVisible();
+    await settle(page);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: out(name) });
+  };
+
+  const SCREENS = ["tactical-map", "warp-core", "ready-room"];
+
+  test("tactical map, warp core and ready room", async ({ page, request }) => {
+    test.setTimeout(180_000);
+    for (const screen of SCREENS) await onScreen(page, request, screen, screen);
+    for (const screen of SCREENS) await onScreen(page, request, `${screen}-hud`, screen, "hud");
+    for (const screen of SCREENS) await onScreen(page, request, `${screen}-crt`, screen, "crt");
+    await onScreen(page, request, "tactical-map-portrait", "tactical-map", "lcars", { width: 1080, height: 1920 });
+    await setState(request, "red-alert");
+    await onScreen(page, request, "tactical-map-red-alert", "tactical-map");
+    await onScreen(page, request, "warp-core-red-alert", "warp-core");
+  });
+
+  test("the new widgets in the gallery", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/gallery?theme=lcars");
+    await expect(page.locator(".gallery__row").first()).toBeVisible({ timeout: 30_000 });
+    await settle(page);
+    for (const name of ["Tactical map", "Warp core"]) {
+      const row = page.locator(".gallery__row").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await row.scrollIntoViewIfNeeded();
+      await row.screenshot({ path: out(`gallery-${name.toLowerCase().replaceAll(" ", "-")}`) });
+    }
+  });
+});

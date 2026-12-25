@@ -38,6 +38,31 @@ moves and fades keep their pace for the whole tour, and frames that arrive out o
 back. The recording takes about 27 minutes; `SLOWMO=1` records in real time for a quick look (choppier on busy
 screens).
 
+## Tactical map, warp core and ready room
+
+Two more widgets (`tactical-map`, `warp-core`) and three more screens, each also a section in Generate.
+`SHOWCASE=command pnpm test:e2e showcase` captures these.
+
+![Tactical map](command/tactical-map.png)
+
+![Warp core](command/warp-core.png)
+
+![Ready room](command/ready-room.png)
+
+| Red alert: incursion | Red alert: containment failing |
+|---|---|
+| ![Tactical map in red alert](command/tactical-map-red-alert.png) | ![Warp core in red alert](command/warp-core-red-alert.png) |
+
+| | Holo HUD | Terminal |
+|---|---|---|
+| Tactical map | ![Tactical map in the HUD](command/tactical-map-hud.png) | ![Tactical map on the terminal](command/tactical-map-crt.png) |
+| Warp core | ![Warp core in the HUD](command/warp-core-hud.png) | ![Warp core on the terminal](command/warp-core-crt.png) |
+| Ready room | ![Ready room in the HUD](command/ready-room-hud.png) | ![Ready room on the terminal](command/ready-room-crt.png) |
+
+| Portrait | Gallery |
+|---|---|
+| <img src="command/tactical-map-portrait.png" alt="Tactical map on a portrait display" width="200" /> | ![Tactical map in every slot](command/gallery-tactical-map.png) ![Warp core in every slot](command/gallery-warp-core.png) |
+
 ## Ship stations and live lists
 
 Four more widgets (transporter pad, power flow, deck plan, message log) and three more screens; six older demo screens
