@@ -6,7 +6,10 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
-## HTTPS and displays that start without the server
+## HTTPS and displays that start without the server (optional)
+
+A show runs on plain HTTP without any of this. Quick check of that default: disconnect the set's router from the internet, open
+`http://<server-ip>:3010/d/test`, `/operator` and `/builder`, and switch to red alert.
 
 ### Setup
 

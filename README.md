@@ -46,8 +46,11 @@ docker compose up -d
 
 Data lives in the `displays-data` volume and survives restarts and upgrades.
 
-**HTTPS on your own domain** (optional) lets displays start even when the server is away. The server stays on the set's
-network, and the certificate renews itself: [docs/https.md](docs/https.md).
+Everything works over plain HTTP on the local network, and once installed it needs no internet. Only Fill with AI and the
+optional HTTPS certificate do.
+
+**HTTPS is an optional extra**, off by default. It adds one thing: displays can start while the server is away
+([docs/https.md](docs/https.md)).
 
 **From source** (Node ≥ 26, pnpm 12):
 
