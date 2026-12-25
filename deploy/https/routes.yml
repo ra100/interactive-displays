@@ -1,0 +1,15 @@
+# What the HTTPS proxy (the `https` profile in docker-compose.yml) does with a request: everything for
+# DISPLAYS_DOMAIN goes to the show server, WebSockets included. Traefik fills in the variables.
+http:
+  routers:
+    displays:
+      rule: 'Host(`{{ env "DISPLAYS_DOMAIN" }}`)'
+      entryPoints: [websecure]
+      service: displays
+      tls:
+        certResolver: dns
+  services:
+    displays:
+      loadBalancer:
+        servers:
+          - url: '{{ env "DISPLAYS_UPSTREAM" }}'
