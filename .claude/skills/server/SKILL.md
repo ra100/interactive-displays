@@ -156,10 +156,13 @@ Errors come back as tool results with `isError` and `{ error, status, issues?, r
 | `APP_DIST` | `<repo>/packages/app/dist` |
 | `LOG_LEVEL` | `info` |
 | `EDITOR_TOKEN` | unset: no protection; ≥ 8 characters |
-| `PUBLIC_URL` | unset: QR codes use the browser's address |
+| `PUBLIC_URL` | unset: QR codes use the browser's address (compose fills in `https://$DISPLAYS_DOMAIN`) |
 | `ANTHROPIC_API_KEY` | unset: no Fill with AI (`/api/screens/:id/fill` answers 503, `/api/session` has `ai: null`) |
 | `AI_MODEL` | `claude-opus-5-5` |
 | `CHROMIUM_PATH` | unset: looks for an installed Chrome or Chromium, then Playwright's |
+
+HTTPS is a separate Traefik container (compose profile `https`, `deploy/https/routes.yml`, `docs/https.md`): the server stays plain
+HTTP. Its answers when the server is down are 502s, which the displays' service worker treats as no answer.
 
 ## Data directory
 

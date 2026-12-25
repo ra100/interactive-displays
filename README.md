@@ -46,6 +46,9 @@ docker compose up -d
 
 Data lives in the `displays-data` volume and survives restarts and upgrades.
 
+**HTTPS on your own domain** (optional) lets displays start even when the server is away. The server stays on the set's
+network, and the certificate renews itself: [docs/https.md](docs/https.md).
+
 **From source** (Node ≥ 26, pnpm 12):
 
 ```bash
@@ -61,7 +64,7 @@ pnpm start            # http://localhost:3010/d
 - The server's active show decides which screen each display shows; displays without their own screen get the
   show's default screen.
 - If the network drops or the server restarts, the display keeps its last screen and shows a small
-  `RECONNECTING` badge until it is back.
+  `RECONNECTING` badge until it is back. Over [HTTPS](docs/https.md) it also starts without the server, from the copy it saved.
 - Show states (normal, yellow alert, red alert, damaged, blackout in the demo) switch every display at once.
 - A control can act on other displays: navigate them, play a sound or video there, or press one of their controls,
   optionally after a wait, so one tap sets off a beat across the set. The operator's display-buttons switch turns
@@ -127,12 +130,13 @@ curl -X PUT http://<server>:3010/api/displays/bridge-2 -H 'content-type: applica
 | `DATA_DIR` | `./data` (`/data` in Docker) | Shows and screens; seeded with a demo show on first start |
 | `LOG_LEVEL` | `info` | `fatal` … `trace`, or `silent` |
 | `EDITOR_TOKEN` | unset | Protects `/operator`, `/builder` and every change (at least 8 characters); displays never need it |
-| `PUBLIC_URL` | unset | The address tablets use to reach the server (`http://10.0.0.5:3010`), for QR codes |
+| `PUBLIC_URL` | unset (Docker: `https://<DISPLAYS_DOMAIN>` if set) | The address tablets use to reach the server (`http://10.0.0.5:3010`), for QR codes |
 | `ANTHROPIC_API_KEY` | unset | Turns on the editor's Fill with AI; MCP clients bring their own model and need no key |
 | `AI_MODEL` | `claude-opus-5-5` | The model Fill with AI uses |
 | `CHROMIUM_PATH` | an installed browser | The Chrome or Chromium that draws screens for AI to look at |
 
-With Docker, put them in a `.env` file next to `docker-compose.yml`.
+With Docker, put them in a `.env` file next to `docker-compose.yml` ([.env.example](.env.example)). The HTTPS proxy has its own:
+`COMPOSE_PROFILES`, `DISPLAYS_DOMAIN`, `ACME_DNS_PROVIDER` and the DNS provider's keys ([docs/https.md](docs/https.md)).
 
 ## Development
 
