@@ -1,5 +1,8 @@
 # HTTPS on your own domain, and displays that start without the server
 
+**You do not need this to run a show.** The default is plain HTTP on the local network, where everything works without a domain,
+a certificate or internet. HTTPS adds one thing: a display can be reloaded or switched on while the server is away.
+
 Browsers let a page save itself for offline use only over HTTPS. With this setup the server stays on the set's
 network, displays open `https://displays.example.com/d`, and nothing is reachable from the internet.
 
@@ -8,6 +11,9 @@ network, displays open `https://displays.example.com/d`, and nothing is reachabl
 | Server or network drops while a display is on | keeps its last screen | keeps its last screen |
 | Display is reloaded or switched on without the server | browser error page | starts with its last screen, state, pictures and video |
 | Certificate, domain | none needed | set up once, renews itself |
+
+To go back to plain HTTP, remove `COMPOSE_PROFILES` and `DISPLAYS_DOMAIN` from `.env`, run `docker compose rm -sf proxy` and
+`docker compose up -d`, and open the displays on port 3010 again.
 
 ## Set it up
 

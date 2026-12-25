@@ -147,6 +147,8 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   `turned: { arrange, hidden }` and the screen's `profile.rearrange` override it.
 - A display says `hello` and gets a full `snapshot`; reconnecting is just another hello. Show state changes
   arrive as a small `state` event so they reach every display within 100 ms.
+- HTTP first: everything must work over plain HTTP on a local network without internet, so no CDN fonts or scripts, and no
+  feature may depend on a secure context. HTTPS is an optional extra.
 - Over HTTPS (or localhost) a display also starts without the server: the service worker answers display pages and `/media/`
   when the server does not, and the last snapshot is shown after 2 s. Presses made meanwhile are dropped, never sent late.
 

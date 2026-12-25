@@ -20,7 +20,8 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}  # optional: turns on Fill with AI in the editor
       AI_MODEL: ${AI_MODEL:-}
 
-  # HTTPS on your own domain, with a certificate that renews itself (docs/https.md). Offline displays need it.
+  # Optional: HTTPS on your own domain, with a certificate that renews itself (docs/https.md). Only displays that
+  # must start while the server is away need it.
   # Off unless .env has COMPOSE_PROFILES=https and DISPLAYS_DOMAIN.
   proxy:
     image: traefik:v3.8

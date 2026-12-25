@@ -19,5 +19,6 @@ R asked for offline displays on their own domain with a server that stays on the
 ports, and Traefik's stock image supports R's DNS provider, where Caddy would need a custom build and has no ready plugin for it.
 
 ## Impact
+Plain HTTP on the local network stays the default and does everything (R, 2026-12-25); HTTPS only adds starting without the server.
 Without the `https` profile nothing changes in deployment. The service worker is hand-written (no Workbox) and handles only
 display pages, their files and `/media/`; tools and the API always go to the server.
