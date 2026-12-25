@@ -267,6 +267,23 @@ const instrumentWidget = (kind: InstrumentWidget, system: System, tone: Tone, co
       const when = inAlert(context, { every: 1.5, urgent: 3 });
       return widget(id, kind, { label, messages, rows: random.int(7, 10), every: random.int(4, 7), tone }, when ? { when } : {});
     }
+    case "tactical-map": {
+      // The plan runs its course again and again; an alert turns it into an attack on us.
+      const { powers, places } = context.pack.vocab;
+      const factions = powers.length >= 2 ? powers : ["HOME TERRITORY", "HOSTILE TERRITORY", "UNALIGNED"];
+      const when = inAlert(context, { plan: "incursion", contested: random.int(3, 5) });
+      const props = { label, factions: [...factions], systems: [...places], plan: random.pick(["none", "advance", "advance"] as const), fleets: random.int(2, 4), tone };
+      const bind = { progress: { ambient: { kind: "wave", min: 5, max: 95, periodMs: random.int(60, 120) * 1000 } } as const };
+      return widget(id, kind, props, when ? { bind, when } : { bind });
+    }
+    case "warp-core": {
+      const containment = system.metrics.find((metric) => metric.id === "containment");
+      const bind = {
+        level: wandering(level.range, level.alert, context, random, 0.2),
+        containment: containment ? bindingOf(containment, system, context) : wandering([96, 99], [20, 60], context, random, 0.2),
+      };
+      return widget(id, kind, { label, coils: random.int(5, 8), tone }, { bind });
+    }
     case "ship-schematic": {
       // Tactical follows the shields and arms in an alert, engineering the power from the core; a system the
       // ship marks (its shuttlebay, its deflector) is picked out; a damaged state turns to damage control.

@@ -1,0 +1,256 @@
+/* The tactical map and the warp core close-up: drawings laid out in pixels for the box they are in. */
+
+.base-map__view {
+  position: relative;
+  flex: 3;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.base-map__view > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.base-map__view text {
+  fill: var(--tone);
+  font-size: var(--font);
+}
+
+@container (max-aspect-ratio: 5 / 4) {
+  .base-map .base-map__view {
+    flex: 1.9;
+  }
+
+  .base-map .base-station__list {
+    flex: 1;
+  }
+}
+
+.base-map .base-station__row {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr);
+}
+
+.base-map .base-station__row > :not(.base-station__bar) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Tactical map ───────────────────────────────────────────────────────── */
+
+.base-map__grid path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 20%, transparent);
+  stroke-width: 1;
+}
+
+.base-map__grid text {
+  opacity: 0.5;
+  font-size: calc(var(--font) * 0.7);
+}
+
+.base-map__space {
+  fill: color-mix(in srgb, var(--tone) 16%, transparent);
+  stroke: var(--tone);
+  stroke-linejoin: round;
+  stroke-width: max(1.2px, calc(var(--font) * 0.1));
+}
+
+.base-map__space[data-side="true"] {
+  fill: color-mix(in srgb, var(--tone) 24%, transparent);
+  stroke-width: max(1.5px, calc(var(--font) * 0.16));
+}
+
+.base-map__hatch {
+  stroke: var(--tone-warning);
+  stroke-width: 1.5;
+}
+
+.base-map__zone {
+  stroke: var(--tone);
+  stroke-dasharray: calc(var(--font) * 0.5) calc(var(--font) * 0.35);
+  stroke-width: max(1px, calc(var(--font) * 0.07));
+  opacity: 0.65;
+}
+
+.base-map__star {
+  fill: var(--tone);
+}
+
+.base-map .base-map__system text {
+  font-size: calc(var(--font) * 0.85);
+}
+
+.base-map__ring {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: max(1.5px, calc(var(--font) * 0.12));
+  animation: base-map-alarm 1.1s ease-out infinite;
+}
+
+@keyframes base-map-alarm {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.base-map .base-map__power {
+  letter-spacing: 0.08em;
+}
+
+.base-map__order {
+  fill: none;
+  stroke: var(--tone);
+  stroke-dasharray: calc(var(--font) * 0.7) calc(var(--font) * 0.4);
+  stroke-width: max(1.5px, calc(var(--font) * 0.2));
+  animation: base-map-march 1.6s linear infinite;
+}
+
+@keyframes base-map-march {
+  to {
+    stroke-dashoffset: calc(var(--font) * -1.1);
+  }
+}
+
+.base-map__head,
+.base-map__fleet path {
+  fill: var(--tone);
+}
+
+/* Names on the move keep clear of what they pass. */
+.base-map :is(.base-map__fleet, .base-map__objective, .base-map__power, .base-map__system text) {
+  paint-order: stroke;
+  stroke: var(--theme-bg);
+  stroke-width: calc(var(--font) * 0.24);
+  stroke-linejoin: round;
+}
+
+.base-map__fleet {
+  transition: transform 400ms linear;
+}
+
+/* ── Warp core ──────────────────────────────────────────────────────────── */
+
+.base-core__casing {
+  fill: color-mix(in srgb, var(--tone) 26%, var(--theme-bg));
+  stroke: var(--tone);
+  stroke-width: max(1px, calc(var(--font) * 0.07));
+}
+
+.base-core__tube {
+  fill: color-mix(in srgb, var(--tone) 60%, var(--theme-bg));
+}
+
+.base-core__light {
+  fill: color-mix(in srgb, var(--tone) 55%, var(--theme-fg));
+  opacity: 0.3;
+  animation: base-core-beat linear infinite;
+}
+
+@keyframes base-core-beat {
+  0%,
+  45%,
+  100% {
+    opacity: 0.3;
+  }
+  12% {
+    opacity: var(--glow);
+  }
+}
+
+.base-core__pipe {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 30%, var(--theme-bg));
+}
+
+.base-core__plasma {
+  fill: none;
+  stroke: var(--tone);
+  opacity: var(--glow);
+  animation: base-core-run linear infinite;
+}
+
+@keyframes base-core-run {
+  to {
+    stroke-dashoffset: var(--run);
+  }
+}
+
+.base-core__chamber {
+  fill: color-mix(in srgb, var(--tone) 18%, var(--theme-bg));
+  stroke: var(--tone);
+  stroke-width: max(1.5px, calc(var(--font) * 0.16));
+}
+
+.base-core__field {
+  fill: none;
+  stroke: var(--tone);
+  stroke-dasharray: calc(var(--font) * 0.5) calc(var(--font) * 0.25);
+  stroke-width: max(1px, calc(var(--font) * 0.1));
+  animation: base-core-turn 14s linear infinite;
+}
+
+@keyframes base-core-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.base-core[data-failing="true"] .base-core__field {
+  animation: base-core-break 0.5s steps(3) infinite;
+}
+
+@keyframes base-core-break {
+  50% {
+    opacity: 0.15;
+    transform: scale(1.06);
+  }
+}
+
+.base-core__glow {
+  fill: var(--tone);
+  opacity: 0.3;
+  animation: base-core-beat linear infinite;
+}
+
+.base-core__crystal {
+  fill: color-mix(in srgb, var(--tone) 35%, var(--theme-fg));
+  stroke: var(--theme-bg);
+  stroke-linejoin: round;
+  stroke-width: max(1px, calc(var(--font) * 0.07));
+}
+
+.base-core__facets {
+  fill: none;
+  stroke: var(--theme-bg);
+  stroke-linejoin: round;
+  stroke-width: max(1px, calc(var(--font) * 0.07));
+}
+
+.base-core__leader {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: max(1px, calc(var(--font) * 0.08));
+  opacity: 0.7;
+}
+
+.base-core__pin {
+  fill: var(--tone);
+}
+
+.base-core .base-core__reading {
+  font-size: calc(var(--font) * 1.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.base-core .base-core__unit {
+  font-size: calc(var(--font) * 0.8);
+}

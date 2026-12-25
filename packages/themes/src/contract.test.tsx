@@ -33,7 +33,7 @@ describe("theme contract: widgets", () => {
   });
 
   it("returns undefined for an unknown widget kind", () => {
-    expect(resolveWidgetRenderer("base", "warp-core")).toBeUndefined();
+    expect(resolveWidgetRenderer("base", "flux-capacitor")).toBeUndefined();
   });
 });
 

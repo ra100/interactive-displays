@@ -126,7 +126,8 @@
         "Magnetic constriction segments aligned"
       ],
       "instruments": [
-        "reactor"
+        "reactor",
+        "warp-core"
       ]
     },
     {

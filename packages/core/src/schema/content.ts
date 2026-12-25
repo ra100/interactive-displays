@@ -65,6 +65,8 @@ export const INSTRUMENT_WIDGETS = [
   "power-flow",
   "deck-plan",
   "message-log",
+  "tactical-map",
+  "warp-core",
 ] as const;
 
 export const InstrumentWidgetSchema = z.enum(INSTRUMENT_WIDGETS);
@@ -296,6 +298,10 @@ export const VocabSchema = z.object({
   phrases: z.array(z.string().min(1).max(160)).min(1).max(40),
   words: z.array(z.string().min(1).max(30)).min(1).max(60),
   logColumns: z.array(z.string().min(1).max(16)).min(2).max(4),
+  // Who holds space on a tactical map: ourselves first, then the one we face, then the others.
+  powers: z.array(z.string().min(1).max(28)).max(6).default([]),
+  // Star systems, dealt out in turn to us, the opponent and the others.
+  places: z.array(z.string().min(1).max(20)).max(24).default([]),
 });
 
 export const ContentPackSchema = z

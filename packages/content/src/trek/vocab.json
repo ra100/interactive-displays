@@ -22,5 +22,10 @@
     "magneton", "phaser", "warp field", "EPS", "field coil", "bio-neural", "transporter", "sensor",
     "astrometric", "nadion", "kinetic", "thermal", "quantum", "harmonic"
   ],
-  "logColumns": ["CODE", "SECTOR", "VALUE", "STATUS"]
+  "logColumns": ["CODE", "SECTOR", "VALUE", "STATUS"],
+  "powers": ["FEDERATION", "ROMULAN EMPIRE", "KLINGON EMPIRE", "CARDASSIAN UNION", "FERENGI ALLIANCE", "THOLIAN ASSEMBLY"],
+  "places": [
+    "SOL", "ROMULUS", "QO'NOS", "VULCAN", "REMUS", "CARDASSIA", "ANDORIA", "RATOR", "FERENGINAR", "TELLAR", "UNROTH",
+    "THOLIA", "STARBASE 74", "NELVANA", "KHITOMER", "DEEP SPACE 4", "GLINTARA", "BAJOR", "OUTPOST 23", "GALORNDON", "NARENDRA"
+  ]
 }

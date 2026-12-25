@@ -10,6 +10,7 @@ import "./instruments.css";
 import "./s-curve.css";
 import "./science.css";
 import "./stations.css";
+import "./strategy.css";
 
 export const crtRenderers: ThemeRenderers = defineRenderers({
   id: "crt",

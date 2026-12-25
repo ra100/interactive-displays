@@ -54,6 +54,8 @@ describe("catalog", () => {
       "power-flow",
       "deck-plan",
       "message-log",
+      "tactical-map",
+      "warp-core",
       "clock",
       "countdown",
       "alert-banner",
@@ -306,6 +308,27 @@ describe("dense readouts and separators", () => {
     expect(flow.parse({ sources: ["CORE"], loads: ["A", "B"] })).toMatchObject({ level: 70, failed: 0 });
     expect(widgets["message-log"].props.safeParse({ messages: [] }).success).toBe(false);
     expect(widgets["deck-plan"].props.parse({})).toEqual({ deck: 8, contacts: 7, intruders: 0, sealed: 0, tone: "primary" });
+  });
+
+  it("needs two powers for a tactical map and keeps its live values in range", () => {
+    const map = widgets["tactical-map"];
+    expect(map.props.safeParse({ factions: ["US"] }).success).toBe(false);
+    expect(map.props.parse({ factions: ["US", "THEM"] })).toEqual({
+      factions: ["US", "THEM"],
+      systems: [],
+      plan: "none",
+      progress: 35,
+      fleets: 3,
+      contested: 0,
+      neutralZone: true,
+      tone: "info",
+    });
+    expect(map.props.safeParse({ factions: ["US", "THEM"], plan: "retreat" }).success).toBe(false);
+    expect(map.bindable).toEqual(["progress"]);
+    expect(widgets["warp-core"].props.parse({})).toEqual({ level: 70, containment: 98, coils: 6, callouts: true, tone: "info" });
+    expect(widgets["warp-core"].props.safeParse({ level: 106 }).success).toBe(true);
+    expect(widgets["warp-core"].props.safeParse({ containment: 120 }).success).toBe(false);
+    expect(widgets["warp-core"].bindable).toEqual(["level", "containment"]);
   });
 
   it("only takes known body sites and vital signs", () => {

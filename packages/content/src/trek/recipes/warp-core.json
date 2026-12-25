@@ -1,0 +1,619 @@
+{
+  "id": "warp-core",
+  "label": "Warp core",
+  "description": "The warp core up close: injectors, constriction coils, dilithium matrix and containment.",
+  "code": "WRP",
+  "archetypes": {
+    "header-main": 2,
+    "console": 3,
+    "dashboard": 2,
+    "s-curve": 1
+  },
+  "titles": [
+    "WARP CORE",
+    "MATTER/ANTIMATTER REACTION",
+    "REACTION CHAMBER"
+  ],
+  "nav": [
+    "REACTION",
+    "INJECTORS",
+    "DILITHIUM",
+    "CONTAINMENT",
+    "CONDUITS",
+    "DIAGNOSTICS"
+  ],
+  "status": [
+    "REACTION STABLE AT 1:1",
+    "DILITHIUM MATRIX ALIGNED",
+    "CONTAINMENT NOMINAL"
+  ],
+  "systems": [
+    {
+      "id": "reaction",
+      "label": "REACTION CHAMBER",
+      "short": "REACTION",
+      "metrics": [
+        {
+          "id": "output",
+          "label": "CORE OUTPUT",
+          "unit": "%",
+          "range": [
+            72,
+            88
+          ],
+          "alertRange": [
+            99,
+            100
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "containment",
+          "label": "CONTAINMENT",
+          "unit": "%",
+          "range": [
+            96,
+            99
+          ],
+          "alertRange": [
+            22,
+            48
+          ],
+          "precision": 1,
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "temp",
+          "label": "CHAMBER TEMP",
+          "unit": "MK",
+          "range": [
+            1.9,
+            2.3
+          ],
+          "alertRange": [
+            3.4,
+            4.6
+          ],
+          "precision": 2,
+          "prefer": [
+            "readout",
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "OPEN CHAMBER"
+        },
+        {
+          "label": "SHUT DOWN",
+          "danger": true
+        },
+        {
+          "label": "EJECT CORE",
+          "danger": true
+        }
+      ],
+      "notes": [
+        "Intermix ratio holding at one to one",
+        "Chamber relined at the last refit"
+      ],
+      "instruments": [
+        "warp-core",
+        "reactor"
+      ]
+    },
+    {
+      "id": "injectors",
+      "label": "REACTANT INJECTORS",
+      "short": "INJECTORS",
+      "metrics": [
+        {
+          "id": "matter",
+          "label": "MATTER FLOW",
+          "unit": "%",
+          "range": [
+            70,
+            90
+          ],
+          "alertRange": [
+            20,
+            45
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "antimatter",
+          "label": "ANTIMATTER FLOW",
+          "unit": "%",
+          "range": [
+            70,
+            90
+          ],
+          "alertRange": [
+            95,
+            100
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "timing",
+          "label": "PULSE TIMING",
+          "unit": "ms",
+          "range": [
+            11,
+            13
+          ],
+          "alertRange": [
+            19,
+            31
+          ],
+          "precision": 1,
+          "motion": "wave",
+          "prefer": [
+            "sparkline",
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "BALANCE FLOW",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "PURGE INJECTORS",
+          "danger": true
+        }
+      ],
+      "notes": [
+        "Injector nozzles cleaned 40 hours ago"
+      ],
+      "instruments": [
+        "waveform",
+        "warp-core"
+      ]
+    },
+    {
+      "id": "dilithium",
+      "label": "DILITHIUM MATRIX",
+      "short": "DILITHIUM",
+      "metrics": [
+        {
+          "id": "alignment",
+          "label": "ALIGNMENT",
+          "unit": "%",
+          "range": [
+            97,
+            100
+          ],
+          "alertRange": [
+            52,
+            74
+          ],
+          "precision": 1,
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "fracture",
+          "label": "FRACTURE RATE",
+          "unit": "%",
+          "range": [
+            0,
+            0.4
+          ],
+          "alertRange": [
+            6,
+            18
+          ],
+          "precision": 2,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "lattice",
+          "label": "LATTICE ENERGY",
+          "unit": "GeV",
+          "range": [
+            310,
+            360
+          ],
+          "alertRange": [
+            480,
+            620
+          ],
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "REALIGN CRYSTALS",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "RECOMPOSE"
+        }
+      ],
+      "notes": [
+        "Recrystallisation running between shifts"
+      ],
+      "instruments": [
+        "molecule",
+        "spectrum"
+      ]
+    },
+    {
+      "id": "field",
+      "label": "MAGNETIC CONSTRICTION",
+      "short": "CONTAINMENT",
+      "metrics": [
+        {
+          "id": "upper",
+          "label": "UPPER COILS",
+          "unit": "MG",
+          "range": [
+            380,
+            410
+          ],
+          "alertRange": [
+            180,
+            260
+          ],
+          "prefer": [
+            "gauge",
+            "readout"
+          ]
+        },
+        {
+          "id": "lower",
+          "label": "LOWER COILS",
+          "unit": "MG",
+          "range": [
+            380,
+            410
+          ],
+          "alertRange": [
+            180,
+            260
+          ],
+          "prefer": [
+            "gauge",
+            "readout"
+          ]
+        },
+        {
+          "id": "flux",
+          "label": "FLUX VARIANCE",
+          "unit": "%",
+          "range": [
+            0.2,
+            1.4
+          ],
+          "alertRange": [
+            9,
+            22
+          ],
+          "precision": 1,
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "BOOST FIELD"
+        },
+        {
+          "label": "BACKUP FIELD",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Coil three replaced on stardate 47811"
+      ],
+      "instruments": [
+        "field-map",
+        "waveform"
+      ]
+    },
+    {
+      "id": "conduits",
+      "label": "PLASMA CONDUITS",
+      "short": "CONDUITS",
+      "metrics": [
+        {
+          "id": "load",
+          "label": "CONDUIT LOAD",
+          "unit": "%",
+          "range": [
+            60,
+            78
+          ],
+          "alertRange": [
+            94,
+            100
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "pressure",
+          "label": "PLASMA PRESSURE",
+          "unit": "kPa",
+          "range": [
+            410,
+            460
+          ],
+          "alertRange": [
+            620,
+            780
+          ],
+          "prefer": [
+            "readout",
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "VENT PLASMA",
+          "danger": true
+        },
+        {
+          "label": "CYCLE VALVES"
+        }
+      ],
+      "notes": [
+        "Port nacelle feed balanced"
+      ],
+      "instruments": [
+        "power-flow"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "instrument-panel",
+      "scan-analysis",
+      "panel-gauges"
+    ],
+    "avoid": []
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "containment",
+      "fracture",
+      "temp"
+    ],
+    "status": [
+      "CONTAINMENT FAILING · STAND BY TO EJECT",
+      "WARP CORE BREACH IMMINENT"
+    ]
+  },
+  "tags": [
+    "warp",
+    "core",
+    "reactor",
+    "dilithium",
+    "antimatter",
+    "containment",
+    "plasma"
+  ],
+  "readings": [
+    {
+      "label": "INTERMIX RATIO",
+      "unit": ":1",
+      "range": [
+        1,
+        1.04
+      ],
+      "precision": 2
+    },
+    {
+      "label": "DEUTERIUM TANK",
+      "unit": "%",
+      "range": [
+        74,
+        86
+      ]
+    },
+    {
+      "label": "ANTIDEUTERIUM",
+      "unit": "%",
+      "range": [
+        68,
+        81
+      ]
+    },
+    {
+      "label": "POD 1 FIELD",
+      "unit": "%",
+      "range": [
+        97,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "POD 2 FIELD",
+      "unit": "%",
+      "range": [
+        97,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "POD 3 FIELD",
+      "unit": "%",
+      "range": [
+        97,
+        100
+      ],
+      "precision": 1
+    },
+    {
+      "label": "COOLANT LOOP A",
+      "unit": "K",
+      "range": [
+        300,
+        322
+      ]
+    },
+    {
+      "label": "COOLANT LOOP B",
+      "unit": "K",
+      "range": [
+        300,
+        322
+      ]
+    },
+    {
+      "label": "THETA FLUX",
+      "unit": "mR",
+      "range": [
+        2,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "NEUTRINO COUNT",
+      "unit": "k/s",
+      "range": [
+        40,
+        95
+      ]
+    },
+    {
+      "label": "PLASMA TWIST",
+      "unit": "deg",
+      "range": [
+        0,
+        3
+      ],
+      "precision": 2
+    },
+    {
+      "label": "VALVE CYCLE",
+      "unit": "/min",
+      "range": [
+        60,
+        88
+      ]
+    },
+    {
+      "label": "TAP PRESSURE",
+      "unit": "kPa",
+      "range": [
+        200,
+        260
+      ]
+    },
+    {
+      "label": "SWIRL DAMPER",
+      "unit": "%",
+      "range": [
+        91,
+        99
+      ]
+    },
+    {
+      "label": "JACKET TEMP",
+      "unit": "K",
+      "range": [
+        410,
+        460
+      ]
+    },
+    {
+      "label": "RADIATION",
+      "unit": "mSv",
+      "range": [
+        0.1,
+        0.6
+      ],
+      "precision": 2
+    },
+    {
+      "label": "CRYSTAL TEMP",
+      "unit": "K",
+      "range": [
+        2100,
+        2500
+      ]
+    },
+    {
+      "label": "GAMMA LEAK",
+      "unit": "%",
+      "range": [
+        0,
+        0.2
+      ],
+      "precision": 3
+    },
+    {
+      "label": "DAMPING FIELD",
+      "unit": "%",
+      "range": [
+        94,
+        99
+      ]
+    },
+    {
+      "label": "PORT FEED",
+      "unit": "TW",
+      "range": [
+        560,
+        640
+      ]
+    },
+    {
+      "label": "STBD FEED",
+      "unit": "TW",
+      "range": [
+        560,
+        640
+      ]
+    },
+    {
+      "label": "EJECT CHARGES",
+      "unit": "",
+      "range": [
+        6,
+        8
+      ]
+    }
+  ]
+}

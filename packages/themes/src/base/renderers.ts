@@ -15,12 +15,15 @@ import { BaseFieldMap, BaseMolecule, BaseSensorSweep, BaseSpectrogram, BaseStarS
 import { BaseDeckPlan, BaseMessageLog, BasePowerFlow, BaseTransporter } from "./BaseStations.tsx";
 import { BaseShieldStatus, BaseTargetLock, BaseWeapons } from "./BaseTactical.tsx";
 import { BaseShipSchematic } from "./BaseShip.tsx";
+import { BaseTacticalMap } from "./BaseTacticalMap.tsx";
+import { BaseWarpCore } from "./BaseWarpCore.tsx";
 import { BaseText } from "./BaseText.tsx";
 import { BaseTitle } from "./BaseTitle.tsx";
 import { BaseVideo } from "./BaseVideo.tsx";
 import "./base.css";
 import "./science.css";
 import "./stations.css";
+import "./strategy.css";
 
 export const baseRenderers: BaseThemeRenderers = defineRenderers({
   id: "base",
@@ -65,6 +68,8 @@ export const baseRenderers: BaseThemeRenderers = defineRenderers({
     "power-flow": BasePowerFlow,
     "deck-plan": BaseDeckPlan,
     "message-log": BaseMessageLog,
+    "tactical-map": BaseTacticalMap,
+    "warp-core": BaseWarpCore,
     clock: BaseClock,
     countdown: BaseCountdown,
     "alert-banner": BaseAlertBanner,

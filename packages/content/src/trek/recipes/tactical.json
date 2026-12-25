@@ -272,6 +272,7 @@
       ],
       "instruments": [
         "sensor-sweep",
+        "tactical-map",
         "ship-schematic"
       ]
     }
