@@ -91,6 +91,8 @@ centimetres (see `docs/deviations/2026-10-16-physical-button-size.md`).
 | Transporter platform, deck plan with contacts, power distribution, running logs | TNG transporter room, security, engineering | `transporter`, `deck-plan`, `power-flow`, `message-log` widgets |
 | Star system with orbits, fan-shaped long range sweep | VOY Astrometrics, TNG Conn | `star-system`, `sensor-sweep` widgets |
 | Warp core column pulsing towards the chamber | TNG Engineering, RITOS | `reactor` widget |
+| Warp core close up: injectors, constriction coils, dilithium chamber, callouts | TNG and VOY Engineering | `warp-core` widget |
+| Territories, borders, neutral zone, fleets and planned moves | TNG and DS9 strategic maps | `tactical-map` widget |
 
 ## Not drawn yet
 

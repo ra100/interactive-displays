@@ -6,6 +6,33 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## Tactical map, warp core and ready room
+
+### Setup
+
+Add the screens to your show with **New screen**, **Or add a finished screen** (a new data directory has them). Open a 4K
+display, `/operator` and `/builder`.
+
+### Checks
+
+1. **Tactical map.** Six powers with borders, the hatched neutral zone and named systems. Three of our fleets follow their
+   arrows into the opponent's space over a minute or so, then back. No name covers another.
+2. **Red alert on the tactical map.** The plan turns into an incursion: the opponent's groups come at us and five of our systems
+   pulse. The powers and systems stay where they were.
+3. **Warp core.** Pulses run from both injectors to the crystal and plasma leaves on both sides. *Core output* on the operator page
+   sets the pace. In red alert the containment field breaks up, and the close-up and the Containment panel agree.
+4. **Ready room.** Warp, hull, shields and core output follow the show. *Tactical map* and *Warp core* open those screens,
+   as does *Warp core* on Main engineering.
+5. **Your own map.** In the editor select the map: change **Factions**, **Systems**, **War plan**, **Fleets** and
+   **Contested**, and link **Progress** to an operator slider to move the fleets by hand.
+6. **Generate.** *Tactical map*, *Warp core* and *Ready room* are in the list of sections.
+7. **Looks.** Switch to Holo HUD and Terminal; turn a display to portrait.
+
+### Known limitations
+
+- Borders come from the part's id, so a copy of the map gets other borders. They cannot be drawn by hand.
+- A small map leaves out systems that do not fit; under about 180 by 120 pixels it names only the powers.
+
 ## Ship stations, live lists and finished screens
 
 ### Setup

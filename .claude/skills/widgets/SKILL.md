@@ -86,4 +86,6 @@ else falls back to a JSON field. Steer it from the schema, never with a hand-wri
 - Size type with container units (`cqh`, `cqw`) of the widget box and `var(--u)` (1% of the display's short side).
 - Interactive widgets: at least `var(--touch)` in both directions, `touch-action: manipulation`, visible
   `:active` state.
+- A drawing that should fill any box is laid out in pixels: measure with `useBox()` (`themes/src/base/useBox.ts`) and work the
+  geometry out in a pure, tested function (`strategy.ts`), as the tactical map and the warp core do.
 - Text that can overflow uses ellipsis; a widget must never resize its slot.

@@ -10,6 +10,9 @@ A content pack is data: `packages/content/src/<pack>/` holds `vocab.json`, `bloc
 (`packages/core/src/schema/content.ts`) when `@interactive-displays/content` loads. The generator lives in
 `packages/core/src/generator/` and is pure: same options and seed, same screen.
 
+`vocab.json` may name the `powers` (ourselves first, then the opponent, then the others) and `places` (star systems) that
+a generated `tactical-map` shows; without them it uses plain names.
+
 ## Adding a section
 
 1. Copy a recipe that feels close (`engineering.json` for machinery, `medical.json` for monitoring).
@@ -25,7 +28,7 @@ A content pack is data: `packages/content/src/<pack>/` holds `vocab.json`, `bloc
    - `readings` (up to 40): name, unit, `range` and `precision` of the small print that fills `readouts` lists after
      the system's own readings. Give at least 20, or lists fall back to made-up channel names.
    - `systems[].instruments` (up to 8): drawings that suit the system (`vital-signs`, `body-scan`, `dna-helix`,
-     `molecule`, `field-map`, `spectrogram`, `star-system`, `sensor-sweep`, `transporter`, `power-flow`, `deck-plan`, `message-log`, `waveform`…). Put the system the section is known
+     `molecule`, `field-map`, `spectrogram`, `star-system`, `sensor-sweep`, `transporter`, `power-flow`, `deck-plan`, `message-log`, `tactical-map`, `warp-core`, `waveform`…). Put the system the section is known
      for first, with its signature instrument first: most screens lead with it.
    - `alert.emphasise`: reading ids that turn danger and flash in an alert; `alert.status`: alert status lines.
    - `blocks.prefer` / `blocks.avoid`: block ids.
