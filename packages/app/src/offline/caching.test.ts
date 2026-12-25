@@ -1,3 +1,5 @@
+// Requests and responses come from Node here; jsdom would mix in its own Blob, which they do not know.
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { isDisplayPath, keepMedia, MEDIA_KEPT, networkFirst, rangeOf } from "./caching.ts";
 

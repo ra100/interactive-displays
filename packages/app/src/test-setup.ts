@@ -4,5 +4,6 @@ import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
+  // Tests that run in Node have no page.
+  if (typeof window !== "undefined") localStorage.clear();
 });
