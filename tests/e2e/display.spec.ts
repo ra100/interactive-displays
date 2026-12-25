@@ -74,6 +74,21 @@ test.describe("display", () => {
     });
   }
 
+  // A set often has no internet: fonts, scripts and data all come from the server.
+  test("loads nothing from outside the server, on displays and in the tools", async ({ page, baseURL }) => {
+    const outside: string[] = [];
+    page.on("request", (request) => {
+      if (/^(https?|wss?):/.test(request.url()) && new URL(request.url()).origin !== baseURL) outside.push(request.url());
+    });
+    for (const path of ["/d/test", "/d/viewscreen-1", "/operator", "/builder", "/builder/bridge", "/gallery"]) {
+      await page.goto(path);
+      await page.waitForLoadState("load");
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator(".screen").first()).toBeAttached();
+    }
+    expect(outside).toEqual([]);
+  });
+
   test("rejects an invalid display id", async ({ page }) => {
     await page.goto("/d/Not%20Valid");
     await expect(page.getByText("INVALID DISPLAY ID")).toBeVisible();
