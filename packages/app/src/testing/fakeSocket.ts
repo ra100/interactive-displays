@@ -8,6 +8,7 @@ const handlers = new Map<string, Handler[]>();
 const emitted: Array<{ event: string; payload: unknown }> = [];
 
 const socket = {
+  connected: true,
   on: (event: string, handler: Handler) => {
     handlers.set(event, [...(handlers.get(event) ?? []), handler]);
     return socket;

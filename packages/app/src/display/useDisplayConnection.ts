@@ -7,6 +7,7 @@ import {
 import { createMediaBus, type MediaBus } from "@interactive-displays/themes/react";
 import { io, type Socket } from "socket.io-client";
 import { useEffect, useRef, useState } from "react";
+import { createPictureKeeper, readPicture } from "../offline/lastPicture.ts";
 import { createSignalStore, type SignalStore } from "../runtime/live.ts";
 import { reloadPage } from "./reloadPage.ts";
 
@@ -33,6 +34,9 @@ export interface DisplayConnection {
 }
 
 export type DisplayCommand = { type: "trigger"; nodeId: string } | { type: "sound"; sound: string };
+
+// How long a display that has just started waits for the server before it shows its last picture.
+export const PATIENCE_MS = 2000;
 
 type Socketish = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -64,7 +68,9 @@ export const useDisplayConnection = (displayId: string): DisplayConnection => {
     signals: createSignalStore(),
     media: createMediaBus(),
     press: (nodeId: string, value?: number, moving?: boolean) => {
-      socketRef.current?.emit("press", {
+      // Socket.io would keep a press made without the server and send it on reconnecting: a red alert minutes late.
+      if (!socketRef.current?.connected) return;
+      socketRef.current.emit("press", {
         nodeId,
         ...(value === undefined ? {} : { value }),
         ...(moving ? { moving: true } : {}),
@@ -83,6 +89,20 @@ export const useDisplayConnection = (displayId: string): DisplayConnection => {
     // Same origin in production; the Vite dev server proxies /socket.io to the server.
     const socket: Socketish = io();
     socketRef.current = socket;
+    const keeper = createPictureKeeper(displayId);
+
+    // Started without the server: what this display showed last beats a black screen. Not at once, or a display
+    // that starts normally would flash an old picture first.
+    const showLastPicture = () => {
+      clearTimeout(patience);
+      setConnection((current) => {
+        const picture = current.snapshot ? null : readPicture(displayId);
+        if (!picture) return current;
+        live.signals.replace(picture.signals);
+        return { ...current, status: "disconnected", snapshot: picture };
+      });
+    };
+    const patience = setTimeout(showLastPicture, PATIENCE_MS);
 
     socket.on("connect", () => {
       setConnection((current) => ({ ...current, status: "connected" }));
@@ -98,20 +118,24 @@ export const useDisplayConnection = (displayId: string): DisplayConnection => {
 
     socket.on("connect_error", () => {
       setConnection((current) => ({ ...current, status: "disconnected" }));
+      showLastPicture();
     });
 
     socket.on("snapshot", (snapshot) => {
+      clearTimeout(patience);
       if (snapshot.protocol !== PROTOCOL_VERSION && reloadForProtocol(snapshot.protocol)) return;
       const error =
         snapshot.protocol === PROTOCOL_VERSION
           ? null
           : `This display runs protocol ${PROTOCOL_VERSION}, the server ${snapshot.protocol}. Clear the browser cache.`;
+      keeper.snapshot(snapshot);
       live.signals.replace(snapshot.signals);
       setConnection((current) => ({ ...current, status: "connected", snapshot, error }));
     });
 
     // Shared signal changes, a few times a second; only the bound widgets redraw.
     socket.on("signals", ({ values }) => {
+      keeper.signals(values);
       live.signals.merge(values);
     });
 
@@ -129,6 +153,7 @@ export const useDisplayConnection = (displayId: string): DisplayConnection => {
 
     // Show-wide state changes arrive as a small event, not a snapshot, to stay inside the 100 ms budget.
     socket.on("state", ({ state }) => {
+      keeper.state(state);
       setConnection((current) => {
         if (!current.snapshot) return current;
         const entered = current.snapshot.state === state ? current.entered : { state, at: Date.now() };
@@ -150,6 +175,8 @@ export const useDisplayConnection = (displayId: string): DisplayConnection => {
     });
 
     return () => {
+      clearTimeout(patience);
+      keeper.stop();
       socketRef.current = null;
       socket.disconnect();
     };
