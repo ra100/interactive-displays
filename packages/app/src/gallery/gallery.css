@@ -52,6 +52,12 @@
   font-size: 18px;
 }
 
+/* Every widget in every slot, all of them moving: rows out of sight are not laid out or animated. */
+.gallery__row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
+}
+
 .gallery__row-title {
   margin: 16px 0 8px;
   color: #9aa4b2;

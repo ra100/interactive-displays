@@ -152,7 +152,7 @@
 
 .base-pads__speck {
   fill: none;
-  stroke: color-mix(in srgb, var(--tone) 45%, var(--theme-text));
+  stroke: color-mix(in srgb, var(--tone) 45%, var(--theme-fg));
   stroke-linecap: round;
   stroke-width: max(1.6px, calc(0.28 * var(--u)));
   animation: base-pads-shimmer 1.6s linear infinite;
