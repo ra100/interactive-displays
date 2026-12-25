@@ -68,6 +68,8 @@ packages/
                       (shared values store, controls), sound.ts (Web Audio player for theme sounds)
             display/  /d/:displayId: connection, state changes, signals, presses, video commands, state
                       sounds, identify overlay, draft preview badge
+            offline/  a display that starts without the server: worker.ts (built as /sw.js; vite.config.ts lists the files it
+                      saves), caching.ts (its logic), lastPicture.ts (last snapshot in localStorage)
             preview/  /preview (lazy): one still screen from a snapshot the server leaves on the page, for pictures.ts
             gallery/  /gallery (lazy): every frame, widget-by-slot and decor per theme, variant and effect
             operator/ /operator (lazy): cues (GO, space bar, record what is on air), state buttons, blackout,
@@ -78,6 +80,7 @@ packages/
                       and rebase, outline, preview with drag-and-drop, edge and grid resizing and quick layout
                       buttons, inspector with live values and actions, history, assets, send to display)
             tools/    shared by operator and builder: connection, token gate, API client, dialogs
+deploy/https/ routes of the optional Traefik proxy (compose profile `https`, docs/https.md)
 tests/e2e/  Playwright, against the built app served by the real server
 tools/ships/ Python (Blender's bpy) that traces a ship model into packages/themes/src/ships/<class>.json
 data/       runtime data (gitignored): settings.json, shows/<id>/{show,runtime}.json, shows/<id>/screens/
@@ -144,6 +147,8 @@ and `zod`. The server imports `core`, `content`, `@interactive-displays/themes/m
   `turned: { arrange, hidden }` and the screen's `profile.rearrange` override it.
 - A display says `hello` and gets a full `snapshot`; reconnecting is just another hello. Show state changes
   arrive as a small `state` event so they reach every display within 100 ms.
+- Over HTTPS (or localhost) a display also starts without the server: the service worker answers display pages and `/media/`
+  when the server does not, and the last snapshot is shown after 2 s. Presses made meanwhile are dropped, never sent late.
 
 ## Commands
 

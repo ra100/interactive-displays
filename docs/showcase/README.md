@@ -3,6 +3,13 @@
 What each phase of the v2 rebuild looks like. Screenshots are captured by `tests/e2e/showcase.spec.ts`
 against the real server and built app (`pnpm build && SHOWCASE=phase-N pnpm test:e2e showcase`).
 
+## Displays that start without the server
+
+Main engineering, reloaded over HTTPS with the server stopped: the saved app and the last picture, with a small badge for the
+crew. Setup: [https.md](../https.md).
+
+![Main engineering started without the server, with the reconnecting badge](offline/engineering-without-server.png)
+
 ## Video tour
 
 <a href="video/showcase.mp4"><img src="video/teaser.webp" alt="The video tour at 4× speed" width="720" /></a>

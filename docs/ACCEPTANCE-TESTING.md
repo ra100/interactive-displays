@@ -6,6 +6,32 @@ Docker smoke test); these steps are for a person with real displays.
 Report problems or ideas as a GitHub issue (label `v2`) or in the project thread, with the display type,
 browser, the URL you opened and a photo or screenshot if possible.
 
+## HTTPS and displays that start without the server
+
+### Setup
+
+Follow [https.md](https.md) with your domain, then open two displays at `https://<domain>/d/engineering-1` and
+`https://<domain>/d/viewscreen-1`. Without a domain, checks 2 to 6 also work in a browser on the server itself, at
+`http://localhost:3010`.
+
+### Checks
+
+1. **Certificate.** The padlock shows a valid Let's Encrypt certificate. `http://<domain>/d` goes to HTTPS, and QR codes on
+   `/operator` carry the domain.
+2. **Reload without the server.** `docker compose stop displays`, then reload both displays. Each comes back with its screen
+   and a `RECONNECTING` badge, and the viewscreen's video plays.
+3. **Power cycle.** Switch a display off and on, still without the server. Same result.
+4. **State.** Start the server, go to red alert, stop it and reload a display: it comes back in red alert.
+5. **No late presses.** Without the server, press a button that changes the show state. Start the server: the state does not change.
+6. **Return.** `docker compose start displays`: the badge goes within a few seconds and cues work again.
+7. **Network.** Unplug the network from a display instead of stopping the server, and repeat check 2.
+
+### Known limitations
+
+- Buttons that open another screen need the server.
+- Shared values and countdowns stand still without the server.
+- A display must have been open once over HTTPS, for a few seconds, before it can start by itself.
+
 ## Tactical map, warp core and ready room
 
 ### Setup
