@@ -35,6 +35,8 @@ import { transporter } from "./transporter.ts";
 import { powerFlow } from "./powerFlow.ts";
 import { deckPlan } from "./deckPlan.ts";
 import { messageLog } from "./messageLog.ts";
+import { tacticalMap } from "./tacticalMap.ts";
+import { warpCore } from "./warpCore.ts";
 import { statusLight } from "./statusLight.ts";
 import { statusMatrix } from "./statusMatrix.ts";
 import { targetLock } from "./targetLock.ts";
@@ -88,6 +90,8 @@ export const widgets = {
   "power-flow": powerFlow,
   "deck-plan": deckPlan,
   "message-log": messageLog,
+  "tactical-map": tacticalMap,
+  "warp-core": warpCore,
   clock,
   countdown,
   "alert-banner": alertBanner,

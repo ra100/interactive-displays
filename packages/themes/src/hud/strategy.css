@@ -1,0 +1,19 @@
+/* HUD for the tactical map and the warp core: hairlines, mono figures and a soft glow on what moves. */
+
+.screen[data-theme="hud"] .base-map__space {
+  fill: color-mix(in srgb, var(--tone) 10%, transparent);
+  stroke-width: var(--hud-line);
+}
+
+/* Wide mono figures: a step smaller, or the powers lose the end of their names. */
+.screen[data-theme="hud"] .base-map .base-station__list {
+  font-size: min(calc(80cqh / var(--rows) * 0.62), 1.85cqw, calc(1.8 * var(--u)));
+}
+
+.screen[data-theme="hud"] :is(.base-map__grid, .base-map__fleet, .base-map__objective, .base-core__reading) {
+  font-family: "Share Tech Mono", monospace;
+}
+
+.screen[data-theme="hud"] :is(.base-map__fleet, .base-map__order, .base-core__crystal, .base-core__plasma) {
+  filter: drop-shadow(0 0 var(--hud-glow) var(--tone));
+}

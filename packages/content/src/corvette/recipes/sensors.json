@@ -137,6 +137,7 @@
         }
       ],
       "instruments": [
+        "tactical-map",
         "star-system",
         "star-chart"
       ]

@@ -72,12 +72,12 @@ describe("validateScreen", () => {
   });
 
   it("reports unknown widget kinds", () => {
-    const result = validateScreen(screen([widget("x", "warp-core")]), catalog);
+    const result = validateScreen(screen([widget("x", "flux-capacitor")]), catalog);
 
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.issues).toEqual([
-      { path: "root.children.0.node.kind", message: 'Unknown widget kind "warp-core"' },
+      { path: "root.children.0.node.kind", message: 'Unknown widget kind "flux-capacitor"' },
     ]);
   });
 

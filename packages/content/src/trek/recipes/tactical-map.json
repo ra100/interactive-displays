@@ -1,0 +1,616 @@
+{
+  "id": "tactical-map",
+  "label": "Tactical map",
+  "description": "Who holds which space, borders and the neutral zone, fleets, war plans and intelligence.",
+  "code": "STR",
+  "archetypes": {
+    "console": 3,
+    "sidebar": 3,
+    "split": 1,
+    "dashboard": 2
+  },
+  "titles": [
+    "TACTICAL MAP",
+    "STRATEGIC OPERATIONS",
+    "FLEET COMMAND"
+  ],
+  "nav": [
+    "TERRITORIES",
+    "BORDERS",
+    "FLEETS",
+    "WAR PLANS",
+    "INTELLIGENCE",
+    "SUPPLY LINES",
+    "TREATIES"
+  ],
+  "status": [
+    "NEUTRAL ZONE QUIET",
+    "ALL BORDER OUTPOSTS REPORTING",
+    "FLEET MOVEMENTS ON SCHEDULE"
+  ],
+  "systems": [
+    {
+      "id": "theatre",
+      "label": "THEATRE OF OPERATIONS",
+      "short": "THEATRE",
+      "metrics": [
+        {
+          "id": "control",
+          "label": "SPACE CONTROLLED",
+          "unit": "%",
+          "range": [
+            38,
+            44
+          ],
+          "alertRange": [
+            22,
+            31
+          ],
+          "precision": 1,
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "readiness",
+          "label": "FLEET READINESS",
+          "unit": "%",
+          "range": [
+            86,
+            96
+          ],
+          "alertRange": [
+            48,
+            70
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "threat",
+          "label": "THREAT INDEX",
+          "range": [
+            1,
+            3
+          ],
+          "alertRange": [
+            7,
+            10
+          ],
+          "precision": 1,
+          "prefer": [
+            "readout",
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "SHOW WAR PLAN",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "SHOW TREATIES"
+        },
+        {
+          "label": "RECALL FLEETS",
+          "danger": true
+        }
+      ],
+      "notes": [
+        "Admiralty review at 1400 hours",
+        "Three plans filed for this theatre"
+      ],
+      "instruments": [
+        "tactical-map"
+      ]
+    },
+    {
+      "id": "border",
+      "label": "NEUTRAL ZONE",
+      "short": "BORDERS",
+      "metrics": [
+        {
+          "id": "outposts",
+          "label": "OUTPOSTS ONLINE",
+          "unit": "%",
+          "range": [
+            96,
+            100
+          ],
+          "alertRange": [
+            40,
+            70
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "crossings",
+          "label": "CROSSINGS TODAY",
+          "range": [
+            0,
+            2
+          ],
+          "alertRange": [
+            6,
+            18
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "traffic",
+          "label": "SUBSPACE TRAFFIC",
+          "unit": "kq",
+          "range": [
+            40,
+            70
+          ],
+          "alertRange": [
+            110,
+            170
+          ],
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "HAIL OUTPOSTS",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "SEAL BORDER",
+          "danger": true
+        }
+      ],
+      "notes": [
+        "Outpost 23 reports no movement",
+        "Listening posts on a six hour rotation"
+      ],
+      "instruments": [
+        "sensor-sweep",
+        "tactical-map",
+        "spectrogram"
+      ]
+    },
+    {
+      "id": "fleets",
+      "label": "FLEET MOVEMENTS",
+      "short": "FLEETS",
+      "metrics": [
+        {
+          "id": "ships",
+          "label": "SHIPS DEPLOYED",
+          "range": [
+            212,
+            226
+          ],
+          "alertRange": [
+            140,
+            180
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "transit",
+          "label": "IN TRANSIT",
+          "unit": "%",
+          "range": [
+            20,
+            35
+          ],
+          "alertRange": [
+            60,
+            85
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "speed",
+          "label": "FLEET SPEED",
+          "unit": "WARP",
+          "range": [
+            6,
+            7
+          ],
+          "alertRange": [
+            8.2,
+            9.2
+          ],
+          "precision": 1,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "REDEPLOY"
+        },
+        {
+          "label": "HOLD POSITION"
+        }
+      ],
+      "notes": [
+        "Seventh fleet refitting at Starbase 74"
+      ],
+      "instruments": [
+        "message-log",
+        "star-chart"
+      ]
+    },
+    {
+      "id": "intelligence",
+      "label": "INTELLIGENCE",
+      "short": "INTEL",
+      "metrics": [
+        {
+          "id": "decrypt",
+          "label": "DECRYPTION",
+          "unit": "%",
+          "range": [
+            55,
+            82
+          ],
+          "alertRange": [
+            12,
+            30
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "confidence",
+          "label": "CONFIDENCE",
+          "unit": "%",
+          "range": [
+            70,
+            88
+          ],
+          "alertRange": [
+            35,
+            55
+          ],
+          "prefer": [
+            "readout",
+            "gauge"
+          ]
+        },
+        {
+          "id": "intercepts",
+          "label": "INTERCEPTS",
+          "unit": "/h",
+          "range": [
+            14,
+            38
+          ],
+          "alertRange": [
+            80,
+            140
+          ],
+          "precision": 0,
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "DECRYPT",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "FLAG FOR REVIEW"
+        }
+      ],
+      "notes": [
+        "Cipher changed at the last rotation"
+      ],
+      "instruments": [
+        "spectrogram",
+        "scan-progress",
+        "waveform"
+      ]
+    },
+    {
+      "id": "supply",
+      "label": "SUPPLY LINES",
+      "short": "SUPPLY",
+      "metrics": [
+        {
+          "id": "convoys",
+          "label": "CONVOYS ON TIME",
+          "unit": "%",
+          "range": [
+            88,
+            97
+          ],
+          "alertRange": [
+            40,
+            65
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "deuterium",
+          "label": "DEUTERIUM STOCK",
+          "unit": "%",
+          "range": [
+            70,
+            85
+          ],
+          "alertRange": [
+            30,
+            48
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "torpedoes",
+          "label": "TORPEDO STOCK",
+          "range": [
+            3800,
+            4200
+          ],
+          "alertRange": [
+            1200,
+            2100
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "REROUTE CONVOYS"
+        }
+      ],
+      "notes": [
+        "Convoy 12 clears the border at 0600"
+      ],
+      "instruments": [
+        "power-flow"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "instrument-panel",
+      "instrument-wide",
+      "data-log"
+    ],
+    "avoid": []
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "control",
+      "threat",
+      "outposts"
+    ],
+    "status": [
+      "BORDER INCURSION IN PROGRESS",
+      "ALL FLEETS TO THE FRONT"
+    ]
+  },
+  "tags": [
+    "strategy",
+    "tactical",
+    "map",
+    "border",
+    "faction",
+    "territory",
+    "war",
+    "fleet"
+  ],
+  "readings": [
+    {
+      "label": "SECTORS HELD",
+      "unit": "",
+      "range": [
+        140,
+        162
+      ]
+    },
+    {
+      "label": "STARBASES",
+      "unit": "",
+      "range": [
+        18,
+        22
+      ]
+    },
+    {
+      "label": "PATROL ROUTES",
+      "unit": "",
+      "range": [
+        31,
+        44
+      ]
+    },
+    {
+      "label": "LONG RANGE SCAN",
+      "unit": "ly",
+      "range": [
+        12,
+        18
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CLOAK PROBABILITY",
+      "unit": "%",
+      "range": [
+        2,
+        14
+      ]
+    },
+    {
+      "label": "GRAVITIC MINES",
+      "unit": "",
+      "range": [
+        900,
+        1200
+      ]
+    },
+    {
+      "label": "SHIPS IN REFIT",
+      "unit": "",
+      "range": [
+        8,
+        19
+      ]
+    },
+    {
+      "label": "RESERVE CREWS",
+      "unit": "",
+      "range": [
+        420,
+        610
+      ]
+    },
+    {
+      "label": "TREATY ARTICLES",
+      "unit": "",
+      "range": [
+        9,
+        14
+      ]
+    },
+    {
+      "label": "COURIER DELAY",
+      "unit": "h",
+      "range": [
+        2,
+        9
+      ],
+      "precision": 1
+    },
+    {
+      "label": "RELAY STATIONS",
+      "unit": "",
+      "range": [
+        44,
+        52
+      ]
+    },
+    {
+      "label": "SENSOR BUOYS",
+      "unit": "",
+      "range": [
+        310,
+        360
+      ]
+    },
+    {
+      "label": "CONVOYS",
+      "unit": "",
+      "range": [
+        12,
+        27
+      ]
+    },
+    {
+      "label": "REFUGEES",
+      "unit": "k",
+      "range": [
+        4,
+        19
+      ]
+    },
+    {
+      "label": "PLANETS ALIGNED",
+      "unit": "",
+      "range": [
+        61,
+        74
+      ]
+    },
+    {
+      "label": "DISPUTED SYSTEMS",
+      "unit": "",
+      "range": [
+        3,
+        8
+      ]
+    },
+    {
+      "label": "AVG RESPONSE",
+      "unit": "h",
+      "range": [
+        6,
+        21
+      ],
+      "precision": 1
+    },
+    {
+      "label": "PRIORITY SIGNALS",
+      "unit": "/h",
+      "range": [
+        2,
+        11
+      ]
+    },
+    {
+      "label": "ENEMY HULLS EST",
+      "unit": "",
+      "range": [
+        160,
+        240
+      ]
+    },
+    {
+      "label": "MARCH RATE",
+      "unit": "ly/d",
+      "range": [
+        4,
+        7
+      ],
+      "precision": 1
+    },
+    {
+      "label": "OUTPOST CREWS",
+      "unit": "",
+      "range": [
+        310,
+        390
+      ]
+    }
+  ]
+}

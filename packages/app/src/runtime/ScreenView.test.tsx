@@ -73,7 +73,7 @@ describe("ScreenView", () => {
     render(
       <ScreenView
         screen={makeScreen([
-          widget("a", "warp-core", {}),
+          widget("a", "flux-capacitor", {}),
           widget("b", "button", { label: "" }),
           widget("c", "text", { text: "still here" }),
         ])}

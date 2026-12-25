@@ -1,0 +1,575 @@
+{
+  "id": "ready-room",
+  "label": "Ready room",
+  "description": "The captain's desk: log, orders, ship at a glance, crew reports and private channels.",
+  "code": "CPT",
+  "archetypes": {
+    "s-curve": 3,
+    "split": 3,
+    "dashboard": 2,
+    "header-main": 1
+  },
+  "titles": [
+    "READY ROOM",
+    "CAPTAIN'S DESK",
+    "COMMAND SUMMARY"
+  ],
+  "nav": [
+    "CAPTAIN'S LOG",
+    "ORDERS",
+    "SHIP STATUS",
+    "CREW REPORTS",
+    "CHANNELS",
+    "MISSION",
+    "LIBRARY"
+  ],
+  "status": [
+    "NO URGENT MESSAGES",
+    "STAFF MEETING AT 0900",
+    "ALPHA SHIFT ON DUTY"
+  ],
+  "systems": [
+    {
+      "id": "ship",
+      "label": "SHIP STATUS",
+      "short": "SHIP",
+      "metrics": [
+        {
+          "id": "condition",
+          "label": "SHIP READINESS",
+          "unit": "%",
+          "range": [
+            94,
+            99
+          ],
+          "alertRange": [
+            40,
+            65
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "hull",
+          "label": "HULL INTEGRITY",
+          "unit": "%",
+          "range": [
+            98,
+            100
+          ],
+          "alertRange": [
+            41,
+            70
+          ],
+          "prefer": [
+            "gauge"
+          ],
+          "signal": "hull"
+        },
+        {
+          "id": "crew",
+          "label": "CREW ON DUTY",
+          "range": [
+            338,
+            352
+          ],
+          "alertRange": [
+            960,
+            1012
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "DEPARTMENT HEADS",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "SHIP SCHEMATIC"
+        }
+      ],
+      "notes": [
+        "All departments report ready"
+      ],
+      "instruments": [
+        "ship-schematic",
+        "deck-plan"
+      ]
+    },
+    {
+      "id": "log",
+      "label": "CAPTAIN'S LOG",
+      "short": "LOG",
+      "metrics": [
+        {
+          "id": "entries",
+          "label": "LOG ENTRIES",
+          "range": [
+            1204,
+            1211
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "voice",
+          "label": "VOICE LEVEL",
+          "unit": "dB",
+          "range": [
+            30,
+            62
+          ],
+          "alertRange": [
+            55,
+            80
+          ],
+          "precision": 0,
+          "motion": "wave",
+          "prefer": [
+            "sparkline"
+          ]
+        },
+        {
+          "id": "storage",
+          "label": "ARCHIVE USED",
+          "unit": "%",
+          "range": [
+            31,
+            33
+          ],
+          "precision": 1,
+          "prefer": [
+            "gauge",
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "RECORD LOG",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "PLAY BACK"
+        },
+        {
+          "label": "SEAL ENTRY"
+        }
+      ],
+      "notes": [
+        "Personal log kept apart from the official one",
+        "Last entry sealed under command codes"
+      ],
+      "instruments": [
+        "waveform",
+        "message-log"
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "STANDING ORDERS",
+      "short": "ORDERS",
+      "metrics": [
+        {
+          "id": "open",
+          "label": "OPEN ORDERS",
+          "range": [
+            4,
+            7
+          ],
+          "alertRange": [
+            11,
+            18
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "done",
+          "label": "ORDERS CARRIED OUT",
+          "unit": "%",
+          "range": [
+            82,
+            93
+          ],
+          "alertRange": [
+            40,
+            60
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "ACKNOWLEDGE",
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        },
+        {
+          "label": "SIGN ORDERS"
+        }
+      ],
+      "notes": [
+        "Survey of the Nelvana system takes priority",
+        "Diplomatic party arrives in two days"
+      ],
+      "instruments": [
+        "message-log",
+        "scan-progress"
+      ]
+    },
+    {
+      "id": "crew",
+      "label": "CREW REPORTS",
+      "short": "CREW",
+      "metrics": [
+        {
+          "id": "morale",
+          "label": "CREW EFFICIENCY",
+          "unit": "%",
+          "range": [
+            88,
+            95
+          ],
+          "alertRange": [
+            61,
+            74
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "sick",
+          "label": "ON SICK LEAVE",
+          "range": [
+            3,
+            8
+          ],
+          "alertRange": [
+            24,
+            61
+          ],
+          "precision": 0,
+          "prefer": [
+            "readout"
+          ]
+        },
+        {
+          "id": "shift",
+          "label": "SHIFT ELAPSED",
+          "unit": "%",
+          "range": [
+            35,
+            70
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "CREW ROSTER"
+        },
+        {
+          "label": "PROMOTIONS"
+        }
+      ],
+      "notes": [
+        "Evaluations due by the end of the week"
+      ],
+      "instruments": [
+        "deck-plan",
+        "message-log"
+      ]
+    },
+    {
+      "id": "mission",
+      "label": "CURRENT MISSION",
+      "short": "MISSION",
+      "metrics": [
+        {
+          "id": "progress",
+          "label": "MISSION PROGRESS",
+          "unit": "%",
+          "range": [
+            42,
+            58
+          ],
+          "alertRange": [
+            10,
+            30
+          ],
+          "prefer": [
+            "gauge"
+          ]
+        },
+        {
+          "id": "eta",
+          "label": "TIME TO ARRIVAL",
+          "unit": "h",
+          "range": [
+            14,
+            19
+          ],
+          "alertRange": [
+            2,
+            5
+          ],
+          "precision": 1,
+          "prefer": [
+            "readout"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "MISSION BRIEF"
+        },
+        {
+          "label": "CHANGE COURSE"
+        }
+      ],
+      "notes": [
+        "Escort duty ends at the border"
+      ],
+      "instruments": [
+        "star-chart",
+        "star-system",
+        "globe"
+      ]
+    }
+  ],
+  "blocks": {
+    "prefer": [
+      "instrument-panel",
+      "readout-column",
+      "control-panel",
+      "data-log"
+    ],
+    "avoid": []
+  },
+  "alert": {
+    "banner": true,
+    "emphasise": [
+      "condition",
+      "open",
+      "sick"
+    ],
+    "status": [
+      "CAPTAIN TO THE BRIDGE",
+      "PRIORITY ONE MESSAGE WAITING"
+    ]
+  },
+  "tags": [
+    "captain",
+    "ready",
+    "room",
+    "log",
+    "orders",
+    "command",
+    "crew",
+    "mission"
+  ],
+  "readings": [
+    {
+      "label": "UNREAD MESSAGES",
+      "unit": "",
+      "range": [
+        2,
+        9
+      ]
+    },
+    {
+      "label": "PRIORITY SIGNALS",
+      "unit": "",
+      "range": [
+        0,
+        3
+      ]
+    },
+    {
+      "label": "DEPARTMENTS READY",
+      "unit": "",
+      "range": [
+        13,
+        14
+      ]
+    },
+    {
+      "label": "AWAY TEAMS",
+      "unit": "",
+      "range": [
+        0,
+        2
+      ]
+    },
+    {
+      "label": "SHUTTLES READY",
+      "unit": "",
+      "range": [
+        8,
+        10
+      ]
+    },
+    {
+      "label": "GUEST QUARTERS",
+      "unit": "",
+      "range": [
+        11,
+        18
+      ]
+    },
+    {
+      "label": "HOLODECK QUEUE",
+      "unit": "",
+      "range": [
+        3,
+        12
+      ]
+    },
+    {
+      "label": "REPLICATOR USE",
+      "unit": "%",
+      "range": [
+        38,
+        61
+      ]
+    },
+    {
+      "label": "WATCH ROTATION",
+      "unit": "h",
+      "range": [
+        7,
+        8
+      ],
+      "precision": 1
+    },
+    {
+      "label": "FUEL RESERVE",
+      "unit": "%",
+      "range": [
+        74,
+        83
+      ]
+    },
+    {
+      "label": "CRUISE SPEED",
+      "unit": "WARP",
+      "range": [
+        5.8,
+        6.2
+      ],
+      "precision": 1
+    },
+    {
+      "label": "DISTANCE TO BASE",
+      "unit": "ly",
+      "range": [
+        18,
+        24
+      ],
+      "precision": 1
+    },
+    {
+      "label": "LAST DRILL",
+      "unit": "d",
+      "range": [
+        2,
+        6
+      ]
+    },
+    {
+      "label": "DRILL TIME",
+      "unit": "s",
+      "range": [
+        68,
+        91
+      ]
+    },
+    {
+      "label": "REPAIRS OPEN",
+      "unit": "",
+      "range": [
+        5,
+        14
+      ]
+    },
+    {
+      "label": "SUPPLIES",
+      "unit": "d",
+      "range": [
+        410,
+        440
+      ]
+    },
+    {
+      "label": "LAB REQUESTS",
+      "unit": "",
+      "range": [
+        6,
+        17
+      ]
+    },
+    {
+      "label": "VISITORS",
+      "unit": "",
+      "range": [
+        4,
+        11
+      ]
+    },
+    {
+      "label": "CABIN TEMP",
+      "unit": "C",
+      "range": [
+        20,
+        22
+      ],
+      "precision": 1
+    },
+    {
+      "label": "CABIN LIGHTS",
+      "unit": "%",
+      "range": [
+        45,
+        60
+      ]
+    },
+    {
+      "label": "FISH TANK TEMP",
+      "unit": "C",
+      "range": [
+        24,
+        26
+      ],
+      "precision": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/* LCARS for the tactical map and the warp core: solid shapes on black, thin rules only where they measure. */
+
+.screen[data-theme="lcars"] .base-map__space[data-side="true"] {
+  fill: color-mix(in srgb, var(--tone) 32%, transparent);
+}
+
+.screen[data-theme="lcars"] .base-core__casing {
+  fill: color-mix(in srgb, var(--tone) 45%, var(--theme-bg));
+  stroke: none;
+}
+
+.screen[data-theme="lcars"] .base-core__leader {
+  stroke-width: max(1.5px, calc(var(--font) * 0.16));
+}

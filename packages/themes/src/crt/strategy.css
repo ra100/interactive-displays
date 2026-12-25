@@ -1,0 +1,14 @@
+/* Terminal for the tactical map and the warp core: outlines in one phosphor, hatching instead of fills. */
+
+.screen[data-theme="crt"] .base-map__space {
+  fill: color-mix(in srgb, var(--tone) 9%, transparent);
+}
+
+.screen[data-theme="crt"] .base-map__zone {
+  stroke-dasharray: none;
+}
+
+.screen[data-theme="crt"] :is(.base-core__casing, .base-core__chamber) {
+  fill: var(--theme-bg);
+  stroke-width: max(1.5px, calc(var(--font) * 0.12));
+}
