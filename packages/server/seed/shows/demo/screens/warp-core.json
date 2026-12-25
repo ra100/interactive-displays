@@ -1,0 +1,1068 @@
+{
+  "schemaVersion": 2,
+  "id": "warp-core",
+  "name": "Warp core",
+  "tags": [
+    "demo",
+    "lcars",
+    "header-main",
+    "engineering"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "header-main"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "core-title-7",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Warp core",
+            "code": "WRP 47-0417",
+            "tone": "primary"
+          }
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Reaction",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Injectors",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Dilithium",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Balance flow",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Vent plasma",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Engineering",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "engineering"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "toolbar",
+        "node": {
+          "id": "core-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Eject core",
+            "tone": "danger"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "core-row-2",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "row",
+            "gap": "medium"
+          },
+          "children": [
+            {
+              "weight": 1.25,
+              "node": {
+                "id": "core-col-2",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "column",
+                  "gap": "small"
+                },
+                "children": [
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "core-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Matter",
+                              "code": "WRP 1-07",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-col",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "weight": 1.2,
+                                "node": {
+                                  "id": "core-sparkline",
+                                  "type": "widget",
+                                  "kind": "sparkline",
+                                  "props": {
+                                    "label": "Deuterium flow",
+                                    "min": 0,
+                                    "max": 100,
+                                    "points": 60,
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 70,
+                                        "max": 86,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 20,
+                                          "max": 95,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 20,
+                                          "max": 95,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1.5,
+                                "node": {
+                                  "id": "core-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "INJECTOR 1",
+                                        "94",
+                                        "%"
+                                      ],
+                                      [
+                                        "INJECTOR 2",
+                                        "95",
+                                        "%"
+                                      ],
+                                      [
+                                        "DEUTERIUM",
+                                        "82",
+                                        "%"
+                                      ],
+                                      [
+                                        "TANK TEMP",
+                                        "14.1",
+                                        "K"
+                                      ],
+                                      [
+                                        "PULSE RATE",
+                                        "84",
+                                        "HZ"
+                                      ],
+                                      [
+                                        "NOZZLE WEAR",
+                                        "3.1",
+                                        "%"
+                                      ]
+                                    ],
+                                    "columns": 2,
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "rows:INJECTOR 1": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 92,
+                                        "max": 97,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 30,
+                                          "max": 60,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 30,
+                                          "max": 60,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "core-divider",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "stepped",
+                        "code": "W-0417",
+                        "tone": "primary",
+                        "toneEnd": "info",
+                        "at": 62
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "core-panel-2",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title-2",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Dilithium",
+                              "code": "WRP 32-5",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-row",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "medium"
+                            },
+                            "children": [
+                              {
+                                "weight": 1,
+                                "node": {
+                                  "id": "core-molecule",
+                                  "type": "widget",
+                                  "kind": "molecule",
+                                  "props": {
+                                    "atoms": 20,
+                                    "tone": "info"
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1.15,
+                                "node": {
+                                  "id": "core-readout-list-2",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "ALIGNMENT",
+                                        "99.2",
+                                        "%"
+                                      ],
+                                      [
+                                        "FRACTURES",
+                                        "0.2",
+                                        "%"
+                                      ],
+                                      [
+                                        "LATTICE",
+                                        "342",
+                                        "GEV"
+                                      ],
+                                      [
+                                        "CRYSTAL TEMP",
+                                        "2310",
+                                        "K"
+                                      ],
+                                      [
+                                        "PHASE",
+                                        "0.04",
+                                        "DEG"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "info"
+                                  },
+                                  "bind": {
+                                    "rows:ALIGNMENT": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 98.4,
+                                        "max": 99.9,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 54,
+                                          "max": 72,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 54,
+                                          "max": 72,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "core-divider-2",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "blocks",
+                        "code": "W-2286",
+                        "tone": "accent",
+                        "toneEnd": "secondary"
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1.1,
+                    "node": {
+                      "id": "core-panel-3",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bottom"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title-3",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Reaction rate",
+                              "code": "WRP 9-90",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-waveform",
+                            "type": "widget",
+                            "kind": "waveform",
+                            "props": {
+                              "shape": "pulse",
+                              "traces": 2,
+                              "tone": "accent"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "speed": "fast"
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "speed": "fast"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "core-divider-3",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "ticks",
+                  "code": "MARA",
+                  "tone": "secondary",
+                  "toneEnd": "info"
+                }
+              }
+            },
+            {
+              "weight": 2.3,
+              "node": {
+                "id": "core-closeup",
+                "type": "widget",
+                "kind": "warp-core",
+                "props": {
+                  "label": "Matter/antimatter reaction assembly",
+                  "coils": 7,
+                  "tone": "info"
+                },
+                "bind": {
+                  "level": {
+                    "signal": "warp.output"
+                  },
+                  "containment": {
+                    "ambient": {
+                      "kind": "walk",
+                      "min": 97,
+                      "max": 99.6,
+                      "volatility": 0.25
+                    },
+                    "byState": {
+                      "red-alert": {
+                        "min": 24,
+                        "max": 58,
+                        "volatility": 0.8
+                      },
+                      "damaged": {
+                        "min": 24,
+                        "max": 58,
+                        "volatility": 0.9
+                      }
+                    },
+                    "seed": "core.containment"
+                  }
+                }
+              }
+            },
+            {
+              "node": {
+                "id": "core-divider-4",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "pills",
+                  "code": "EPS",
+                  "tone": "accent",
+                  "toneEnd": "primary"
+                }
+              }
+            },
+            {
+              "weight": 1.25,
+              "node": {
+                "id": "core-col-4",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "column",
+                  "gap": "small"
+                },
+                "children": [
+                  {
+                    "weight": 1.1,
+                    "node": {
+                      "id": "core-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Containment",
+                              "code": "WRP 47-1",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-col-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "column",
+                              "gap": "small"
+                            },
+                            "children": [
+                              {
+                                "node": {
+                                  "id": "core-gauge",
+                                  "type": "widget",
+                                  "kind": "gauge",
+                                  "props": {
+                                    "label": "Field strength",
+                                    "value": 98,
+                                    "min": 0,
+                                    "max": 100,
+                                    "unit": "%",
+                                    "variant": "segmented",
+                                    "tone": "secondary",
+                                    "dangerBelow": 60
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 97,
+                                        "max": 99.6,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 24,
+                                          "max": 58,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 24,
+                                          "max": 58,
+                                          "volatility": 0.9
+                                        }
+                                      },
+                                      "seed": "core.containment"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "node": {
+                                  "id": "core-gauge-2",
+                                  "type": "widget",
+                                  "kind": "gauge",
+                                  "props": {
+                                    "label": "Backup field",
+                                    "value": 100,
+                                    "min": 0,
+                                    "max": 100,
+                                    "unit": "%",
+                                    "variant": "bar",
+                                    "tone": "info"
+                                  },
+                                  "bind": {
+                                    "value": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 99,
+                                        "max": 100,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 60,
+                                          "max": 90,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 60,
+                                          "max": 90,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "weight": 1.3,
+                                "node": {
+                                  "id": "core-status-matrix",
+                                  "type": "widget",
+                                  "kind": "status-matrix",
+                                  "props": {
+                                    "label": "Coil segments",
+                                    "columns": 10,
+                                    "rows": 2,
+                                    "activity": "calm",
+                                    "tone": "secondary"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy"
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "core-divider-5",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "double",
+                        "code": "W-118",
+                        "tone": "info",
+                        "toneEnd": "accent"
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "core-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Plasma flow",
+                              "code": "WRP 6-22",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-power-flow",
+                            "type": "widget",
+                            "kind": "power-flow",
+                            "props": {
+                              "sources": [
+                                "PORT",
+                                "STBD"
+                              ],
+                              "loads": [
+                                "NACELLES",
+                                "SHIELD GRID",
+                                "PHASERS",
+                                "DEFLECTOR",
+                                "EPS MAINS",
+                                "TRANSPORT"
+                              ],
+                              "tone": "accent"
+                            },
+                            "bind": {
+                              "level": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 68,
+                                  "max": 82,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 92,
+                                    "max": 100,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 92,
+                                    "max": 100,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "failed": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "node": {
+                      "id": "core-divider-6",
+                      "type": "widget",
+                      "kind": "divider",
+                      "props": {
+                        "shape": "stepped",
+                        "code": "W-7701",
+                        "tone": "secondary",
+                        "toneEnd": "primary",
+                        "at": 40,
+                        "flip": true
+                      }
+                    }
+                  },
+                  {
+                    "weight": 1.3,
+                    "node": {
+                      "id": "core-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "core-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Antimatter",
+                              "code": "WRP 88-3",
+                              "tone": "primary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "core-readout-list-3",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "POD 1",
+                                  "99.8",
+                                  "%"
+                                ],
+                                [
+                                  "POD 2",
+                                  "99.7",
+                                  "%"
+                                ],
+                                [
+                                  "POD 3",
+                                  "99.8",
+                                  "%"
+                                ],
+                                [
+                                  "POD 4",
+                                  "99.6",
+                                  "%"
+                                ],
+                                [
+                                  "STORAGE",
+                                  "79",
+                                  "%"
+                                ],
+                                [
+                                  "THETA FLUX",
+                                  "4.2",
+                                  "MR"
+                                ],
+                                [
+                                  "EJECT CHARGES",
+                                  "8",
+                                  "",
+                                  "39"
+                                ],
+                                [
+                                  "LATCHES",
+                                  "SAFE"
+                                ]
+                              ],
+                              "columns": 2,
+                              "tone": "primary"
+                            },
+                            "bind": {
+                              "rows:POD 1": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 99.4,
+                                  "max": 100,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 31,
+                                    "max": 62,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 31,
+                                    "max": 62,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              },
+                              "rows:THETA FLUX": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 3.6,
+                                  "max": 4.9,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 40,
+                                    "max": 96,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 40,
+                                    "max": 96,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 3
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "core-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "Reaction stable. Intermix ratio 1:1",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Containment failing. Stand by to eject",
+                "tone": "danger"
+              }
+            },
+            {
+              "state": "damaged",
+              "props": {
+                "text": "Warp core breach imminent",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

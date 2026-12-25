@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 2,
+  "id": "tactical-map",
+  "name": "Tactical map",
+  "tags": [
+    "demo",
+    "lcars",
+    "sidebar",
+    "strategy"
+  ],
+  "profile": {
+    "aspect": "16:9",
+    "fit": "fluid"
+  },
+  "revision": 0,
+  "published": 0,
+  "root": {
+    "id": "root",
+    "type": "container",
+    "layout": {
+      "kind": "frame",
+      "archetype": "sidebar"
+    },
+    "children": [
+      {
+        "slot": "title",
+        "node": {
+          "id": "map-title-7",
+          "type": "widget",
+          "kind": "title",
+          "props": {
+            "text": "Tactical map",
+            "code": "STR 74-2290",
+            "tone": "info"
+          }
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Territories",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-2",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Borders",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-3",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "War plans",
+            "tone": "accent"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-4",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Supply lines",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-5",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Treaties",
+            "tone": "secondary"
+          },
+          "actions": [
+            {
+              "do": "sound",
+              "sound": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-6",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Tactical",
+            "tone": "danger"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "tactical"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-7",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Star charts",
+            "tone": "info"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "stellar-cartography"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "nav",
+        "node": {
+          "id": "map-button-8",
+          "type": "widget",
+          "kind": "button",
+          "props": {
+            "label": "Ready room",
+            "tone": "primary"
+          },
+          "actions": [
+            {
+              "do": "navigate",
+              "screen": "ready-room"
+            }
+          ]
+        }
+      },
+      {
+        "slot": "main",
+        "node": {
+          "id": "map-col-2",
+          "type": "container",
+          "layout": {
+            "kind": "stack",
+            "direction": "column",
+            "gap": "small"
+          },
+          "children": [
+            {
+              "weight": 3.6,
+              "node": {
+                "id": "map-row",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 3.6,
+                    "node": {
+                      "id": "map-panel",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "map-title",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Theatre of operations",
+                              "code": "STR 74-1138",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "map-theatre",
+                            "type": "widget",
+                            "kind": "tactical-map",
+                            "props": {
+                              "factions": [
+                                "FEDERATION",
+                                "ROMULAN EMPIRE",
+                                "KLINGON EMPIRE",
+                                "CARDASSIAN UNION",
+                                "FERENGI ALLIANCE",
+                                "THOLIAN ASSEMBLY"
+                              ],
+                              "systems": [
+                                "SOL",
+                                "ROMULUS",
+                                "QO'NOS",
+                                "VULCAN",
+                                "REMUS",
+                                "CARDASSIA",
+                                "ANDORIA",
+                                "RATOR",
+                                "FERENGINAR",
+                                "TELLAR",
+                                "UNROTH",
+                                "THOLIA",
+                                "STARBASE 74",
+                                "NELVANA",
+                                "KHITOMER",
+                                "DEEP SPACE 4",
+                                "GLINTARA",
+                                "BAJOR",
+                                "OUTPOST 23",
+                                "GALORNDON",
+                                "NARENDRA"
+                              ],
+                              "plan": "advance",
+                              "fleets": 3,
+                              "tone": "info"
+                            },
+                            "bind": {
+                              "progress": {
+                                "ambient": {
+                                  "kind": "wave",
+                                  "min": 4,
+                                  "max": 96,
+                                  "periodMs": 120000
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "plan": "incursion",
+                                  "contested": 5
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "plan": "incursion",
+                                  "contested": 5
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "node": {
+                      "id": "map-col",
+                      "type": "container",
+                      "layout": {
+                        "kind": "stack",
+                        "direction": "column",
+                        "gap": "small"
+                      },
+                      "children": [
+                        {
+                          "weight": 1.5,
+                          "node": {
+                            "id": "map-panel-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "frame",
+                              "archetype": "panel",
+                              "variant": "top-right"
+                            },
+                            "children": [
+                              {
+                                "slot": "title",
+                                "node": {
+                                  "id": "map-title-2",
+                                  "type": "widget",
+                                  "kind": "title",
+                                  "props": {
+                                    "text": "Fleet strength",
+                                    "code": "STR 7-04",
+                                    "tone": "primary"
+                                  }
+                                }
+                              },
+                              {
+                                "slot": "main",
+                                "node": {
+                                  "id": "map-readout-list",
+                                  "type": "widget",
+                                  "kind": "readout-list",
+                                  "props": {
+                                    "rows": [
+                                      [
+                                        "CRUISERS",
+                                        "84",
+                                        "",
+                                        "59"
+                                      ],
+                                      [
+                                        "ESCORTS",
+                                        "112",
+                                        "",
+                                        "42"
+                                      ],
+                                      [
+                                        "CARRIERS",
+                                        "6",
+                                        "",
+                                        "38"
+                                      ],
+                                      [
+                                        "READY",
+                                        "93",
+                                        "%"
+                                      ],
+                                      [
+                                        "IN REFIT",
+                                        "14",
+                                        "",
+                                        "56"
+                                      ],
+                                      [
+                                        "TORPEDOES",
+                                        "4120",
+                                        "",
+                                        "68"
+                                      ]
+                                    ],
+                                    "columns": 1,
+                                    "tone": "primary"
+                                  },
+                                  "bind": {
+                                    "rows:READY": {
+                                      "ambient": {
+                                        "kind": "walk",
+                                        "min": 90,
+                                        "max": 96,
+                                        "volatility": 0.25
+                                      },
+                                      "byState": {
+                                        "red-alert": {
+                                          "min": 51,
+                                          "max": 70,
+                                          "volatility": 0.8
+                                        },
+                                        "damaged": {
+                                          "min": 51,
+                                          "max": 70,
+                                          "volatility": 0.9
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "activity": "busy",
+                                        "flagged": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "map-divider",
+                            "type": "widget",
+                            "kind": "divider",
+                            "props": {
+                              "shape": "pills",
+                              "code": "S-19",
+                              "tone": "accent",
+                              "toneEnd": "info"
+                            },
+                            "turned": {
+                              "hidden": true
+                            }
+                          }
+                        },
+                        {
+                          "weight": 1.4,
+                          "node": {
+                            "id": "map-panel-3",
+                            "type": "container",
+                            "layout": {
+                              "kind": "frame",
+                              "archetype": "panel",
+                              "variant": "sweep-right"
+                            },
+                            "children": [
+                              {
+                                "slot": "title",
+                                "node": {
+                                  "id": "map-title-3",
+                                  "type": "widget",
+                                  "kind": "title",
+                                  "props": {
+                                    "text": "Dispatches",
+                                    "code": "STR 21-9",
+                                    "tone": "secondary"
+                                  }
+                                }
+                              },
+                              {
+                                "slot": "main",
+                                "node": {
+                                  "id": "map-message-log",
+                                  "type": "widget",
+                                  "kind": "message-log",
+                                  "props": {
+                                    "rows": 6,
+                                    "every": 5,
+                                    "tone": "secondary",
+                                    "messages": [
+                                      "SB 74: Seventh fleet clears dock",
+                                      "DS 4: Convoy 12 on schedule",
+                                      "OP 23: No movement at the border",
+                                      "FLEET 9: Under way to Gamma",
+                                      "COMMAND: Plan Epsilon approved",
+                                      "OP 19: Gravitic trace, unconfirmed",
+                                      "SB 12: Tankers leaving at 0600"
+                                    ]
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "urgent": 3,
+                                        "every": 1.5
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "urgent": 3,
+                                        "every": 1.5
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "turned": {
+                              "hidden": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "node": {
+                "id": "map-divider-2",
+                "type": "widget",
+                "kind": "divider",
+                "props": {
+                  "shape": "s-curve",
+                  "code": "STR-4471",
+                  "tone": "accent",
+                  "toneEnd": "info",
+                  "label": "Intelligence",
+                  "at": 36
+                }
+              }
+            },
+            {
+              "weight": 1.5,
+              "node": {
+                "id": "map-row-3",
+                "type": "container",
+                "layout": {
+                  "kind": "stack",
+                  "direction": "row",
+                  "gap": "medium"
+                },
+                "children": [
+                  {
+                    "weight": 1.3,
+                    "node": {
+                      "id": "map-panel-4",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "bracket"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "map-title-4",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "War plan",
+                              "code": "STR 5-88",
+                              "tone": "accent"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "map-data-grid",
+                            "type": "widget",
+                            "kind": "data-grid",
+                            "props": {
+                              "columns": [
+                                "Phase",
+                                "Force",
+                                "Hulls"
+                              ],
+                              "rows": [
+                                [
+                                  "Alpha",
+                                  "Fleet 3",
+                                  "28"
+                                ],
+                                [
+                                  "Beta",
+                                  "Fleet 4",
+                                  "31"
+                                ],
+                                [
+                                  "Gamma",
+                                  "Fleet 9",
+                                  "24"
+                                ],
+                                [
+                                  "Reserve",
+                                  "Fleet 7",
+                                  "19"
+                                ],
+                                [
+                                  "Supply",
+                                  "Convoy 12",
+                                  "40"
+                                ]
+                              ],
+                              "highlight": 1,
+                              "tone": "accent"
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "tone": "danger",
+                                  "highlight": 3
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.4,
+                    "node": {
+                      "id": "map-panel-5",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "top"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "map-title-5",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Intercepts",
+                              "code": "STR 33-2",
+                              "tone": "info"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "map-row-2",
+                            "type": "container",
+                            "layout": {
+                              "kind": "stack",
+                              "direction": "row",
+                              "gap": "medium"
+                            },
+                            "children": [
+                              {
+                                "weight": 2,
+                                "node": {
+                                  "id": "map-spectrogram",
+                                  "type": "widget",
+                                  "kind": "spectrogram",
+                                  "props": {
+                                    "label": "Romulan band",
+                                    "bands": 14,
+                                    "tone": "info"
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "red-alert",
+                                      "props": {
+                                        "speed": "fast"
+                                      }
+                                    },
+                                    {
+                                      "state": "damaged",
+                                      "props": {
+                                        "speed": "fast"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "weight": 1,
+                                "node": {
+                                  "id": "map-scan-progress",
+                                  "type": "widget",
+                                  "kind": "scan-progress",
+                                  "props": {
+                                    "label": "Decrypting",
+                                    "seconds": 18,
+                                    "done": "DECODED",
+                                    "tone": "accent"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "weight": 1.5,
+                    "node": {
+                      "id": "map-panel-6",
+                      "type": "container",
+                      "layout": {
+                        "kind": "frame",
+                        "archetype": "panel",
+                        "variant": "sweep-right"
+                      },
+                      "children": [
+                        {
+                          "slot": "title",
+                          "node": {
+                            "id": "map-title-6",
+                            "type": "widget",
+                            "kind": "title",
+                            "props": {
+                              "text": "Border status",
+                              "code": "STR 8-12",
+                              "tone": "secondary"
+                            }
+                          }
+                        },
+                        {
+                          "slot": "main",
+                          "node": {
+                            "id": "map-readout-list-2",
+                            "type": "widget",
+                            "kind": "readout-list",
+                            "props": {
+                              "rows": [
+                                [
+                                  "OUTPOSTS",
+                                  "21",
+                                  "",
+                                  "92"
+                                ],
+                                [
+                                  "SENSOR NET",
+                                  "98",
+                                  "%"
+                                ],
+                                [
+                                  "CLOAK RISK",
+                                  "7",
+                                  "%"
+                                ],
+                                [
+                                  "CROSSINGS",
+                                  "0",
+                                  "",
+                                  "74"
+                                ],
+                                [
+                                  "BUOYS",
+                                  "344",
+                                  "",
+                                  "77"
+                                ],
+                                [
+                                  "RESPONSE",
+                                  "6.4",
+                                  "H"
+                                ]
+                              ],
+                              "columns": 2,
+                              "tone": "secondary"
+                            },
+                            "bind": {
+                              "rows:SENSOR NET": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 96,
+                                  "max": 99,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 42,
+                                    "max": 66,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 42,
+                                    "max": 66,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              },
+                              "rows:CLOAK RISK": {
+                                "ambient": {
+                                  "kind": "walk",
+                                  "min": 4,
+                                  "max": 11,
+                                  "volatility": 0.25
+                                },
+                                "byState": {
+                                  "red-alert": {
+                                    "min": 70,
+                                    "max": 92,
+                                    "volatility": 0.8
+                                  },
+                                  "damaged": {
+                                    "min": 70,
+                                    "max": 92,
+                                    "volatility": 0.9
+                                  }
+                                }
+                              }
+                            },
+                            "when": [
+                              {
+                                "state": "red-alert",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              },
+                              {
+                                "state": "damaged",
+                                "props": {
+                                  "activity": "busy",
+                                  "flagged": 2
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "slot": "status",
+        "node": {
+          "id": "map-text",
+          "type": "widget",
+          "kind": "text",
+          "props": {
+            "text": "War plan Epsilon running. All border outposts reporting",
+            "size": "small",
+            "tone": "secondary"
+          },
+          "when": [
+            {
+              "state": "red-alert",
+              "props": {
+                "text": "Border incursion. All fleets to the front",
+                "tone": "danger"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

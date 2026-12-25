@@ -59,6 +59,7 @@ describe("GET /api/show", () => {
       "sensors",
       "engineering",
       "operations",
+      "ready-room",
       "laboratory",
       "security-office",
       "schematic",
@@ -66,8 +67,10 @@ describe("GET /api/show", () => {
       "standby",
       "stellar-cartography",
       "tactical",
+      "tactical-map",
       "transporter-room",
       "viewscreen",
+      "warp-core",
       "weapons-control",
     ]);
     expect(body.screens[1]).toMatchObject({ name: "Bridge operations", revision: 0, published: 0, profile: { aspect: "16:9" } });
@@ -114,6 +117,7 @@ describe("screens", () => {
       "Long range sensors",
       "Main engineering",
       "Operations",
+      "Ready room",
       "Science laboratory",
       "Security office",
       "Ship schematic",
@@ -121,8 +125,10 @@ describe("screens", () => {
       "Standby",
       "Stellar cartography",
       "Tactical",
+      "Tactical map",
       "Transporter room",
       "Viewscreen",
+      "Warp core",
       "Weapons control",
     ]);
   });

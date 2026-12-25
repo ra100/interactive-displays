@@ -44,8 +44,8 @@
           },
           "actions": [
             {
-              "do": "sound",
-              "sound": "confirm"
+              "do": "navigate",
+              "screen": "warp-core"
             }
           ]
         }
